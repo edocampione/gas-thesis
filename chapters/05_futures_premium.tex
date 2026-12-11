@@ -1,26 +1,301 @@
 \chapter{The Futures Premium and its Fundamentals}\label{ch:premium}
-% Budget: 9 pages. Sub-question 1. Findings F03, F07, F13, F15; claims C1-C3, C12, C22, C23,
-% C27, C28. Notebooks 01, 06, 07, 11, 13. Open with the theory's prediction (ch. 3).
 
-\section{A reversed premium in Henry Hub}
-% F03: long -22.5% p.a., roll -24.6%, spot +2.1%.
-\todo{}
+This chapter answers the first sub-question: is there a risk premium in natural gas futures, which
+way does it run, and what do fundamentals explain? The theory of normal backwardation
+\citep{keynes1930,hicks1939} gives a clear prediction. Producers hedge by selling forward,
+speculators take the other side and must be paid for it, so forward prices sit \emph{below} the
+spot prices expected at delivery and the long position earns a premium. The alternative of
+\citet{bessembinder2002} predicts the opposite sign when the more urgent hedging demand comes from
+consumers facing positively skewed price risk: forwards then sit \emph{above} expected spot and the
+short position earns. The two markets give different answers on the size and the conditioning of
+the premium, but the same answer on its sign. Henry Hub has a large, persistent premium earned by
+the short, which does not vary with the state of storage. TTF has the same curve signature, but the
+premium cannot be separated from price drift unconditionally, and it appears only once the state of
+European storage is taken into account.
 
-\section{TTF: the same signature, not harvestable}
-% F03 TTF; C3.
-\todo{}
+\section{A reversed premium in Henry Hub}\label{sec:premium-hh}
 
-\section{Where on the curve: the winter tilt}
-% F07.
-\todo{}
+\Cref{tab:premium} reports the annualised log return of a long position in the rolled front-month
+contract (\cref{sec:roll}), split into its spot and roll components. In Henry Hub the long position
+lost 22.5\% a year between 1990 and 2026 ($t = -2.65$), and the short position earned in 65\% of
+calendar years. Since 2007 the loss is larger (29.8\% a year) and the short earned in three years
+out of four. This is the opposite of the Keynes--Hicks prediction.
 
-\section{Storage, weather and the premium in Henry Hub}
-% F13: H1, H2 (null), H4, insurance profile, climate-trend check.
-\todo{}
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{The front-month futures premium, by market and period}\label{tab:premium}
+\input{tables/ch5_premium_by_regime}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Annualised log returns of a long position in the rolled front-month contract,
+rolled five trading days before the last quote. Total = spot + roll (\cref{sec:roll}). The
+$t$-statistic is that of the mean daily total return. \emph{Short wins} is the share of calendar
+years in which the total return of the long was negative. WTI is shown only as a benchmark for the
+oil results of \citet{bouchouev2023}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
 
-\section{Europe: a state-dependent premium}
-% F15: same contracts; storage known predicts 2m TTF drift; weather R2 0.22 vs 0.02; robustness.
-\todo{}
+The decomposition shows where the return comes from. The spot component, the drift in the level of
+front-month prices, is small and slightly positive (+2.1\% a year): the short position did not earn
+because gas prices fell. The whole return, and more, is roll yield ($-24.6\%$ a year). On each roll
+the position sells an expiring contract and buys the next one at a higher price, and the next
+contract then converges down to a spot price that, on average, is lower than the forward price at
+which it was bought. Forward prices have systematically exceeded the spot prices they converge to.
+\Cref{fig:roll} shows that this is not the effect of a few episodes: the roll component falls
+steadily through the whole sample, while the spot component wanders around zero.
 
-\section{Summary}
-\todo{}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch5_roll_decomposition}
+\caption{Cumulative log return of a long rolled front-month position, split into spot and roll.
+Henry Hub 1990--2026, TTF 2013--2026. Total = spot + roll.}\label{fig:roll}
+\end{figure}
+
+The oil benchmark puts this result in context. Over 1983--2004, the period in which
+\citet{bouchouev2023} documents normal backwardation in crude oil, the long WTI position earned
+10.6\% a year, most of it from the roll, as the Keynes--Hicks theory predicts for a market where
+producers hedge more than consumers. After 2005 the sign reversed, which the oil literature links
+to the arrival of index investors on the long side \citep{hamilton2014}. None of the oil figures is
+statistically significant, and they are not a contribution of this thesis; they show that the
+Henry Hub premium has the sign that oil has only had in some periods, and that in gas it has held
+over 37 years.
+
+\section{TTF: the same signature, not harvestable}\label{sec:premium-ttf}
+
+TTF shows the same signature in its curve. Between 2013 and 2026 the roll cost the long position
+22.4\% a year, about as much as in Henry Hub, and the short position earned in 71\% of calendar
+years. But the total return is not significant ($-13.9\%$ a year, $t = -0.82$), because spot prices
+drifted up by 8.5\% a year. Since 2020 the drift dominates completely: spot prices rose by 27.9\% a
+year, the long position earned 4.9\% a year despite paying the same roll, and the short won in only
+57\% of years. The right panel of \cref{fig:roll} shows why. The roll component falls as steadily as
+in Henry Hub, but the 2021--22 crisis moved the spot component by more than the roll had accumulated
+in the previous eight years.
+
+TTF therefore has a roll yield of the same sign and size as Henry Hub's, but an unconditional test
+cannot distinguish its premium from price drift. A short position in TTF would have earned in most
+years and lost more than all of it in one crisis. \Cref{sec:premium-europe} shows that this is not
+simply noise: once European storage is taken into account, the TTF premium is there when storage is
+comfortable and reverses when it is not.
+
+\section{Where on the curve: the winter tilt}\label{sec:winter-tilt}
+
+If the premium reflects the hedging demand of consumers facing winter price spikes, it should be
+larger in winter delivery months. \Cref{fig:deliverymonth} shows the mean log change of each contract
+over roughly its last six months, by calendar delivery month. In Henry Hub the January to April
+contracts lose between 8\% and 17\% over their last six months (January $-10.0\%$, $t = -1.9$;
+February $-12.1\%$, $t = -2.0$; March $-16.6\%$, $t = -2.8$; April $-8.2\%$, $t = -1.5$). Contracts for June to October delivery move by less than 3\%, with $|t| < 0.6$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch5_delivery_month_drift}
+\caption{Mean log change of each futures contract over the last 126 trading days before expiry, by
+delivery month. Henry Hub 1990--2026, TTF 2013--2026. Error bars are 95\% confidence
+intervals.}\label{fig:deliverymonth}
+\end{figure}
+
+The tilt is consistent in direction but cannot be separated statistically from the rest of the
+curve. Comparing each winter contract with the summer contract of the same gas year, the winter
+contract falls by 5.5\% more over three months ($t = -1.5$) and 6.9\% more over six months
+($t = -1.4$), with the same sign in 1991--2006 and 2007--2025. A paper storage trade, long the
+April--October strip and short the following November--March strip, earned \$0.26 per MMBtu a year
+between 1992 and 2025 ($t = 1.1$) and won in only 53\% of years, with 2008 and 2022 accounting for
+most of the profit. The Henry Hub premium is best described as curve-wide with a tilt towards winter
+contracts: every part of the curve is priced above later spot, the winter part somewhat more.
+
+TTF shows no usable pattern. Its delivery-month profile is dominated by the 2021--22 crisis, runs
+in the opposite direction to Henry Hub's and is not significant in any month
+(\cref{fig:deliverymonth}).
+
+\section{Storage, weather and the premium in Henry Hub}\label{sec:fundamentals-hh}
+
+The theory of storage \citep{working1949,brennan1958} explains the shape of the forward curve
+through inventories: when storage is ample the curve is in contango, which pays for holding gas
+until it is needed, and when storage is scarce it flattens or inverts. Because the Henry Hub premium
+is earned through the roll, an obvious question is whether it is simply the theory of storage at
+work. Following \citet{gorton2013}, the tests in this section separate what storage \emph{known in
+advance} predicts from what storage and weather \emph{realised during the holding period} explain
+(\cref{sec:fundamentals}). They use the 180 Henry Hub winter contracts (November to March delivery)
+that expired between 1990 and 2026.
+
+\paragraph{Storage sets the curve (H1).} Storage known at the start of the month predicts the slope
+of the curve between the second and third contracts, after removing the seasonal cycle: the slope
+coefficient is +0.090 ($t = 6.9$, $R^2 = 0.15$, 439 months). A storage surplus of 10\% above the
+five-year average steepens the contango between adjacent contracts by about 0.9\%. The theory of
+storage holds in Henry Hub.
+
+\paragraph{Storage does not predict the premium (H2).} The winter drift is negative and significant
+at both horizons: winter contracts lose 6.1\% over their last two months ($t = -2.8$) and 9.8\% over
+their last six ($t = -2.6$). But storage known when the position is opened does not predict how
+much: the slope coefficient has $t = -1.2$ at two months and $t = +0.2$ at six, and sorting the
+contracts into terciles of storage known gives no monotonic pattern. A full storage system steepens
+the curve, but it does not make the short position earn more. The premium is not the theory of
+storage at work; it is earned whatever the level of storage.
+
+\paragraph{Realised fundamentals explain the payoff (H4).} What storage known cannot do, storage
+news can. The change in the storage deviation between the opening and the expiry of the position
+explains 23\% of the variation in the two-month winter drift (slope $-0.95$, $t = -7.9$) and 19\% of
+the six-month drift. A winter that draws storage down faster than expected raises prices, and the
+long position gains. Weather acts in the same direction. The payoff has the profile of an insurance
+contract. Sorting windows by heating degree days relative to the 30-year normal, the short position
+earns in mild and normal winters (long $-11.8\%$ and $-10.0\%$ over two months, with the short
+winning in 70\% and 67\% of windows) and pays in cold ones (long $+3.6\%$, short winning in 43\%).
+In the coldest tenth of windows the long gains 8.6\%.
+
+The premium survives once these fundamentals are removed. In the regression of H4 the constant is
+the premium net of realised fundamentals: $-6.0\%$ ($t = -3.6$) at two months and $-10.2\%$
+($t = -2.6$) at six net of storage news, and $-5.8\%$ ($t = -3.1$) and $-8.9\%$ ($t = -2.0$) net of
+storage news and weather together. It is present in both halves of the sample ($-4.7\%$, $t = -1.6$,
+in 1990--2008; $-7.1\%$, $t = -3.1$, in 2009--2026).
+
+\paragraph{The climate-trend alternative.} One alternative explanation must be addressed directly.
+Winters since 1990 have been milder than the 30-year normal against which weather is usually
+measured: the mean monthly winter z-score of heating degree days is $-0.40$ against the 30-year
+normal, $-0.21$ against the 15-year normal and $-0.13$ against the 10-year normal. If the market
+priced winters as if the old normal still applied, futures would have exceeded later spot prices
+because winters kept turning out warmer than expected, without any payment for risk. The test is to
+measure the premium net of weather against each normal. Against the 30-year normal the two-month
+premium shrinks to $-1.3\%$ ($t = -0.5$), against the 15-year normal it is $-3.5\%$ ($t = -1.5$),
+and against the 10-year normal $-4.6\%$ ($t = -2.1$); net of storage news it is $-6.0\%$
+($t = -3.6$). The premium is significant against a normal that tracks the recent climate, and
+storage news, which incorporates the effect of weather on demand, leaves it intact. It also does not
+fade in the second half of the sample, as it would if the market had gradually learned about the
+warming trend. Without weather forecast data, a persistent forecasting bias cannot be ruled out
+entirely, and part of the winter drift may reflect it. The evidence favours a risk premium, but both
+readings are kept in view in \cref{ch:discussion}.
+
+In Henry Hub, then, fundamentals explain where the risk lies and when the insurance pays out, but
+not the size of the premium. It behaves like a constant insurance payment: collected in ordinary
+winters, paid back in cold ones, and the same whatever the level of storage. Storage known does
+affect one price of insurance, the option skew, which is examined in \cref{ch:options}.
+
+\section{Europe: a state-dependent premium}\label{sec:premium-europe}
+
+The same tests are applied to TTF, with EU storage from AGSI+ and European heating degree days from
+ERA5 (\cref{sec:data}). European storage data start in 2011, so a five-year baseline is available
+from 2016. To compare the two markets on equal terms, both are tested on the same 50 winter
+contracts, delivered between November 2016 and March 2026.
+
+\paragraph{The curve.} Storage shapes the curve in both markets over these winters: the slope
+coefficient on storage known is +0.097 for TTF ($t = 4.3$, $R^2 = 0.28$) and +0.130 for Henry Hub
+($t = 4.5$, $R^2 = 0.25$). On this test the two markets are alike.
+
+\paragraph{The premium.} They differ on the premium. \Cref{tab:storageknown} reports the regression
+of the winter drift on storage known. In TTF the coefficient at two months is $-0.82$ ($t = -2.7$):
+a storage level 10 percentage points above its five-year average predicts a two-month drift about
+8\% lower, so the short position earns more when storage is full. In Henry Hub over the same
+contracts the coefficient is positive, small and insignificant ($t = +0.3$), as in the full sample.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Winter drift on storage known in advance, Henry Hub and TTF}\label{tab:storageknown}
+\input{tables/ch5_storage_known}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Regression of the log drift of winter contracts (November--March delivery) over
+their last 42 or 126 trading days on storage known at the start of the window, measured as the
+deviation from the same month's average in the previous five years (EIA for Henry Hub, AGSI+ fill
+for the EU). Same 50 contracts in both markets, November 2016 to March 2026 delivery. Newey--West
+$t$-statistics with lags equal to the holding period in months.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\Cref{fig:storageterciles} shows the effect in levels. When EU storage was in its lowest third
+(about 11\% below its five-year average) the long TTF position gained 4.0\% over the last two months
+of a winter contract; in the middle third it lost 7.0\%; when storage was in its highest third
+(about 12\% above average) it lost 22.4\%, and the short position earned in 71\% of windows. Henry
+Hub shows no ordering across terciles of US storage.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch5_storage_terciles}
+\caption{Mean two-month log drift of the long position in winter contracts, by tercile of storage
+known in advance (EU storage for TTF, US storage for Henry Hub). Same 50 contracts in both markets,
+November 2016 to March 2026 delivery. Labels show the share of windows in which the short position
+earned.}\label{fig:storageterciles}
+\end{figure}
+
+The effect is not an artefact of the 2021--22 crisis. Extending the sample to all 52 TTF winter
+contracts that expired by December 2026 gives a slope of $-0.92$ ($t = -3.1$); excluding windows that
+started between October 2021 and December 2022 leaves it unchanged ($-0.94$, $t = -2.8$); excluding
+both crisis winters entirely gives $-0.70$ ($t = -2.0$). With a three-year storage baseline, which
+allows the sample to start in 2014, the slope is $-0.58$ ($t = -2.2$). At six months, however, the
+effect depends on the crisis ($-0.57$, $t = -1.6$ with it; $-0.11$, $t = -0.3$ without), and it is
+not claimed at that horizon.
+
+\paragraph{Payoffs and weather.} Realised fundamentals explain payoffs in both markets, more so in
+Europe: storage news explains 43\% of the two-month TTF winter drift (slope $-1.10$, $t = -4.7$)
+against 29\% for Henry Hub over the same contracts. The larger difference is in weather. Heating
+degree days alone explain 22\% of the two-month TTF drift (21\% at six months), against 2\% for
+Henry Hub (7\% at six months, with the wrong sign). In TTF weather adds nothing once storage news is
+included ($t = 0.6$): European weather acts through storage draws. \Cref{fig:weatherterciles} shows
+the insurance profile this produces. In the mildest third of winters the long TTF position lost
+30.9\% over two months and the short earned in 82\% of windows; in normal and cold winters the long
+gained 1.5\% and 4.5\%. Over six months the profile is steeper: the long lost 33.8\% in mild winters
+and gained 30.7\% in cold ones, and 47.9\% in the coldest tenth of windows, in none of which the
+short earned. Over the same winters Henry Hub shows no monotonic pattern.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch5_weather_terciles}
+\caption{Mean two-month log drift of the long position in winter contracts, by tercile of winter
+heating degree days relative to the 30-year normal (Europe for TTF, United States for Henry Hub).
+Same 50 contracts as \cref{fig:storageterciles}. Labels show the share of windows in which the short
+position earned.}\label{fig:weatherterciles}
+\end{figure}
+
+\paragraph{The climate-trend alternative in Europe.} The alternative explanation of the previous
+section is stronger for TTF. European winters since 2016 have been even milder relative to the
+trailing normals than US winters (mean z-score $-0.59$ against the 30-year normal, against $-0.51$
+in the United States), and weather explains much more of the TTF payoff. \Cref{tab:climate} reports
+the premium net of weather against each normal, and net of storage news. Against the 30-year normal
+the TTF winter drift turns \emph{positive} ($+16.6\%$, $t = +2.6$): measured against old normals,
+the whole of the TTF winter drift is accounted for by mild winters. Against the 10-year normal it is
+zero. Net of storage news, however, the TTF premium is $-8.9\%$ ($t = -2.7$), close to Henry Hub's
+$-7.0\%$ ($t = -2.2$).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Two-month winter premium net of realised fundamentals}\label{tab:climate}
+\input{tables/ch5_climate_check}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Constant of the regression of the two-month log drift of winter contracts on
+heating degree days (z-score against the trailing 30-, 15- or 10-year normal) or on storage news;
+Newey--West $t$-statistics in parentheses. Same 50 contracts as \cref{tab:storageknown}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Outside the crisis, the two markets look similar once realised fundamentals are removed. Dropping
+windows that started between October 2021 and December 2022 (43 contracts remain), the premium net
+of storage news and weather is $-11.5\%$ ($t = -3.3$) for TTF and $-7.8\%$ ($t = -1.7$) for Henry
+Hub at two months. The TTF premium exists; what distinguishes it is that its size depends on the
+state of storage known in advance, and that a crisis can overwhelm it.
+
+\section{Summary}\label{sec:premium-summary}
+
+Natural gas futures carry a risk premium of the sign predicted by consumer hedging demand, not by
+the Keynes--Hicks theory: forward prices exceed the spot prices they converge to, and the short
+position earns. In Henry Hub the premium is large (about 22\% a year since 1990), persistent (the
+short wins in two years out of three), earned through the roll rather than through falling prices,
+and spread across the curve with a tilt towards winter contracts. Fundamentals explain the shape of
+the curve and the payoff, with the profile of an insurance contract, but not the size of the
+premium, which does not change with the level of storage. TTF shares the curve signature and the
+response to fundamentals, but its premium is state-dependent: storage known in advance predicts it
+at two months, shorts collect when storage is full and longs are paid when it is short, and
+European weather explains a fifth of TTF winter payoffs against almost none of Henry Hub's. The main
+caveat is the climate trend, which could account for part of the winter drift in both markets and
+more of it in Europe; net of storage news, and against a recent weather normal for Henry Hub, the
+premium remains.
+
+These results establish that insurance is paid for in gas forwards, but not who holds the risk on
+each side. \Cref{ch:risk} turns to positioning data to examine that
+question.
