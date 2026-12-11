@@ -1,18 +1,231 @@
 \chapter{Who Pays for Tail Insurance? Evidence from Options}\label{ch:options}
-% Budget: 8 pages. Sub-question 3. Findings F01, F02 (benchmark), F08, F14, H3 of F13/F15;
-% claims C7, C11, C18, C24-C26. Notebooks 03, 04, 09, 12.
 
-\section{Skew by delivery month: Henry Hub, TTF and the oil benchmark}
-\todo{}
+The futures premium of \cref{ch:premium} is an indirect measure of insurance demand: it shows that
+forward prices exceed later spot prices, but not which risk is being insured. Option prices answer
+that directly. A buyer worried about price spikes buys calls, a buyer worried about price collapses
+buys puts, and the relative price of the two wings shows which protection the market demands more
+urgently. If the premium in gas reflects consumers insuring against winter price spikes, upside
+protection should be dear, and dearest for winter delivery. In oil, where producers have
+historically hedged more than consumers, downside protection should be dear. This chapter tests
+these predictions with the skew (\cref{sec:options}), asks whether the insurance was overpriced, and
+measures the return to selling volatility in Henry Hub and TTF under identical rules. All option data
+are end-of-day implied volatility marks from 2017 to 2026.
 
-\section{The 2021 regime change in TTF}
-\todo{}
+\section{Skew by delivery month: Henry Hub, TTF and the oil benchmark}\label{sec:skew-month}
 
-\section{Was insurance overpriced? Implied versus realised exercise}
-\todo{}
+\Cref{fig:skewmonth} shows the skew of the second-nearby contract, the 25-delta call volatility minus
+the 25-delta put volatility, averaged by delivery month. The three markets give three different
+pictures.
 
-\section{The variance risk premium: Henry Hub versus TTF}
-\todo{}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch7_skew_by_month}
+\caption{Mean skew (25-delta call minus 25-delta put implied volatility) of the second-nearby
+contract, by delivery month, 2017--2026. Positive values mean upside protection is dearer than
+downside protection.}\label{fig:skewmonth}
+\end{figure}
 
-\section{Storage and the price of insurance}
-\todo{}
+In Henry Hub the skew is positive on average (+4.4 volatility points, with calls dearer than puts on
+66\% of days), but the average hides a strong seasonal pattern. Options on January and February
+contracts carry a skew of about +16 points, December +9.4 and March +8.8, while contracts for April
+to October delivery are close to zero ($-0.9$ to $+1.4$). The winter premium is not a short-dated
+phenomenon: options on January to March contracts carry a skew of +12 to +16 points nine to eleven
+months before delivery, and +10 to +15 points a year ahead. The market prices winter upside
+insurance as soon as the contract is listed in the option surface. This is the option-market image
+of the futures result of \cref{ch:premium}: the risk that consumers insure is a winter price spike.
+
+The oil benchmark has the opposite sign. WTI skew averages $-3.2$ points, calls are dearer than puts
+on only 18\% of days, the skew is negative for every delivery month and reaches about $-7$ points a
+year before delivery. Oil options price downside insurance, the protection a producer buys, all year
+round. The contrast matches the pattern \citet{bouchouev2023} describes for oil, where producer
+hedging has historically dominated.
+
+TTF looks like neither. Its skew averages +10.5 points, more than twice Henry Hub's, calls are dearer
+on 80\% of days, and implied volatility is higher (73\% at the money against 55\%). Above all, the
+skew has almost no seasonality: every delivery month carries between +7 and +15 points, and options
+on summer contracts price upside protection nearly as highly as options on winter contracts. On the
+sixth contract the difference is clear: TTF winter delivery +15.0 and summer +6.6, against
+Henry Hub +9.7 and $-0.5$. Europe insures against upside risk in every month of the year.
+
+\section{The 2021 regime change in TTF}\label{sec:skew-regime}
+
+The year-round TTF skew is recent. \Cref{tab:regimes} splits the sample into four periods. In
+2017--2020 TTF looked like Henry Hub: winter-delivery skew +3.1 points, summer-delivery skew $-3.4$,
+calls dearer on about half of days. From 2021 the skew jumped to about +20 points for both winter
+and summer delivery, calls became dearer on 95\% of days, and it has stayed positive in every month
+since. It fell to about +9 in 2024--2025 and rose again to about +25 in 2026, when calls were dearer
+on every single day. Henry Hub shows no comparable break: its winter skew stays between +8 and +15
+points in all four periods, and its summer skew stays near zero until 2026.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Implied volatility and skew by period, second-nearby contract}\label{tab:regimes}
+\input{tables/ch7_regimes}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Mean at-the-money implied volatility, mean skew (25-delta call minus 25-delta
+put, volatility points) for winter (November--March) and summer delivery, and share of days on
+which the 25-delta call was dearer than the 25-delta put. Daily marks, March 2017 to December 2026.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\Cref{fig:smile} shows the change across the whole TTF smile. In 2017--2020 the smile was nearly
+symmetric, with both wings slightly above at-the-money volatility (5-delta put +7.4 points, 5-delta
+call +4.0). Since 2021 it has been tilted to the upside: puts trade below at-the-money volatility and
+the call wing rises steeply, with the 5-delta call between +30 and +48 points above at-the-money,
+the most extreme in 2026.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch7_ttf_smile_regimes}
+\caption{TTF implied volatility smile, second-nearby contract: implied volatility at each delta
+pillar minus at-the-money volatility, averaged by period, 2017--2026.}\label{fig:smile}
+\end{figure}
+
+The timing coincides with two changes. US export terminals became fully used in 2021, which removed
+the cap that spare US capacity had placed on TTF (\cref{ch:lng}), and Russian pipeline flows to
+Europe were cut in 2021--22. Both increased the exposure of TTF to supply shocks that can arrive in
+any month. The data cannot separate the two causes, and the 2021 change is not attributed to
+either alone.
+
+\section{Was insurance overpriced? Implied versus realised exercise}\label{sec:exercise}
+
+A positive skew shows that upside protection is priced above downside protection; it does not show
+that it is overpriced. Upside protection may be dear simply because upside moves are more likely.
+\Cref{tab:exercise} tests this directly. For each contract, 42 trading days before expiry, it compares
+the risk-neutral probability that the 25-delta option finishes in the money with the share of
+contracts in which it did.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Implied versus realised probability of exercise, 25-delta options}\label{tab:exercise}
+\input{tables/ch7_exercise}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} \emph{Implied}: mean risk-neutral probability that the option finishes in the
+money, 42 trading days before expiry, with the strike recovered from the wing's own implied
+volatility. \emph{Realised}: share of contracts in which it did. $z$: test of the difference;
+negative values mean insurance was overpriced. Winter and summer refer to November--March and
+April--October delivery. Henry Hub and WTI 2017--2026, TTF 2017--2026 (113 contracts).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Oil downside insurance was overpriced. WTI puts implied a 30.4\% chance of finishing in the money and
+did so in only 20.5\% of contracts ($z = -2.3$; for winter delivery $-2.6$), while WTI calls
+finished in the money more often than implied. Henry Hub winter calls point in the same direction,
+but only weakly: 17.0\% implied against 10.6\% realised ($z = -1.2$, 47 contracts). Henry Hub puts and
+summer calls were close to fair. TTF upside insurance was not overpriced: 25-delta calls finished in
+the money in 23.9\% of contracts against 16.3\% implied ($z = +2.2$), and in 29.9\% against 16.6\%
+for summer delivery ($z = +2.9$). The upside tail that TTF options price throughout the year kept
+materialising, so the high skew was, if anything, too low. These tests use about 110 contracts per
+market, adjacent contracts are correlated, and several splits are reported, so only the WTI put
+result and the TTF call result are clearly significant.
+
+\section{The variance risk premium: Henry Hub versus TTF}\label{sec:vrp}
+
+The variance risk premium measures whether option sellers are paid for bearing volatility risk.
+It is measured with a delta-hedged short-option backtest, run with the same engine and rules in both
+markets (\cref{sec:options}): each month the strategy sells 50 lots of an at-the-money straddle, a
+25-delta put or a 25-delta call about three months from expiry, and hedges the delta daily until
+expiry. This gives 115 trades in each market over the same window. \Cref{tab:vrp} reports the results.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Delta-hedged short options, Henry Hub and TTF}\label{tab:vrp}
+\input{tables/ch7_vrp}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} 115 monthly trades in each market, 2017--2026: 50 lots sold on the first business
+day of the month on the contract closest to 60 business days from expiry, delta-hedged daily with
+futures. Sharpe ratio of daily profit and loss, annualised. \emph{P\&L / premium}: total profit and
+loss as a share of premium collected. Before transaction costs and bid/ask spreads.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+In Henry Hub selling volatility pays little for the risk taken. The short straddle earned a Sharpe
+ratio of 0.09 ($t = 0.3$), only 2.2\% of the premium collected, and its maximum drawdown
+($-\$3.55$ million) was more than three times its total profit (+\$0.96 million). The worst trade
+was a straddle on the February 2022 contract, which lost \$1.06 million when the price expired at
+\$6.26 against a strike of \$5.20. Selling 25-delta calls earned only in winter (+\$0.52 million on
+winter-delivery trades against $-\$0.21$ million in summer), consistent with the winter call skew
+being priced richly. Since the delta-hedged option seller earns almost nothing, the insurance
+transfer in Henry Hub must run mainly through forwards, as \cref{ch:premium} found.
+
+TTF pays the volatility seller. The short straddle earned a Sharpe ratio of 0.62, 14.1\% of the
+premium collected; the short 25-delta put earned 0.70, 24.0\% of premium. Selling 25-delta calls
+earned little (0.13): the TTF variance premium comes from at-the-money and put sales, while the
+upside tail that kept materialising (\cref{sec:exercise}) made call sales costly. The worst TTF
+trades were calls and straddles on the April 2022 contract sold at the start of January 2022 (call
+$-$EUR~0.91 million, straddle $-$EUR~0.76 million). Winter-delivery straddles earned a Sharpe ratio of
+1.12, summer-delivery straddles 0.29.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Short at-the-money straddle by period: implied versus realised volatility}\label{tab:vrpregimes}
+\input{tables/ch7_vrp_regimes}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Mean implied volatility at entry and realised volatility to expiry of the traded
+contract, share of trades with implied above realised, and Sharpe ratio, by entry period.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The TTF premium is not an accident of the 2022 crisis. \Cref{tab:vrpregimes} shows that the Sharpe
+ratio rose from 0.23 in 2017--2020 to 0.87 in 2021--2023 and 1.10 in 2024--2026, and was 0.54
+excluding 2022. Implied volatility exceeded realised volatility on 57\%, 69\% and 88\% of trades in
+the three periods. In Henry Hub the Sharpe ratio stayed between $-0.04$ and 0.18.
+
+Two caveats apply. First, implied volatilities are marks, not traded quotes. Near-dated TTF
+at-the-money marks are unchanged from the previous day about 10\% of the time, against 2\% for Henry
+Hub, which could flatter a short-volatility strategy. But the TTF premium is strongest in 2024--2026,
+when marks were freshest (only 4\% unchanged in 2026). Second, the results are before transaction
+costs and bid/ask spreads, which are wider in TTF than in Henry Hub. The TTF variance premium is a
+robust feature of the data, but it is not claimed to be tradable at the measured size.%
+\footnote{The same backtest on WTI earns a Sharpe ratio of 0.33 for the short straddle, but one trade
+must be skipped because WTI settled at a negative price in April 2020, where the Black-76 model is
+undefined. That trade would have lost heavily, so the WTI figure is flattered and is not used.}
+
+\section{Storage and the price of insurance}\label{sec:skew-storage}
+
+\Cref{ch:premium} found that storage known in advance does not predict the Henry Hub futures
+premium. It does, however, move the price of option insurance. Regressing the month-demeaned
+winter call skew on storage known (hypothesis H3, \cref{sec:fundamentals}), the slope is $-0.167$ in
+Henry Hub ($t = -1.8$, 2017--2026): when storage is in its lowest third relative to the five-year
+average the winter skew is +11.4 points, against +3.8 when it is in its highest third. TTF shows
+the same relationship more strongly: slope $-0.170$ ($t = -2.3$, 107 months), with a skew of +19.5
+points in the low-storage third and +10.4 in the high third. At-the-money volatility is unrelated to
+storage in both markets. Low storage does not make the market expect more volatility in general; it
+makes upside protection dearer, as the theory of storage implies: when inventories are thin there is
+less buffer against a demand or supply shock, and the upside tail is fatter. The two markets agree on
+this point, which strengthens a result that is only marginally significant in each alone. At the
+end of November 2026 EU storage stood 22.5\% below its five-year average, against $+1.9\%$ for the
+United States: the state in which TTF upside protection has been dearest.
+
+\section{Summary}\label{sec:options-summary}
+
+Option prices show who pays for insurance without relying on trader categories. Henry Hub options
+price upside protection for winter delivery up to a year ahead and almost nothing for summer, oil
+options price downside protection all year and have overpriced it, and TTF options have priced
+upside protection in every delivery month since 2021. In each market insurance is bought where the
+urgent physical risk lies: consumers facing winter demand spikes in Henry Hub, producers facing
+price collapses in oil, and buyers facing supply shocks in any month in Europe.
+
+The two gas markets also differ in \emph{where} insurance is paid for. In Henry Hub the transfer runs
+through forwards: the futures premium is large, while the delta-hedged volatility seller earns almost
+nothing. In TTF it runs through options: the unconditional futures premium cannot be distinguished
+from price drift, while implied volatility has exceeded realised volatility in every period and the
+volatility seller earned a Sharpe ratio of about 0.6, even though the upside tail itself was not
+overpriced. Low storage makes upside protection dearer in both markets. \Cref{ch:lng} examines the
+link that explains why Europe's tail differs from Henry Hub's: the US LNG export option.
