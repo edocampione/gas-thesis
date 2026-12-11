@@ -1,0 +1,56 @@
+% Master's thesis - University of Geneva, GSEM, MSc in Commodity Trading
+% Build: tectonic main.tex   (or latexmk -pdf main.tex)
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+
+% Title-page fields
+\newcommand{\thesistitle}{Who Pays for Insurance in Natural Gas Markets?}
+\newcommand{\thesissubtitle}{Risk Premia, Fundamentals and the LNG Link between Henry Hub and TTF}
+\newcommand{\thesisauthor}{Edoardo Campione}
+\newcommand{\thesissupervisor}{Prof.\ John Gault}
+\newcommand{\thesismaster}{Master of Science in Commodity Trading}
+\newcommand{\thesisfaculty}{Geneva School of Economics and Management (GSEM)}
+\newcommand{\thesisuniversity}{University of Geneva}
+\newcommand{\thesisdate}{\todo{submission month} 2027}
+
+\begin{document}
+
+% ---------- Front matter (roman numerals) ----------
+\pagenumbering{roman}
+\input{frontmatter/titlepage}
+\input{frontmatter/abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\input{frontmatter/abbreviations}
+
+% ---------- Body (arabic numerals; 50-70 pages) ----------
+\cleardoublepage
+\pagenumbering{arabic}
+\input{chapters/01_introduction}
+\input{chapters/02_problem}
+\input{chapters/03_theory_literature}
+\input{chapters/04_methodology}
+\input{chapters/05_futures_premium}
+\input{chapters/06_who_holds_risk}
+\input{chapters/07_options}
+\input{chapters/08_lng_link}
+\input{chapters/09_discussion}
+\input{chapters/10_recommendations}
+\input{chapters/11_conclusion}
+
+% ---------- Bibliography ----------
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\nocite{*} % DRAFT ONLY: lists every refs.bib entry; remove once the text cites its sources
+\bibliography{refs}
+
+% ---------- Appendices (not counted in the page limit) ----------
+\appendix
+\input{appendices/A_data}
+\input{appendices/B_robustness}
+\input{appendices/C_reproducibility}
+\input{appendices/D_ai_statement}
+
+\end{document}
