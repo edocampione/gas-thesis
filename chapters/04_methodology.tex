@@ -1,38 +1,271 @@
 \chapter{Methodology and Data}\label{ch:method}
-% Budget: 7 pages. Grading: methodology 20%. Sources: data lines of each F-entry, data/README.md.
 
 \section{Research design}
-% One design per sub-question; tests fixed before results; negative results reported.
-\todo{}
 
-\section{Data collection}
-% Futures and vol surfaces (Vitol Vision: HH, TTF, WTI); COT (CFTC disaggregated, ICE Endex);
-% storage (EIA, GIE AGSI+); weather (NOAA nClimDiv, ERA5 via Open-Meteo, validated vs Eurostat);
-% LNG exports and capacity (EIA); EUR/USD (ECB). Table of sources -> appendix A.
-\todo{}
+The thesis answers each sub-question of \cref{ch:problem} with its own empirical design, and applies
+the same design to Henry Hub and TTF wherever the data allow, so that differences between the two
+markets cannot be attributed to differences in method. Four principles apply throughout.
 
-\section{Futures returns and the roll}
-% Contract rolls, log returns, roll vs spot decomposition; delivery-month quotes dropped.
-\todo{}
+First, \emph{no look-ahead}. Every variable used to predict a return is measured with information
+available before the position is opened: storage is taken from the previous month-end, positioning
+data from the day after their publication, and all normalisations (z-scores, deviations from
+seasonal averages) use trailing windows only.
 
-\section{Predictive regressions with fundamentals}
-% Storage deviation vs prior 5-year mean (known / news split), HDD z-scores vs 30/15/10y normals;
-% contract windows of 42 and 126 trading days; Newey-West errors, lags = holding months.
-\todo{}
+Second, \emph{prediction and explanation are kept apart}. Following \citet{gorton2013}, a
+fundamental known before the position is opened can \emph{predict} the premium, while a fundamental
+realised during the holding period can only \emph{explain} the payoff. Separating the two allows
+the premium to be measured net of news.
 
-\section{Option measures}
-% Put-delta pillar convention; skew = 25D call - 25D put vol; implied vs realised exercise;
-% delta-hedged VRP engine (50 lots, 60-day target, daily hedge).
-\todo{}
+Third, \emph{tests are stated as hypotheses before results} (\cref{ch:problem}), and negative
+results are reported alongside positive ones. Several of the central findings of this thesis are
+negative: positioning does not predict returns, and storage does not predict the Henry Hub premium.
 
-\section{The LNG cargo as a spread option}
-% Payoff TTF - 1.15 HH - costs; Kirk valuation; utilisation vs margin.
-\todo{}
+Fourth, \emph{every headline result is checked for robustness} against sub-periods, the exclusion of
+the 2021--22 crisis, alternative baselines for the fundamentals, and alternative cost assumptions
+(\cref{sec:robustness}).
 
-\section{Hedging strategy comparison}
-% Swaps, ATM calls, 25D calls, collars; cost and protection per unit cost.
-\todo{}
+Returns are measured in logarithms throughout and quoted from the point of view of the \emph{long}
+position, so that a negative number means that the short position earned. Statistical inference
+uses heteroskedasticity- and autocorrelation-consistent (HAC) standard errors
+\citep{newey1987} whenever observations overlap.
 
-\section{Robustness and reproducibility}
-% Sub-periods, crisis exclusions, alternative baselines; code, tests and notebooks (appendix C).
-\todo{}
+\section{Data collection}\label{sec:data}
+
+\Cref{tab:data} lists the data sources. Futures settlement prices and option implied volatilities
+for Henry Hub (NYMEX), TTF (ICE Endex) and, as a benchmark, WTI crude oil (NYMEX) were obtained from
+Vitol. Positioning data come from the US Commodity Futures Trading
+Commission (CFTC) for Henry Hub and from ICE Endex for TTF. Fundamentals come from public sources:
+the US Energy Information Administration (EIA) and Gas Infrastructure Europe (GIE) for storage, and
+NOAA and the ERA5 reanalysis \citep{hersbach2020} for weather. LNG export volumes and liquefaction
+capacity come from the EIA, and exchange rates from the European Central Bank (ECB). Full details,
+including series identifiers and coverage, are given in \cref{app:data}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Data sources}\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}lXll@{}}
+\toprule
+Variable & Source & Frequency & Period \\
+\midrule
+HH futures, per contract & NYMEX via Vitol & daily & 1990--2026 \\
+TTF futures, per contract & ICE Endex via Vitol & daily & 2013--2026 \\
+WTI futures (benchmark) & NYMEX via Vitol & daily & 1983--2026 \\
+HH and WTI implied volatility (ATM, 25-delta wings) & Vitol & daily & 2017--2026 \\
+TTF implied volatility surface (11 delta pillars, 24 contracts) & Vitol & daily & 2017--2026 \\
+HH positioning (disaggregated COT) & CFTC & weekly & 2006--2026 \\
+TTF positioning (COT) & ICE Endex & weekly & 2018--2026 \\
+US working gas in storage & EIA & monthly & 1975--2026 \\
+EU aggregate gas storage & GIE AGSI+ & daily & 2011--2026 \\
+US heating degree days & NOAA nClimDiv & monthly & 1895--2026 \\
+European heating degree days & ERA5 reanalysis (own construction) & monthly & 1980--2026 \\
+US LNG exports & EIA & monthly & 1997--2026 \\
+US liquefaction capacity by train & EIA & snapshot & 2016--2025 \\
+EUR/USD reference rate & ECB & daily & 2010--2026 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three construction choices need to be stated. First, European degree days are not published at the
+daily frequency needed here, so they were built from ERA5 daily mean temperatures at nine sites in
+the seven largest EU gas-consuming countries, weighted by national gas consumption and computed with
+the Eurostat definition (heating degree days equal $18 - T_m$ when the daily mean temperature $T_m$
+is at or below \SI{15}{\celsius}). The series tracks the official Eurostat EU27 heating degree days
+closely (monthly correlation 0.995). Second, AGSI+ reporting coverage grew until about 2015, so
+European storage is measured as the fill rate (percentage of working gas volume) rather than in
+energy units. Third, TTF quotes dated inside the delivery month, present in the early part of the
+sample, are removed, as they do not correspond to a tradable forward.
+
+Implied volatilities are end-of-day marks, not traded quotes, and no bid/ask spreads are available.
+This is a limitation for the option results and is discussed where it matters. TTF prices are in
+EUR/MWh; where they are compared with Henry Hub in money terms, they are converted to USD/MMBtu
+with the ECB reference rate and $1~\text{MWh} = 3.412~\text{MMBtu}$.
+
+\section{Futures returns and the roll}\label{sec:roll}
+
+The futures premium is measured on a rolled front-month position. The position holds the nearest
+contract that has not reached its roll date, five trading days before its last quote, and then moves
+to the next contract. On each day $t$ the log return of the position is the return of the contract
+actually held,
+\begin{equation}
+r_t = \ln \frac{F^{c(t)}_t}{F^{c(t)}_{t-1}},
+\end{equation}
+where $c(t)$ denotes the contract held on day $t$. This return is split into a \emph{spot}
+component, the change in the level of the front-month price series $P_t$, and a \emph{roll}
+component:
+\begin{equation}
+s_t = \ln \frac{P_t}{P_{t-1}}, \qquad y_t = r_t - s_t .
+\end{equation}
+The roll component is non-zero only on roll days, when it equals $\ln(F^{\text{old}}_{t-1} /
+F^{\text{new}}_{t-1})$: negative when the curve is in contango and the position must buy the next
+contract above the one it sells. A persistently negative total return accompanied by a flat spot
+drift therefore shows that forward prices exceed the spot prices they converge to, which is the
+premium this thesis tests. Annualised returns are the mean daily log return multiplied by 252; the
+$t$-statistic is that of the mean daily total return. The share of calendar years in which the
+short position earned is reported as a measure of persistence.
+
+Where on the curve the premium sits is measured contract by contract. For each expired contract $i$
+the \emph{drift} is the log change from $h$ trading days before the last trade to the final settle,
+\begin{equation}
+d_i(h) = \ln \frac{F_{i,T_i}}{F_{i,T_i-h}},
+\end{equation}
+with $h = 42$ (about two months) and $h = 126$ (about six months). Averaging $d_i$ by calendar
+delivery month shows whether the premium is concentrated in winter contracts. A paper storage trade
+(long the April--October strip and short the following November--March strip, opened on the first
+trading day of March and held to expiry) measures the winter--summer spread premium net of storage
+costs, which cancel between the legs.
+
+Return on capital is not measured. No historical margin series is available, so returns are quoted
+per contract and drawdowns are reported as the measure of the capital a position would have
+required.
+
+\section{Predictive regressions with fundamentals}\label{sec:fundamentals}
+
+\paragraph{Storage.} Storage is measured as the deviation from the average of the same calendar month
+in the previous five years,
+\begin{equation}
+\text{dev}_m = \frac{S_m}{\frac{1}{5}\sum_{k=1}^{5} S_{m-12k}} - 1,
+\end{equation}
+using EIA end-of-month working gas for the United States and AGSI+ month-end fill for the EU. For a
+contract window opened in month $m_0$ and closed in month $m_1$, \emph{storage known} is the
+deviation at the end of month $m_0 - 1$ (known within about a week from weekly reports), and
+\emph{storage news} is the deviation at the end of $m_1$ minus storage known.
+
+\paragraph{Weather.} Heating degree days are expressed as a z-score against the same calendar month
+in a trailing normal period of 30, 15 or 10 years, and averaged over the months of the window. The
+three normals are used because winters since 1990 have been milder than older normals, which bears
+directly on how much of the winter drift can be called a risk premium (\cref{sec:robustness}).
+
+\paragraph{Tests.} Four hypotheses are tested on winter contracts (November--March delivery), each
+by ordinary least squares with Newey--West standard errors and a lag length equal to the holding
+period in months:
+\begin{align}
+\text{H1 (curve):}\quad & \ln(F_3/F_2)_t = \alpha_{\text{month}} + \beta\,\text{dev}^{\text{known}}_t + \varepsilon_t, \\
+\text{H2 (premium):}\quad & d_i(h) = \alpha + \beta\,\text{dev}^{\text{known}}_i + \varepsilon_i, \\
+\text{H3 (option insurance):}\quad & \text{skew}_t = \alpha_{\text{month}} + \beta\,\text{dev}^{\text{known}}_t + \varepsilon_t, \\
+\text{H4 (payoff):}\quad & d_i(h) = \alpha + \beta\,\text{news}_i + \gamma\,\text{wx}_i + \varepsilon_i .
+\end{align}
+In H1 and H3 the dependent variable is demeaned by calendar month, so the tests use variation in
+storage rather than the seasonal cycle. In H4 the constant $\alpha$ is the premium net of realised
+fundamentals. Tercile sorts on storage known and on weather complement the regressions and show the
+insurance profile of the payoff. The Henry Hub and TTF tests are run on the same 50 winter contracts
+(November 2016 to March 2026 delivery) so the two markets are compared on common windows.
+
+\section{Positioning and hedging pressure}\label{sec:cot}
+
+Positioning is measured as each trader group's net position as a share of open interest (Henry Hub:
+producer/merchants, swap dealers, managed money and other reportables) or of the group's gross
+position (TTF: commercial firms and investment funds). Average positions describe who holds the
+risk structurally.
+
+The dynamic version of hedging pressure \citep{deroon2000} is tested with predictive regressions of
+the rolled long return over the next 5, 10 and 21 trading days on the net position, expressed as a
+z-score against the trailing three years. Positions are as of Tuesday and published on Friday, so
+they enter only from the following trading day. The seasonal version compares calendar-month
+profiles of positioning anomalies (net position minus its trailing 52-week mean) with the monthly
+profile of returns. Profile correlations are assessed with permutation tests, positioning measured
+before the month is compared with positioning measured after it, and a rule that selects months from
+earlier years' positioning is evaluated out of sample.
+
+\section{Option measures}\label{sec:options}
+
+Options are priced with the Black-76 model with a zero interest rate. The volatility surface is
+quoted in delta pillars under a put-delta convention, so the 0.25 pillar is the 25-delta put and the
+0.75 pillar the 25-delta call. Wing strikes are recovered from each wing's own implied volatility by
+inverting the Black-76 delta.
+
+\paragraph{Skew.} The price of tail insurance is measured by the skew,
+\begin{equation}
+\text{skew} = \sigma_{25\Delta\text{C}} - \sigma_{25\Delta\text{P}},
+\end{equation}
+in volatility points, positive when upside protection is dearer than downside protection. Skew is
+reported by calendar delivery month, by months to delivery and by regime. For TTF the full smile
+(11 pillars from the 1-delta to the 99-delta) is also used.
+
+\paragraph{Implied versus realised exercise.} Skew shows where insurance is \emph{priced}, not
+whether it is \emph{overpriced}. The second question is answered by comparing, 42 trading days
+before expiry, the risk-neutral probability that each 25-delta option finishes in the money,
+$N(d_2)$ for calls and $N(-d_2)$ for puts, with the share of contracts in which it actually did. A
+$z$-statistic tests the difference.
+
+\paragraph{Variance risk premium.} The return to selling volatility is measured with a delta-hedged
+short-option backtest in the spirit of \citet{bouchouev2023}. On the first business day of each
+month the strategy sells 50 lots of an at-the-money straddle, a 25-delta put or a 25-delta call on
+the contract whose expiry is closest to 60 business days away (within 15 days), and hedges the delta
+daily with futures until expiry. Daily profit and loss is the option mark-to-market plus the hedge
+profit and loss. Performance is reported as total profit and loss, win rate, annualised Sharpe ratio
+of daily profit and loss, maximum drawdown and profit and loss as a share of premium collected. The
+same engine and rules are applied to Henry Hub (10{,}000~MMBtu per lot) and TTF (730~MWh per lot) over
+the same window, which yields 115 trades in each market. Results are before transaction costs and
+bid/ask spreads, and options are assumed to expire with the futures.
+
+\section{The LNG cargo as a spread option}\label{sec:lng}
+
+A US LNG offtake contract is modelled on the standard Gulf Coast terms: the buyer pays a fixed
+liquefaction fee every month whether or not it lifts the cargo and, if it lifts, pays 115\% of Henry
+Hub for the feed gas, ships the cargo and sells it at TTF. Because cargoes can be cancelled with about
+two months' notice and the fee is sunk, each monthly cargo is a call option on the transatlantic
+spread:
+\begin{equation}
+\Pi = \max\left(\text{TTF} - 1.15\,\text{HH} - c_{\text{ship}} - c_{\text{regas}},\, 0\right),
+\end{equation}
+with all prices in USD/MMBtu. The base case uses a fee of \$2.50, shipping of \$0.80 and
+regasification of \$0.40 per MMBtu, with sensitivity ranges of \$2.25--3.00 for the fee and
+\$0.60--1.50 for shipping. The lifting decision is taken on the first common trading day two months
+before delivery using forward prices. The option is valued with Kirk's spread-option approximation
+\citep{kirk1995} using trailing realised volatilities and correlation, which separates intrinsic
+from time value. The model is validated against the cargo cancellations reported in 2020.
+
+The role of export capacity is measured by utilisation, monthly LNG exports divided by installed
+baseload liquefaction capacity (EIA nameplate, dated by first LNG), and its relation to the forward
+cargo margin is estimated with a piecewise-linear (``hockey-stick'') regression with a kink at
+zero. Months of the Freeport outage (June 2022 to February 2023) are flagged and excluded from the
+fit. The 2026 supply shock is analysed as an event study: cumulative log price moves from the close
+before 2 March 2026, the forward cargo margin, utilisation, and the change in at-the-money volatility
+and skew for the August 2026 contract in the 20 trading days before and after the shock.
+
+\section{Hedging strategy comparison}\label{sec:hedging}
+
+A consumer must buy one MMBtu of Henry Hub gas in a given delivery month and chooses a hedge $h$
+trading days before the contract's last quote, with $h$ equal to 42, 126 or 252. The bill is paid at
+the final settle $F_T$. With $F_0$ the futures price at entry and $C(\cdot)$, $P(\cdot)$ Black-76
+call and put premiums at the surface volatilities, the cost per MMBtu of each strategy is:
+\begin{align*}
+\text{unhedged:}\quad & F_T \\
+\text{swap:}\quad & F_0 \\
+\text{ATM call:}\quad & \min(F_T, F_0) + C(F_0) \\
+\text{25-delta call:}\quad & \min(F_T, K_c) + C(K_c) \\
+\text{collar:}\quad & \min\left(\max(F_T, K_p), K_c\right) + C(K_c) - P(K_p)
+\end{align*}
+where $K_c$ and $K_p$ are the 25-delta call and put strikes. The \emph{hedging cost} of a strategy is
+its mean cost minus $F_T$, as a share of $F_0$: what the hedge costs on average relative to staying
+unhedged. For the swap it equals the forward premium. Protection is measured by the budget overrun,
+cost$/F_0 - 1$, at its 95th percentile and its maximum. \emph{Protection per unit of cost} is the
+reduction in the 95th-percentile overrun relative to staying unhedged, per percentage point of
+expected hedging cost. The swap cost is also computed from futures alone back to 1991, which gives a
+much longer sample than the option data. Results are reported for all years, excluding 2021--22, and
+for 2021--22 alone, since the crisis is precisely when insurance pays out.
+
+\section{Robustness and reproducibility}\label{sec:robustness}
+
+Each headline result is subjected to the following checks, reported in the results chapters and in
+\cref{app:robust}:
+\begin{itemize}
+\item \emph{Sub-periods}: before and after 2007 for Henry Hub futures, and the 2017--2020, 2021--2023
+and 2024--2026 regimes for options.
+\item \emph{Crisis exclusion}: results with and without windows starting between October 2021 and
+December 2022.
+\item \emph{Alternative baselines}: three-year instead of five-year storage averages; 30-, 15- and
+10-year weather normals. The last check addresses the main alternative explanation of the winter
+drift, namely that winters have been repeatedly milder than an outdated normal.
+\item \emph{Cost assumptions}: the full range of LNG fee and shipping costs.
+\item \emph{Data quality}: the share of stale (unchanged) volatility marks, and whether the option
+results hold when marks are freshest.
+\end{itemize}
+Because several signals, horizons and splits are tested, only results that survive these checks are
+claimed as findings, and the number of tests behind each result is stated.
+
+All results are produced by a single code base: a Python package that implements the methods above,
+a set of notebooks, one per analysis, and automated tests of the core calculations. Tables and
+figures in this thesis are exported directly from the notebooks so that numbers in the text cannot
+drift from the analysis (\cref{app:repro}).
