@@ -1,14 +1,203 @@
 \chapter{The LNG Link between Henry Hub and TTF}\label{ch:lng}
-% Budget: 6 pages. Sub-question 4. Findings F09, F10, F12; claims C13-C17, C21. Notebook 08.
 
-\section{An LNG offtake contract as a spread option}
-\todo{}
+The previous chapters found the same curve signature in Henry Hub and TTF but very different
+premiums, skews and variance premiums. This chapter asks what connects the two markets and why
+Europe's tail risk differs from Henry Hub's. The link is physical: US liquefied natural gas (LNG)
+exports buy gas at Henry Hub and deliver it to Europe. A US offtake contract is an option on the
+spread between the two hubs, and US export capacity determines when that option caps European
+prices and when it does not. The chapter values the option (\cref{sec:lng}), shows how the value of
+the link depends on export capacity, and tests the account out of sample on the 2026 supply shock.
 
-\section{Two regimes}
-\todo{}
+\section{An LNG offtake contract as a spread option}\label{sec:lng-option}
 
-\section{Export capacity as a cap}
-\todo{}
+Under the standard Gulf Coast terms the buyer pays a fixed liquefaction fee every month and, if it
+lifts the cargo, pays 115\% of Henry Hub for the feed gas, ships the cargo and sells it in Europe.
+The fee is sunk and cargoes can be cancelled about two months ahead, so each monthly cargo is a call
+option on TTF minus 1.15 times Henry Hub minus shipping and regasification costs. With a fee of
+\$2.50, shipping of \$0.80 and regasification of \$0.40 per MMBtu, the buyer lifts a cargo when the
+forward margin two months before delivery is positive.\todo{cite the SPA terms (115\% HH plus fixed
+fee) from Cheniere / Sabine Pass filings}
 
-\section{The 2026 supply shock: an out-of-sample test}
-\todo{}
+The model is validated against the one episode in which buyers are known to have exercised the
+option to cancel. \Cref{fig:cargomargin} shows the forward margin at each lifting decision for
+deliveries from March 2016 to February 2027, and the margin actually realised at delivery. The model
+cancels every delivery from April to October 2020, when the margin was deeply negative, which
+matches the cargo cancellations reported for summer 2020.\todo{cite IEA / OIES on the 2020
+cargo cancellations} It also cancels four deliveries at the margin, where the forward margin was
+only slightly negative: August and September 2019, December 2020 and January 2021. The last of these
+would in fact have earned \$2.80 per MMBtu, a reminder that the decision is taken on forward prices.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch8_cargo_margin}
+\caption{Forward cargo margin (TTF minus 1.15 Henry Hub minus shipping and regasification, in
+USD/MMBtu) at the lifting decision two months before delivery, and the margin realised at delivery.
+Open circles mark cargoes the model cancels. The dotted line is the \$2.50 liquefaction fee.
+Deliveries March 2016 to February 2027.}\label{fig:cargomargin}
+\end{figure}
+
+Valued with Kirk's approximation \citep{kirk1995} using trailing realised volatilities and
+correlation, the option is almost entirely intrinsic: its time value averages \$0.30 per MMBtu and
+never exceeds \$1.83. The daily returns of the two hubs are only loosely related (the rolling
+63-day correlation averages 0.12 and is below 0.3 in 89\% of months), so the link between Henry Hub
+and TTF is not daily arbitrage. It works through the physical decision to lift or cancel cargoes.
+
+\section{Two regimes}\label{sec:lng-regimes}
+
+\Cref{tab:contractvalue} reports the value of the contract by delivery year. Between 2016 and 2020
+the option paid less than its fee in every year except 2018: the mean payoff per cargo was \$0.24
+to \$2.73 against a fee of \$2.50, and in 2020 two thirds of cargoes were cancelled. From 2021 the
+picture reverses. The mean payoff was \$5.63 in 2021, \$30.53 in 2022 and \$13.57 in 2023, and it
+has stayed well above the fee since (\$7.12 in 2024, \$7.59 in 2025 and \$10.60 in 2026).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Value of a US LNG offtake contract by delivery year}\label{tab:contractvalue}
+\input{tables/ch8_contract_value}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} USD/MMBtu. \emph{Lifted}: share of monthly cargoes with a positive forward margin
+at the decision date. \emph{Spread}: mean forward TTF minus 1.15 Henry Hub at the decision date.
+\emph{Payoff}: mean forward margin locked in after shipping (\$0.80) and regasification
+(\$0.40), averaged over all monthly cargoes with cancelled cargoes counted as zero. \emph{Payoff net of fee}: payoff minus the \$2.50 liquefaction fee. 2016 covers March to
+December deliveries. TTF converted at the ECB EUR/USD reference rate.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The two regimes do not depend on the cost assumptions. Across fees of \$2.25 to \$3.00 and shipping
+costs of \$0.60 to \$1.50, the mean payoff net of the fee is between $-\$1.0$ and $-\$2.4$ per cargo in
+2016--2020 and between $+\$12.9$ and $+\$14.5$ in 2021--2023 (\cref{tab:costsensitivity} in
+\cref{app:robust}). Shipping rates spiked in 2021--22, so the flat cost assumption overstates the
+margins of that period, but not enough to change their sign. Because cargoes can also be sent to
+Asia, which this model ignores, the values are a lower bound on what the contract was worth.
+
+For a European buyer the contract converts TTF exposure into Henry Hub exposure plus a spread option.
+In the first regime that option was worth less than it cost; in the second it was the most valuable
+insurance a European buyer could have held. The next section explains what changed.
+
+\section{Export capacity as a cap}\label{sec:lng-cap}
+
+While US terminals have spare capacity, a wider transatlantic spread draws more cargoes to Europe,
+and those cargoes push TTF back towards the delivered cost of US gas. Once terminals are full, a wider
+spread cannot raise exports, and nothing on the US side limits how far TTF can rise. If this is
+right, utilisation of US liquefaction capacity should rise with the forward margin while the margin is
+negative and stop rising once it is positive, and large margins should occur only when terminals are
+full.
+
+\Cref{fig:utilisation} plots monthly US LNG exports as a share of installed baseload capacity against
+the forward cargo margin for 2017--2026. Utilisation averages 72\% in months with a negative margin
+and about 100\% in months with a margin above \$1. The piecewise-linear fit has a slope of 0.354 per
+dollar below zero and 0.006 above: utilisation responds strongly while cargoes are out of the money
+and not at all once they are in it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch8_utilisation}
+\caption{US LNG exports as a share of installed baseload liquefaction capacity against the forward
+cargo margin, monthly, 2017--2026. Months of the Freeport outage (June 2022 to February 2023) are
+shown as open circles and excluded from the fit: utilisation $= 0.98 + 0.354\min(m,0) +
+0.006\max(m,0)$.}\label{fig:utilisation}
+\end{figure}
+
+\Cref{tab:capacitystate} reports the margin by the state of US terminals. With spare capacity
+(utilisation below 95\%) the median margin was \$0.74 and the largest ever observed was \$5.75. At
+capacity the margin averaged \$6.80 and reached \$32.60. Two episodes illustrate the mechanism. In
+June to August 2020, with margins negative, utilisation fell to 37--44\% as buyers cancelled
+cargoes. In June to November 2022, when the Freeport terminal was shut by an outage, utilisation
+fell to 86--90\% while margins were at record highs: capacity, not demand, was binding.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Forward cargo margin by the state of US export capacity}\label{tab:capacitystate}
+\input{tables/ch8_capacity_state}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Forward cargo margin in USD/MMBtu, monthly 2017--2026, Freeport outage months
+excluded. Utilisation is exports divided by installed baseload nameplate capacity (EIA), dated by
+first LNG.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+This explains the regimes of the previous section and the timing of the option results in
+\cref{ch:options}. Before 2021 US terminals had slack, so US gas capped TTF and the TTF option
+surface looked like Henry Hub's. From 2021 terminals were full, the cap stopped binding, and Europe
+kept its upside tail. The relationship is an equilibrium, not a causal estimate: plants run when
+they are profitable. Its testable content is that large margins occur only at capacity, and in no
+month with spare capacity did the margin exceed \$5.75. Utilisation is also measured against nameplate capacity, and from 2024
+it exceeds 100\% because some new plants export above their baseload rating.
+
+A natural question is whether the growth of LNG exports added long hedging demand in Henry Hub, as
+exporters buying feed gas hedge their purchases. The positioning data show no such footprint. Across
+2012--2025 the yearly net position of producer/merchants became \emph{more} short as exports grew
+(correlation $-0.47$), and swap-dealer positioning shows no relationship ($+0.08$). The Henry Hub
+premium of \cref{ch:premium} has to come from domestic consumers, not from LNG exporters.
+
+\section{The 2026 supply shock: an out-of-sample test}\label{sec:lng-2026}
+
+On 2 March 2026 TTF jumped on the loss of Middle East LNG supply.\todo{cite IEA Gas Market Report /
+OIES on the size, cause and duration of the 2026 disruption} Nothing changed in the United States,
+and US terminals were already full: exports had run at 93--99\% of peak nameplate capacity since
+November 2025 and did not rise after the shock. This is the situation in which the capacity account
+makes a clear prediction: the shock should raise TTF, blow out the transatlantic margin and reprice
+European upside insurance, while leaving Henry Hub largely unaffected. Unlike in 2022, when the
+Freeport outage reduced US exports at the same time, there was no US-side disturbance.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch8_event_2026}
+\caption{Cumulative front-month log price move from the close before 2 March 2026, roll jumps
+removed. TTF in EUR/MWh, Henry Hub in USD/MMBtu. January to early December 2026.}\label{fig:event2026}
+\end{figure}
+
+\Cref{fig:event2026,tab:event2026} show the outcome. TTF rose 33\% on the day, 51\% within a week and
+99\% by early December. Henry Hub rose 11\% in the first week, then fell back to within 1\% of its
+pre-shock level after one and six months; its later rise is its own seasonal winter move. The
+forward cargo margin rose from about \$3--6 for deliveries decided before the shock to \$10--12 for
+May to September 2026 deliveries and \$15--20 for October to December, against a maximum of \$5.75
+ever observed with spare US capacity. Option markets repriced in the same direction: on the August
+2026 contract TTF at-the-money volatility rose from 52\% to 97\% and its skew from +21 to +48 points,
+while Henry Hub volatility rose from 47\% to 54\% and its skew from +2 to +8. The correlation of
+daily Henry Hub and TTF returns rose only from 0.18 to 0.27.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{The 2026 supply shock in Henry Hub and TTF}\label{tab:event2026}
+\input{tables/ch8_event_2026}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Price moves are cumulative front-month log returns from the close before
+2 March 2026 (roll jumps removed), TTF in EUR. Option measures are means over the 20 trading days
+before and after the shock for the August 2026 contract.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Holders of US cargo options collected the tail. April 2026 cargoes, whose lifting decision was taken
+in early February, realised a margin of \$13.70 against \$6.10 locked in at the forward, and the
+September to November deliveries beat their forward margins by \$3.60 to \$9.20. Over the year, the
+mean payoff of a 2026 cargo was \$10.60 against the \$2.50 fee.
+
+The 2026 shock therefore reproduces the capacity mechanism out of sample, in four separate measures
+(prices, the margin, utilisation and option prices). It is one event, and its cause, size and
+duration come from outside sources rather than from the data used here. But the prediction was
+conditional and specific, and it held: with US terminals full, a foreign supply shock stays in
+Europe, and Henry Hub is insulated.
+
+\section{Summary}\label{sec:lng-summary}
+
+A US LNG offtake contract is an option on TTF minus Henry Hub, and its value depends on export
+capacity. With spare capacity (2016--2020) the option was cheap, often worth less than its fee, and
+US gas capped European prices. With terminals full (from 2021) the cap stopped binding, the spread
+widened far beyond anything seen with spare capacity, and Europe kept its upside tail. The 2026
+supply shock confirmed this out of sample. The link explains the differences found in the previous
+chapters: why TTF prices upside insurance in every delivery month since 2021, why its futures premium
+is swamped by price drift, and why Henry Hub, insulated by full terminals, kept a stable premium
+earned from domestic consumers.
