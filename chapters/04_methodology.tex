@@ -18,14 +18,20 @@ the premium to be measured net of news.
 
 Third, \emph{tests are stated as hypotheses before results} (\cref{ch:problem}), and negative
 results are reported alongside positive ones. Several of the central findings of this thesis are
-negative: positioning does not predict returns, and storage does not predict the Henry Hub premium.
+negative: positioning does not predict returns, storage does not predict the Henry Hub premium, and
+the Henry Hub futures premium itself is not statistically significant.
 
 Fourth, \emph{every headline result is checked for robustness} against sub-periods, the exclusion of
 the 2021--22 crisis, alternative baselines for the fundamentals, and alternative cost assumptions
 (\cref{sec:robustness}).
 
-Returns are measured in logarithms throughout and quoted from the point of view of the \emph{long}
-position, so that a negative number means that the short position earned. Statistical inference
+Returns are \emph{simple} (arithmetic) returns and are quoted from the point of view of the
+\emph{long} position, so that a negative number means that the short position earned. Simple returns
+are the correct measure of a risk premium: if the forward price equals the expected spot price, the
+expected simple return of a futures position is exactly zero. The expected log return is then
+negative by about half the variance (Jensen's inequality), which at the 50\% annual volatility of
+Henry Hub amounts to some 13 percentage points a year and would show a premium where there is none.
+Log changes are used only for curve shapes and price paths, never for average returns. Statistical inference
 uses heteroskedasticity- and autocorrelation-consistent (HAC) standard errors
 \citep{newey1987} whenever observations overlap.
 
@@ -85,29 +91,32 @@ with the ECB reference rate and $1~\text{MWh} = 3.412~\text{MMBtu}$.
 
 The futures premium is measured on a rolled front-month position. The position holds the nearest
 contract that has not reached its roll date, five trading days before its last quote, and then moves
-to the next contract. On each day $t$ the log return of the position is the return of the contract
+to the next contract. On each day $t$ the return of the position is the return of the contract
 actually held,
 \begin{equation}
-r_t = \ln \frac{F^{c(t)}_t}{F^{c(t)}_{t-1}},
+r_t = \frac{F^{c(t)}_t}{F^{c(t)}_{t-1}} - 1,
 \end{equation}
 where $c(t)$ denotes the contract held on day $t$. This return is split into a \emph{spot}
 component, the change in the level of the front-month price series $P_t$, and a \emph{roll}
 component:
 \begin{equation}
-s_t = \ln \frac{P_t}{P_{t-1}}, \qquad y_t = r_t - s_t .
+s_t = \frac{P_t}{P_{t-1}} - 1, \qquad y_t = r_t - s_t ,
 \end{equation}
-The roll component is non-zero only on roll days, when it equals $\ln(F^{\text{old}}_{t-1} /
-F^{\text{new}}_{t-1})$: negative when the curve is in contango and the position must buy the next
-contract above the one it sells. A persistently negative total return accompanied by a flat spot
-drift therefore shows that forward prices exceed the spot prices they converge to, which is the
-premium this thesis tests. Annualised returns are the mean daily log return multiplied by 252; the
-$t$-statistic is that of the mean daily total return. The share of calendar years in which the
-short position earned is reported as a measure of persistence.
+so that the split is additive. The roll component is non-zero only on roll days, when it is negative
+if the curve is in contango and the position must buy the next contract above the one it sells.
+Annualised returns are the mean daily return multiplied by 252; the $t$-statistic is that of the
+mean daily total return. The mean total return is the premium: negative when forward prices on
+average exceed the spot prices they converge to. The roll component on its own is not the premium,
+since most of it is the predictable seasonal shape of the curve, which the spot price recovers as
+the contracts converge. The share of calendar years in which the short position earned is reported
+for description only: with no premium at all and the volatility of gas, the short would still win
+about 60\% of years, because the median compounded annual return lies below zero.
 
 Where on the curve the premium sits is measured contract by contract. For each expired contract $i$
-the \emph{drift} is the log change from $h$ trading days before the last trade to the final settle,
+the \emph{drift} is the simple change from $h$ trading days before the last trade to the final
+settle,
 \begin{equation}
-d_i(h) = \ln \frac{F_{i,T_i}}{F_{i,T_i-h}},
+d_i(h) = \frac{F_{i,T_i}}{F_{i,T_i-h}} - 1,
 \end{equation}
 with $h = 42$ (about two months) and $h = 126$ (about six months). Averaging $d_i$ by calendar
 delivery month shows whether the premium is concentrated in winter contracts. A paper storage trade
@@ -115,9 +124,10 @@ delivery month shows whether the premium is concentrated in winter contracts. A 
 trading day of March and held to expiry) measures the winter--summer spread premium net of storage
 costs, which cancel between the legs.
 
-Return on capital is not measured. No historical margin series is available, so returns are quoted
-per contract and drawdowns are reported as the measure of the capital a position would have
-required.
+No historical margin series is available, so return on a margin account is not measured. The
+capital view is instead that of a fully collateralised short, holding cash equal to the notional and
+rebalanced daily, whose compounded growth, maximum drawdown and worst year are reported
+(\cref{ch:recs}); scaled-down exposures show how much collateral the position needs to survive.
 
 \section{Predictive regressions with fundamentals}\label{sec:fundamentals}
 
