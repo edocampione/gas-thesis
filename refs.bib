@@ -1,11 +1,8 @@
 % Bibliography (Harvard author-year via natbib + agsm).
-% STATUS: every entry below was entered from memory (docs/thesis_argument.md section 7).
-% VERIFY each one against the source (authors, year, title, journal, volume, pages) and the result
-% it is cited for, then move it above the line "VERIFIED" ... "UNVERIFIED".
+% Entries checked against publisher / RePEc / JSTOR records in December 2026. Remaining caveats are
+% noted in comments. Claims made in the text must match the notes below.
 
 % ======================= VERIFIED =======================
-
-% ======================= UNVERIFIED =====================
 
 % --- Econometrics
 @article{newey1987,
@@ -15,14 +12,19 @@
 
 % --- Normal backwardation and hedging pressure
 @book{keynes1930,
-  author = {Keynes, John Maynard}, title = {A Treatise on Money}, year = {1930},
-  publisher = {Macmillan}, address = {London}}
+  author = {Keynes, John Maynard},
+  title = {A Treatise on Money. Volume {II}: The Applied Theory of Money},
+  year = {1930}, publisher = {Macmillan}, address = {London}}
+% Normal backwardation: chapter 29.
 @book{hicks1939,
-  author = {Hicks, John R.}, title = {Value and Capital}, year = {1939},
-  publisher = {Oxford University Press}, address = {Oxford}}
+  author = {Hicks, John R.},
+  title = {Value and Capital: An Inquiry into Some Fundamental Principles of Economic Theory},
+  year = {1939}, publisher = {Clarendon Press}, address = {Oxford}}
 @article{hirshleifer1988,
   author = {Hirshleifer, David}, title = {Residual Risk, Trading Costs, and Commodity Futures Risk Premia},
   journal = {Review of Financial Studies}, year = {1988}, volume = {1}, number = {2}, pages = {173--193}}
+% Cite for: with costly participation, premia depend on residual (non-systematic) risk and hedgers'
+% revenue risk. Not for "either sign".
 @article{bessembinder1992,
   author = {Bessembinder, Hendrik}, title = {Systematic Risk, Hedging Pressure, and Risk Premiums in Futures Markets},
   journal = {Review of Financial Studies}, year = {1992}, volume = {5}, number = {4}, pages = {637--667}}
@@ -34,16 +36,25 @@
   author = {Kang, Wenjin and Rouwenhorst, K. Geert and Tang, Ke},
   title = {A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets},
   journal = {Journal of Finance}, year = {2020}, volume = {75}, number = {1}, pages = {377--417}}
+% Speculators demand liquidity short term; hedgers provide it; long-term = hedging demand.
+@article{acharya2013,
+  author = {Acharya, Viral V. and Lochstoer, Lars A. and Ramadorai, Tarun},
+  title = {Limits to Arbitrage and Hedging: Evidence from Commodity Markets},
+  journal = {Journal of Financial Economics}, year = {2013}, volume = {109}, number = {2}, pages = {441--465}}
 
 % --- Consumer-side premium, demand risk and skew
 @article{bessembinder2002,
   author = {Bessembinder, Hendrik and Lemmon, Michael L.},
   title = {Equilibrium Pricing and Optimal Hedging in Electricity Forward Markets},
   journal = {Journal of Finance}, year = {2002}, volume = {57}, number = {3}, pages = {1347--1382}}
+% Forward premium rises with expected demand and demand variance (positive skew); forward > expected
+% spot only in those states.
 @article{longstaff2004,
   author = {Longstaff, Francis A. and Wang, Ashley W.},
   title = {Electricity Forward Prices: A High-Frequency Empirical Analysis},
   journal = {Journal of Finance}, year = {2004}, volume = {59}, number = {4}, pages = {1877--1900}}
+% Premia related to volatility of unexpected demand, prices, revenues. Do not cite a sign (convention
+% E[(S-F)/F] in the working paper).
 
 % --- Theory of storage and fundamentals
 @article{kaldor1939,
@@ -68,41 +79,62 @@
   title = {An Anatomy of Commodity Futures Risk Premia},
   journal = {Journal of Finance}, year = {2014}, volume = {69}, number = {1}, pages = {453--482}}
 
-% --- Producer hedging demand
-@article{acharya2013,
-  author = {Acharya, Viral V. and Lochstoer, Lars A. and Ramadorai, Tarun},
-  title = {Limits to Arbitrage and Hedging: Evidence from Commodity Markets},
-  journal = {Journal of Financial Economics}, year = {2013}, volume = {109}, number = {2}, pages = {441--465}}
-
-% --- Natural gas price dynamics and volatility
+% --- Natural gas prices and premia
 @article{mu2007,
   author = {Mu, Xiaoyi}, title = {Weather, Storage, and Natural Gas Price Dynamics: Fundamentals and Volatility},
   journal = {Energy Economics}, year = {2007}, volume = {29}, number = {1}, pages = {46--63}}
 @article{brown2008,
   author = {Brown, Stephen P. A. and Y{\"u}cel, Mine K.}, title = {What Drives Natural Gas Prices?},
   journal = {Energy Journal}, year = {2008}, volume = {29}, number = {2}, pages = {45--60}}
+@article{modjtahedi2005,
+  author = {Modjtahedi, Bagher and Movassagh, Nahid},
+  title = {Natural-Gas Futures: Bias, Predictive Performance, and the Theory of Storage},
+  journal = {Energy Economics}, year = {2005}, volume = {27}, number = {4}, pages = {617--637}}
+@article{haff2008,
+  author = {Hob{\ae}k Haff, Ingrid and Lindqvist, Ola and L{\o}land, Anders},
+  title = {Risk Premium in the {UK} Natural Gas Forward Market},
+  journal = {Energy Economics}, year = {2008}, volume = {30}, number = {5}, pages = {2420--2440}}
+@article{martinez2018,
+  author = {Mart{\'i}nez, Beatriz and Torr{\'o}, Hip{\`o}lit},
+  title = {Analysis of Risk Premium in {UK} Natural Gas Futures},
+  journal = {International Review of Economics \& Finance}, year = {2018}, volume = {58}, pages = {621--636}}
+
+% --- Variance risk premia
 @article{trolle2010,
   author = {Trolle, Anders B. and Schwartz, Eduardo S.}, title = {Variance Risk Premia in Energy Commodities},
   journal = {Journal of Derivatives}, year = {2010}, volume = {17}, number = {3}, pages = {15--32}}
+@article{prokopczuk2017,
+  author = {Prokopczuk, Marcel and Symeonidis, Lazaros and Wese Simen, Chardin},
+  title = {Variance Risk in Commodity Markets},
+  journal = {Journal of Banking \& Finance}, year = {2017}, volume = {81}, pages = {136--149}}
 
-% --- Spread options and LNG
+% --- Spread options, LNG and market integration
 @article{margrabe1978,
   author = {Margrabe, William}, title = {The Value of an Option to Exchange One Asset for Another},
   journal = {Journal of Finance}, year = {1978}, volume = {33}, number = {1}, pages = {177--186}}
 @incollection{kirk1995,
-  author = {Kirk, Ewan}, title = {Correlation in the Energy Markets},
-  booktitle = {Managing Energy Price Risk}, publisher = {Risk Publications}, address = {London},
-  year = {1995}, pages = {71--78}}
+  author = {Kirk, Ed}, title = {Correlation in the Energy Markets},
+  booktitle = {Managing Energy Price Risk}, editor = {Jameson, Robert},
+  publisher = {Risk Publications and Enron}, address = {London}, year = {1995}, pages = {71--78}}
+% Editor attribution from secondary citations.
+@article{siliverstovs2005,
+  author = {Siliverstovs, Boriss and L'H{\'e}garet, Guillaume and Neumann, Anne and von Hirschhausen, Christian},
+  title = {International Market Integration for Natural Gas? {A} Cointegration Analysis of Prices in {Europe}, {North America} and {Japan}},
+  journal = {Energy Economics}, year = {2005}, volume = {27}, number = {4}, pages = {603--615}}
+@article{neumann2009,
+  author = {Neumann, Anne}, title = {Linking Natural Gas Markets -- Is {LNG} Doing its Job?},
+  journal = {Energy Journal}, year = {2009}, volume = {30}, number = {Special Issue}, pages = {187--200}}
 
 % --- Oil benchmark (context only)
 @book{bouchouev2023,
   author = {Bouchouev, Ilia}, title = {Virtual Barrels: Quantitative Trading in the Oil Market},
+  series = {Springer Texts in Business and Economics},
   year = {2023}, publisher = {Springer}, address = {Cham}}
 @article{hamilton2014,
   author = {Hamilton, James D. and Wu, Jing Cynthia}, title = {Risk Premia in Crude Oil Futures Prices},
   journal = {Journal of International Money and Finance}, year = {2014}, volume = {42}, pages = {9--37}}
 
-% --- Data sources (cite in ch. 4 / appendix A)
+% --- Data sources
 @misc{gie_agsi,
   author = {{Gas Infrastructure Europe}}, title = {{AGSI+} Aggregated Gas Storage Inventory},
   year = {2026}, howpublished = {\url{https://agsi.gie.eu}}, note = {Accessed 10 December 2026}}
@@ -110,6 +142,6 @@
   author = {{U.S. Energy Information Administration}}, title = {Natural Gas Underground Storage},
   year = {2026}, howpublished = {\url{https://www.eia.gov/naturalgas/}}, note = {Accessed December 2026}}
 @article{hersbach2020,
-  author = {Hersbach, Hans and others}, title = {The {ERA5} Global Reanalysis},
+  author = {Hersbach, Hans and Bell, Bill and Berrisford, Paul and others}, title = {The {ERA5} Global Reanalysis},
   journal = {Quarterly Journal of the Royal Meteorological Society}, year = {2020}, volume = {146},
   number = {730}, pages = {1999--2049}}

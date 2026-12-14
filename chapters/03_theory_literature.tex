@@ -1,38 +1,249 @@
 \chapter{Theoretical Framework and Literature Review}\label{ch:theory}
-% Budget: 9 pages. Grading: use of theories 20%. Sources: thesis_argument.md section 7.
-% Every citation must be verified against the source before use (refs.bib entries marked VERIFY).
 
-\section{Normal backwardation and hedging pressure}
-% Keynes 1930, Hicks 1939, Hirshleifer 1988, Bessembinder 1992, de Roon et al. 2000;
-% Kang, Rouwenhorst and Tang 2020 on position changes.
-\todo{}
+This chapter sets out the theories that give the hypotheses of \cref{ch:problem} their content and
+reviews the empirical work against which the results of this thesis are read. Four bodies of theory
+are used. The theory of normal backwardation and hedging pressure explains the sign of a futures
+premium through who hedges. The theory of storage explains the shape of the forward curve through
+inventories, and when inventories should matter for the premium. The insurance view of forward
+premia, developed for electricity, explains why consumers can pay a premium when demand risk and
+positive skew dominate. Option pricing gives two direct measures of the price of insurance, the skew
+and the variance risk premium, and a way to value the LNG link between the two hubs. The chapter
+closes with the empirical evidence specific to natural gas and the gap this thesis addresses.
 
-\section{The theory of storage}
-% Kaldor 1939, Working 1949, Brennan 1958, Fama and French 1987, Gorton, Hayashi and Rouwenhorst
-% 2013 (template for the storage tests), Szymanowska et al. 2014.
-\todo{}
+Throughout, the \emph{risk premium} of a futures contract is the difference between the futures
+price and the spot price expected at its delivery, $F_t - E_t[S_T]$, and it is estimated from the
+average return of a futures position. A positive premium in this sense means that forwards sit above
+expected spot and the short position earns; a negative one, that the long earns.
 
-\section{Risk premia as insurance: demand risk and skewness}
-% Bessembinder and Lemmon 2002, Longstaff and Wang 2004: consumer hedging demand pushes forwards
-% above expected spot when demand risk and positive skew are high.
-\todo{}
+\section{Normal backwardation and hedging pressure}\label{sec:theory-backwardation}
 
-\section{Option-implied insurance and the variance risk premium}
-% Trolle and Schwartz 2010; skew as the price of tail insurance.
-\todo{}
+The classical theory of the futures premium starts from the observation that hedgers and speculators
+have different motives. \citet[ch.~29]{keynes1930} argued that producers of commodities, who carry
+the price risk of their output, sell forward to hedge it, and that speculators who take the long side
+must be compensated for bearing that risk. The forward price must therefore sit below the spot price
+expected at delivery, and rise towards it as delivery approaches: \emph{normal backwardation}.
+\citet{hicks1939} generalised the argument. Producers are more inclined to hedge than consumers, which
+leaves a ``congenital weakness'' on the demand side of forward markets; speculators fill the gap and
+earn a premium for doing so. In both accounts the sign of the premium is set by the direction of net
+hedging demand. The prediction that the long position earns rests on the assumption that producers
+are the side that needs insurance more urgently.
 
-\section{Natural gas price dynamics}
-% Mu 2007, Brown and Yucel 2008: weather and storage.
-\todo{}
+Later work relaxed the assumptions under which this premium arises. In a frictionless market with
+diversified investors, only systematic risk is priced, and a commodity futures premium should
+reflect the covariance of futures returns with aggregate wealth rather than who hedges.
+\citet{hirshleifer1988} shows that when participation in futures markets is costly, so that not all
+investors trade, the premium departs from this benchmark: it depends on the residual,
+non-systematic risk of futures returns and on the revenue risk of the hedgers, and the departure
+grows with trading costs. Hedging demand then matters for prices even after systematic risk is
+accounted for. \citet{bessembinder1992} tests this directly and finds that mean returns in foreign
+currency and agricultural futures vary with the net positions of hedgers after controlling for
+systematic risk. \citet{deroon2000} extend the test to twenty futures markets spanning financial,
+agricultural, mineral and currency contracts, and find that both own-market hedging pressure and
+hedging pressure in related markets explain futures premia. \citet{acharya2013} provide a mechanism
+for the time variation: when speculators' capital is limited, producers' hedging demand creates price
+pressure, and in oil and gas markets the premium rises with proxies for producers' default risk,
+which raises their demand for hedges.
 
-\section{Spread options and LNG}
-% Margrabe 1978, Kirk 1995; Bouchouev 2023 ch. 13.
-\todo{}
+Two refinements are central for the tests of \cref{ch:risk}. First, positions and returns interact
+at different horizons. \citet{kang2020} decompose positioning in commodity futures into a
+short-horizon component, driven mainly by the liquidity demands of speculators (non-commercial
+traders), and a long-horizon component driven by the hedging demands of commercial traders. The two
+components move expected returns in opposite directions: hedgers pay an insurance premium over long
+horizons but earn back much of it by providing liquidity to speculators over short horizons. A test
+that relates weekly changes in positions to subsequent returns therefore mixes two effects of
+opposite sign. Second, positioning data identify who holds the risk, not who is paid for it.
+\citet{gorton2013} find that positions do not predict commodity futures premia once inventories are
+accounted for, which questions the Keynesian account as a theory of time variation in premia, though
+not as an account of their average sign.
 
-\section{The oil benchmark}
-% Bouchouev 2023 (Virtual Barrels), Hamilton and Wu 2014: cited, not re-analysed.
-\todo{}
+For natural gas the theory gives a conditional prediction. If producers are the more urgent hedgers,
+forwards should sit below expected spot and the long should earn. If consumers are, the sign should
+reverse. Which side that is cannot be assumed from the theory; it depends on the structure of the
+physical market.
 
-\section{Research gap and hypotheses}
-% Link back to ch. 2 hypotheses.
-\todo{}
+\section{The theory of storage}\label{sec:theory-storage}
+
+The theory of storage explains the relationship between spot and forward prices for a commodity that
+can be held in inventory. Holding inventory has a cost, storage and financing, and a benefit, the
+option to use or sell the commodity when it is needed. \citet{kaldor1939} and \citet{working1949}
+introduced the idea that inventories yield a return in kind, later called the convenience yield,
+which is high when inventories are scarce and falls as they become abundant. \citet{working1949}
+showed that the price of storage, the spread between a later and an earlier contract, is a function of
+the level of stocks: when stocks are ample, the forward trades above spot by roughly the cost of
+carrying the commodity, and when they are scarce, the spread narrows or turns negative.
+\citet{brennan1958} formalised this as a supply-of-storage curve, along which inventory is supplied
+until the marginal cost of storage, net of the convenience yield, equals the spread.
+
+The theory of storage has two implications that this thesis tests. The first concerns the shape of
+the curve: storage known today should predict the slope between adjacent contracts, with a surplus
+steepening contango (hypothesis H1). \citet{fama1987} find that the basis of commodity futures varies
+with interest rates and seasonal convenience yields, as the theory predicts, and that it has some
+power to forecast spot price changes, while evidence of time-varying premia is weaker. The second
+implication concerns the premium. \citet{gorton2013} show, for 31 commodities between 1971 and 2010,
+that futures risk premia vary with the level of physical inventories: when inventories are low the
+convenience yield is high, the curve is backwardated, and the long position earns more. The
+relationship is non-linear, and the basis, past returns and volatility act as signals of the
+inventory state. If the same holds in gas, storage known in advance should predict the premium
+(hypothesis H2). The regression design of \cref{sec:fundamentals}, which separates fundamentals known
+before a position is opened from those realised during the holding period, follows their approach.
+
+\citet{szymanowska2014} add a distinction that matters for reading a rolled futures return. They
+separate the \emph{spot premium}, earned by holding the nearest contract to expiry, from \emph{term
+premia}, earned by holding a longer contract over a period in which its maturity shortens. Sorting
+commodities on the basis, momentum, volatility and hedging pressure, they find spot premia of roughly
+5--14\% a year and term premia of 1--3\%. The roll component of a futures return is therefore not by
+itself a premium: much of it is the predictable shape of the curve, which the spot price recovers as
+contracts converge. In gas, where seasonal storage puts the curve in contango for most of the year,
+this distinction is essential, and the thesis measures the premium by the total return of the
+position rather than by its roll yield (\cref{sec:roll}).
+
+\section{Risk premia as insurance: demand risk and skewness}\label{sec:theory-insurance}
+
+The Keynes--Hicks account assumes that price risk is borne mainly by producers. In markets where the
+dominant risk is a demand spike that buyers cannot avoid, the argument can run the other way.
+\citet{bessembinder2002} develop this for electricity, where power cannot be stored and demand must
+be met at whatever price clears the market. In their equilibrium model, producers and retailers hedge
+with forward contracts. When expected demand is low and demand risk moderate, the forward price is a
+downward-biased predictor of spot, as in the classical case. But spot prices become positively skewed
+when demand is high, because supply becomes steeply more expensive near capacity, and the forward
+premium then rises with expected demand and with the variance of demand. In those states the
+hedging demand of retailers can push the forward price above the expected spot price, and the short
+side is paid to provide insurance against price spikes. \citet{longstaff2004} test the implications on
+high-frequency forward prices in the PJM market and find that forward premia are related to the
+volatility of unexpected changes in demand, spot prices and revenues, consistent with a risk-based
+explanation rather than market inefficiency.
+
+The model maps naturally onto natural gas. Gas can be stored, unlike electricity, but storage
+capacity is finite and has to be filled before winter; within a winter, demand for heating is driven
+by weather and responds little to price, and supply can rise only slowly. Winter is therefore the
+high-demand, high-variance state of the model, in which prices are positively skewed and buyers face
+the costly tail. The model predicts that if consumers' hedging demand dominates, forwards should sit
+above expected spot, most of all for winter delivery, and that the payoff to the short position should
+have the profile of an insurance contract: small gains in ordinary winters and large losses in cold
+ones. This is the alternative to normal backwardation tested in \cref{ch:premium}. It also implies that
+the size of the premium depends on how steep the supply curve is near its limit: where supply can
+respond, the tail is thinner and insurance cheaper.
+
+\section{Option-implied insurance and the variance risk premium}\label{sec:theory-options}
+
+Futures premia measure the price of insurance indirectly, as an average over all states. Options
+measure it directly. A buyer worried about a price spike buys calls; one worried about a collapse
+buys puts. Under the Black-76 model with a single volatility, the two would be priced from the same
+volatility; in practice, the implied volatility of out-of-the-money calls and puts differs, and the
+difference, the \emph{skew}, shows which tail the market pays more to insure. A positive skew (calls
+dearer than puts) means upside protection carries a higher price per unit of risk than downside
+protection. Skew alone does not show that protection is overpriced, since upside moves may simply be
+more likely. That question is answered by comparing the risk-neutral probability of exercise
+implied by option prices with the frequency of exercise actually observed, the test used in
+\cref{sec:exercise}.
+
+The \emph{variance risk premium} measures whether option sellers are paid for bearing volatility
+risk. If implied volatility systematically exceeds realised volatility, a seller of options who hedges
+the price exposure earns on average. \citet{trolle2010} estimate variance risk premia from synthetic
+variance swaps in crude oil and natural gas over eleven years and find them significantly negative on
+average, meaning that buyers of variance pay a premium. They also note that a natural gas variance
+swap behaves like a call option, because gas volatility rises with the price: the variance premium in
+gas is itself a form of upside insurance. \citet{prokopczuk2017} confirm, across a broad set of
+commodities including natural gas, that variance swap payoffs are significantly negative in most
+markets and are not spanned by futures returns, so that the variance premium is a distinct source of
+compensation from the futures premium. These results motivate measuring the price of insurance in
+both instruments, and asking in which of them a given market pays it (\cref{ch:options}). Theory also
+predicts how the price of option insurance should vary with storage: when inventories are thin, a
+demand or supply shock has less buffer, the upside tail is fatter, and call protection should be
+dearer (hypothesis H3).
+
+\section{Natural gas price dynamics and premia}\label{sec:theory-gas}
+
+Empirical work on gas prices confirms the role of the fundamentals that the theory emphasises.
+\citet{mu2007} shows that weather surprises affect both the mean returns and the conditional
+volatility of US natural gas futures, and that volatility is higher on days when storage reports are
+released. \citet{brown2008} find, in an error-correction model, that once weather, inventories,
+seasonality and supply disruptions are controlled for, crude oil prices still shape US gas prices
+over the long run. These studies explain price movements with fundamentals; they do not ask whether
+fundamentals known in advance predict the premium, or whether realised fundamentals produce an
+insurance payoff profile, which are the tests of hypotheses H2 and H4.
+
+Evidence on the sign of the gas futures premium is mixed. \citet{modjtahedi2005} find that Henry Hub
+futures were biased predictors of spot prices over their sample, with futures below expected spot,
+the classical direction, and with a bias that varied over time; they find only partial support for
+the cost-of-carry relationship. For the UK National Balancing Point, \citet{haff2008} find that
+forward prices of one to five months are biased, with a risk premium of the opposite sign to that
+reported for the US market, and a clear non-linear effect of storage. \citet{martinez2018} find that
+premia in rolled UK gas futures are much larger than conventional measures suggest, larger in winter,
+and driven by storage shocks, demand shocks and spot volatility. Two features of this literature
+stand out. Results differ in sign across markets and samples, which is consistent with a premium that
+is small relative to the volatility of gas prices and that depends on market conditions. And the
+studies treat each market separately, with different methods and periods, so that differences between
+the US and European markets cannot be separated from differences in design.
+
+\section{Spread options and the LNG link}\label{sec:theory-lng}
+
+The two hubs are connected by liquefied natural gas. A buyer of US LNG with the right to cancel cargoes
+holds, in economic terms, an option to exchange Henry Hub gas, plus transport costs, for gas delivered
+at TTF. \citet{margrabe1978} derives the value of an option to exchange one asset for another, and
+shows that early exercise of such an option is never optimal. When the exchange involves a fixed
+cost, as LNG shipping and regasification do, the option becomes a spread option with a non-zero strike,
+which has no closed-form solution under lognormal prices. \citet{kirk1995} gives the approximation
+widely used in energy markets, which treats the second asset plus the strike as approximately
+lognormal; it is known to be less accurate at very high correlations, which is not the case for daily
+Henry Hub and TTF returns (\cref{ch:lng}). Physical assets that connect markets in space or time, such
+as storage facilities, pipelines and LNG contracts, can all be valued as spread options in this way
+\citep{bouchouev2023}.
+
+The literature on gas market integration measures whether the link holds in prices.
+\citet{siliverstovs2005} find that gas prices were integrated within Europe, between Europe and Japan
+and within North America, but not between North America and Europe or Japan in the period from the
+1990s to 2004. \citet{neumann2009} finds increasing convergence of US and UK spot prices between
+1999 and 2008 as LNG trade grew. These studies treat integration as a property that strengthens over
+time. The spread-option view adds a prediction they do not test: the link should bind only when the
+option is in the money and the capacity to exercise it is available. With spare export capacity, a
+rise in European prices draws more cargoes and caps the spread; with terminals full, it cannot, and
+the spread is free to widen (hypothesis H6). Integration should therefore depend on the state of export
+capacity rather than increase steadily.
+
+\section{The oil benchmark}\label{sec:theory-oil}
+
+Crude oil provides the contrast case. \citet{bouchouev2023} describes the oil futures market as one in
+which producer hedging historically dominated, giving the classical pattern: the long position earned a
+premium, the curve tended to backwardation, and option skew favoured puts, the protection producers
+buy. \citet{hamilton2014} find significant changes in oil futures risk premia after 2005, with smaller
+compensation to the long position, consistent with the growth of index investment on the long side
+relative to commercial hedging. Oil is used in this thesis only as a benchmark, cited from this
+literature and not re-analysed: it shows what the futures premium and the option skew look like in a
+market where the producer is the more urgent hedger, so that the gas results can be read against it.
+
+\section{Research gap and hypotheses}\label{sec:theory-gap}
+
+The literature leaves three gaps that this thesis addresses. First, the evidence on the sign and size
+of the gas futures premium is mixed, and it comes from studies of individual markets with different
+methods and periods. No study compares Henry Hub and TTF on common windows with the same design, so it
+is not known whether the two markets differ in the price of insurance, or only in how they have been
+studied. Second, the insurance view of \citet{bessembinder2002} has been tested mainly in electricity.
+Its predictions for gas, that forwards sit above expected spot in winter, that the payoff to the short
+has an insurance profile, and that option skew favours calls, have not been tested together, nor has
+the role of storage known in advance, which \citet{gorton2013} show matters across commodities, been
+compared between a market with flexible domestic supply and one dependent on imports. Third, the
+market-integration literature treats the transatlantic gas link as a trend; the spread-option view
+predicts that it depends on export capacity, and the period since 2021, together with the 2026 supply
+shock, makes that prediction testable.
+
+\Cref{tab:theorymap} summarises how each theory leads to the hypotheses of \cref{ch:problem}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{From theory to hypotheses}\label{tab:theorymap}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}Xl@{}}
+\toprule
+Theory & Prediction tested & Hypothesis \\
+\midrule
+Normal backwardation \citep{keynes1930,hicks1939} vs insurance view \citep{bessembinder2002} & Sign of the futures premium; winter concentration; insurance payoff & Premium sign, H4 \\
+Option pricing; insurance view & Calls dearer than puts in gas, puts in oil; implied vs realised exercise & Skew direction \\
+Theory of storage \citep{working1949,brennan1958} & Storage known sets the slope of the curve & H1 \\
+Inventories and premia \citep{gorton2013} & Storage known predicts the premium & H2 \\
+Theory of storage; option pricing & Call protection dearer when storage is low & H3 \\
+Hedging pressure \citep{deroon2000,kang2020} & Positioning predicts returns, weekly or seasonally & H5 \\
+Spread options \citep{margrabe1978,kirk1995} & Export capacity caps the HH--TTF spread & H6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
