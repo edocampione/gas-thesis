@@ -1,18 +1,149 @@
 \chapter{Discussion: A Theory of Gas Risk Premia}\label{ch:discussion}
-% Budget: 5 pages. Sources: thesis_argument.md sections 4 (mechanisms), 5 (objections), 6 (what
-% not to claim).
 
-\section{Who needs insurance}
-\todo{}
+The four empirical chapters give a consistent picture. In gas the demand for insurance comes from
+consumers and is for upside protection: Henry Hub forwards on average exceed the spot prices they
+converge to, mostly in winter, and gas options price upside protection, the opposite of oil. How much
+that insurance costs differs sharply between the two hubs: little in Henry Hub, a great deal in
+Europe. This chapter draws the results together into an account of why the direction of insurance
+demand in gas is the opposite of the classic case, why insurance is cheap in the United States and
+dear in Europe, why the two markets pay for it through different instruments, and why fundamentals
+decide the futures premium in Europe but not in the United States. It then sets out the alternative explanations and limitations
+that the results do not rule out.
 
-\section{Where insurance is paid: forwards versus options}
-\todo{}
+\section{Who needs insurance}\label{sec:disc-who}
 
-\section{When fundamentals decide the premium}
-% HH constant (flexible domestic supply) vs TTF state-dependent (storage as import buffer):
-% argued, not tested.
-\todo{}
+The theory of normal backwardation \citep{keynes1930,hicks1939} assumes that producers face the more
+urgent price risk and hedge by selling forward, so that speculators must be paid to buy. The
+assumption fits markets where the costly outcome is a price collapse. It does not fit natural gas.
+Gas demand for heating and power is driven by weather and is very inelastic in the short run: in a
+cold winter consumers must buy whatever the price, and there is no symmetric forced sale on the
+producer side. The costly tail in gas is an upside spike, and the party exposed to it is the
+consumer. When demand risk dominates and prices are positively skewed, the hedging demand of buyers
+pushes forward prices \emph{above} expected spot, as \citet{bessembinder2002} show for electricity
+and \citet{longstaff2004} confirm empirically. \citet{hirshleifer1988} had already shown that hedging
+pressure can carry either sign depending on who hedges.
 
-\section{Alternative explanations and limitations}
-% Climate trend, marks, short samples, multiple testing, Russian cuts vs LNG cap.
-\todo{}
+The results point to the consumer as the side that demands insurance, although they differ in
+strength. The Henry Hub futures premium has the sign this predicts and sits in winter contracts, but
+it is not statistically significant (\cref{ch:premium}); its payoff has the profile of insurance,
+collected in mild and normal winters and paid back in cold ones; and in futures positioning swap dealers, through whom utilities and other buyers hedge
+over the counter, are net long while speculators are net short (\cref{ch:risk}). The clearest evidence is in option prices, which do not depend on trader categories or on
+estimating a noisy mean: Henry Hub options price winter upside protection up to a year ahead
+(\cref{ch:options}). The oil benchmark completes the comparison. In
+oil, where producers have historically hedged more than consumers, the long earned before 2005, puts
+are dearer than calls all year, and put protection has been overpriced \citep{bouchouev2023}. The
+direction of insurance demand follows which side of the physical market needs insurance more
+urgently.
+
+The account is structural. Positioning \emph{changes} do not predict returns at a weekly or a
+seasonal frequency (\cref{ch:risk}). This is what \citet{kang2020} predict: short-horizon position
+changes reflect speculators providing liquidity, while the long-run premium reflects a stable
+imbalance between hedgers and speculators. Consumer hedging programmes are run on a calendar and
+change slowly,\todo{source: state utility-regulator hedging rules, NARUC} so the imbalance is
+persistent and stable, and what moves from week to week is speculative trading around it. Producers do hedge
+as well, but shale producers hedge mainly one to two years ahead,\todo{source: producer 10-K hedge
+disclosures; \citet{acharya2013}} which places their pressure further out on the curve than the
+front-month position studied here.
+
+\section{What insurance costs, and where it is paid}\label{sec:disc-where}
+
+The two gas markets differ in how much insurance costs. In Henry Hub it is cheap in every channel:
+the futures premium is small relative to gas volatility and not significant, a delta-hedged seller of
+options earns almost nothing (Sharpe ratio 0.09), and winter calls, the one part of the surface priced
+richly, were at most weakly overpriced. In TTF insurance is dear and runs through options: the unconditional futures premium cannot be
+separated from price drift, but implied volatility has exceeded realised volatility in every period
+since 2017, the volatility seller earned a Sharpe ratio of about 0.6, and upside protection is
+priced in every delivery month.
+
+The difference follows from the type of risk each market faces and from the supply behind it. Henry
+Hub's tail is a winter demand spike, concentrated in a known season, and it is met by a supply system
+that can respond: shale output adjusts to prices within months and US storage is large relative to
+demand. The tail is real, as February 2021 showed, but it is short, so the price of insuring it is
+low, and what little premium exists sits in winter forwards and winter call skew. Europe's tail is
+a supply shock, such as the loss of Russian pipeline flows in 2021--22 or of Middle East LNG in 2026.
+A supply shock can arrive in any month and is better insured with options, which pay only if the
+tail materialises. The TTF option surface carries that demand: calls are dear in summer as well as
+winter, and the upside tail has materialised often enough that TTF calls were, if anything,
+underpriced (\cref{sec:exercise}). The variance premium comes from at-the-money and put sales, which
+earn because volatility is priced for a supply shock that, in most months, does not happen.
+
+The LNG link explains why Europe's tail became a year-round supply tail (\cref{ch:lng}). While US
+export terminals had spare capacity, a rise in TTF drew more US cargoes and pulled prices back
+towards the delivered cost of US gas, and before 2021 the TTF option surface looked like Henry
+Hub's. Once terminals were full the cap stopped binding. Henry Hub became insulated from European
+shocks and Europe kept its upside tail, as the 2026 supply shock showed out of sample. The data
+cannot separate this cause from the Russian supply cuts that arrived at the same time; both increased
+Europe's exposure to supply shocks, and the thesis attributes the 2021 change to neither alone.
+
+\section{When fundamentals decide the premium}\label{sec:disc-fundamentals}
+
+Storage plays the same role in the curve of both markets: a surplus steepens contango, as the theory
+of storage predicts \citep{working1949,brennan1958}. It also makes upside option protection dearer
+in both markets when it is low. The markets differ in whether storage decides the futures premium.
+In Henry Hub it does not: storage known in advance says nothing about the winter drift. In TTF storage known in advance predicts the premium at a two-month
+horizon: shorts collect when storage is comfortable and longs are paid when it is short, the
+pattern \citet{gorton2013} document across commodities. Weather tells the same story: it explains a
+fifth of TTF winter payoffs and almost none of Henry Hub's over the same winters, and in Europe it
+acts entirely through storage draws.
+
+A plausible reason for the difference lies in what stands behind storage in each market. US storage
+is backed by flexible domestic supply: shale output responds to prices within months, so a low
+storage level says little about the risk of an extreme price spike, and the price of insurance stays
+low whatever the storage level. EU storage is the main buffer against import shocks, with little
+domestic production behind it. Its level therefore \emph{is} the state of Europe's tail risk: when
+storage is full there is little left to insure against and the short collects, and when it is
+depleted the risk becomes a scarcity payoff to the long. Weather matters more in Europe for the same
+reason, because with inelastic supply a cold winter has to be met from storage. This explanation is
+consistent with the evidence but has not been tested here. Testing it would require
+country-level storage and supply data, and it is offered as an interpretation rather than a finding.
+
+\section{Alternative explanations and limitations}\label{sec:disc-limits}
+
+\paragraph{Climate trend.} The main alternative to a risk premium is a forecasting bias. Winters
+since 1990 have been milder than the 30-year normal against which weather is usually measured, and if
+the market priced winters on an outdated normal, futures would have exceeded later spot prices without
+any payment for risk. The futures data cannot rule this out. In Henry Hub, once weather is measured
+against any normal, no winter premium is left that is distinguishable from zero; net of storage news
+it is $-3.0\%$ over two months ($t = -1.7$), and only in 2009--2026 does the premium net of news and
+weather reach significance. In Europe the alternative is stronger still: against a 30-year normal the
+TTF winter drift turns positive. Without data on weather forecasts the two explanations cannot be
+separated. This is one reason the argument for consumer insurance demand rests on option prices and
+payoff profiles rather than on the size of the futures premium. The state-dependent TTF result is not
+affected: it concerns how the premium varies with storage known in advance, not its average level,
+and outside the crisis the TTF premium net of storage news and weather is negative and significant.
+
+\paragraph{Option data.} Implied volatilities are end-of-day marks, not traded quotes, and no bid/ask
+spreads are available. TTF marks are more often unchanged from day to day than Henry Hub marks, which
+could flatter a short-volatility strategy, although the TTF variance premium is strongest when marks
+were freshest. All option strategies are evaluated before transaction costs, which would reduce the
+TTF premium more than the Henry Hub one. The TTF variance premium is a robust feature of the data, not
+a claim that it can be harvested at the measured size.
+
+\paragraph{Sample length and crises.} Henry Hub futures cover 37 years, but TTF futures cover 14, the
+option data 9 and the European storage tests 10 winters, each dominated by one crisis. The TTF storage
+result survives the exclusion of the 2021--22 crisis at two months but not at six, and only the
+two-month result is claimed. The 2026 supply shock is a single event whose cause comes from outside
+sources.
+
+\paragraph{Multiple testing.} Several signals, horizons, sub-periods and markets were tested. Only
+results that survive the robustness checks of \cref{sec:robustness} are claimed, negative results are
+reported alongside positive ones, and isolated significant statistics are not treated as findings.
+The headline premium is measured with simple returns, the unbiased measure; log returns would have
+shown a Henry Hub premium about 13 points a year larger and spuriously significant.
+
+\paragraph{Proxies and scope.} The trader categories of the Commitments of Traders reports are proxies:
+swap dealers intermediate hedges for both producers and consumers, and the producer/merchant
+category mixes producers with merchants and utilities. Positioning levels show who holds the risk,
+not who pays the premium; the option evidence, which does not depend on these categories, carries
+that part of the argument. Positioning in TTF does not follow the Henry Hub pattern (funds are net
+long on average), so the speculator-short account applies to Henry Hub only. No margin history is available, so the capital needed to hold the positions is described by a fully
+collateralised position and its drawdowns rather than by a return on a margin account. Finally, monthly futures and options do not hedge daily
+spot spikes such as those of February 2021, which require physical or daily instruments.
+
+Within these limits the account is consistent across markets and instruments. Insurance in gas is
+demanded by the consumer against upside spikes. In Henry Hub, where the tail is a winter demand spike
+met by flexible supply, it is cheap and priced mainly in winter forwards and winter calls. In Europe,
+where the tail is a supply shock that US exports no longer cap, it is dear, priced in options all
+year, and its futures premium depends on the state of storage. The next
+chapter turns this into recommendations for the three parties who can act on it: consumers, European
+buyers and traders.

@@ -1,7 +1,8 @@
 \chapter{Who Holds the Risk?}\label{ch:risk}
 
-\Cref{ch:premium} showed that the short side of Henry Hub futures earns a large and persistent
-premium. The theory of hedging pressure links the sign of a futures premium to who hedges and who
+\Cref{ch:premium} showed that the short side of Henry Hub futures earns on average, mostly on winter
+contracts, although the premium is too small relative to gas volatility to be statistically
+significant. The theory of hedging pressure links the sign of a futures premium to who hedges and who
 takes the other side \citep{keynes1930,hirshleifer1988,bessembinder1992}. In the classic case,
 producers are net short, speculators net long, and the long is paid. A premium earned by the short
 should therefore come with the reverse pattern: a net long hedging demand, and speculators net short
@@ -39,8 +40,8 @@ levels show who holds the risk in the futures market. They do not identify who p
 
 TTF does not share this structure. In the ICE Endex data from February 2018 to December 2026,
 investment funds are net long in 61\% of weeks and commercial firms in 82\%. In TTF the
-speculator-short account of \cref{ch:premium} has no counterpart in positioning, which is consistent
-with the finding that the TTF premium is not present unconditionally.
+speculator-short account has no counterpart in positioning, which is consistent with the finding
+that the TTF premium is not present unconditionally (\cref{sec:premium-ttf}).
 
 \section{Does positioning predict returns?}\label{sec:cot-predict}
 
@@ -58,8 +59,8 @@ predicts a negative slope on commercial positions and a positive slope on specul
 \input{tables/ch6_predictive}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item \emph{Notes:} Newey--West $t$-statistics of the slope in regressions of the log return of the
-rolled long front-month position over the next 5, 10 or 21 trading days on the net position,
+\item \emph{Notes:} Newey--West $t$-statistics of the slope in regressions of the simple return of
+the rolled long front-month position over the next 5, 10 or 21 trading days on the net position,
 z-scored against the trailing 156 weeks and usable from the trading day after publication. Henry
 Hub: net position as a share of open interest, 2007--2026 (1,011 weeks); commercials are
 producer/merchants plus swap dealers. TTF: net position as a share of the group's gross position,
@@ -69,13 +70,12 @@ producer/merchants plus swap dealers. TTF: net position as a share of the group'
 \end{threeparttable}
 \end{table}
 
-In Henry Hub positioning predicts nothing. No signal reaches $|t| = 1.1$ at any horizon, and the
+In Henry Hub positioning predicts nothing. No signal reaches $|t| = 1.0$ at any horizon, and the
 $R^2$ is about 0.001. Sorting weeks into quintiles of positioning gives no monotonic pattern. The
 sign is not even stable: producer/merchant positioning has the sign theory predicts in 2007--2014
-($t = -2.0$) and the opposite sign in 2015--2026 ($t = +1.0$). In TTF the signs match the theory,
-but only fund positioning at 21 days is significant ($t = 2.2$), and the effect disappears after
-2022, when commercial positioning takes the wrong sign ($t = +1.7$). With six to nine
-signal--horizon pairs per market, a single $t$-statistic of 2.2 does not establish an effect.
+($t = -1.9$) and the opposite sign in 2015--2026 ($t = +0.9$). In TTF the signs match the theory,
+but no signal is significant: fund positioning comes closest at 21 days ($t = 1.7$), and after 2022
+commercial positioning takes the wrong sign ($t = +2.1$).
 
 One reason positioning charts suggest more than these tests find is that speculators react to
 prices. The weekly change in the managed-money net position has a correlation of $+0.42$ with the
@@ -89,27 +89,27 @@ Consumer hedging programmes run on a calendar, so hedging pressure might show up
 pattern rather than a weekly one. \Cref{fig:seasonal} compares the calendar-month profile of the
 Henry Hub long return with the seasonal component of positioning, the net position minus its
 trailing 52-week mean, over 2007--2026. Read together, the two panels seem to confirm the hypothesis.
-Swap dealers are most long relative to their usual position in November and December, the months in
-which the long loses most, and speculators are most short in the same months.
+Swap dealers are most long relative to their usual position in November and December, and
+speculators most short; December is the month in which the long loses most.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{ch6_seasonal_profile}
-\caption{Henry Hub calendar-month profiles, 2007--2026. Top: mean monthly log return of the long
+\caption{Henry Hub calendar-month profiles, 2007--2026. Top: mean monthly return of the long
 rolled front-month position. Bottom: mean positioning anomaly (net position minus its trailing
 52-week mean, as a share of open interest) for swap dealers and speculators (managed money plus
 other reportables).}\label{fig:seasonal}
 \end{figure}
 
 \Cref{tab:seasonal} measures the alignment. Measured in the same month, the profiles are strongly
-correlated: $-0.76$ for swap dealers (permutation $p = 0.004$) and $+0.69$ for speculators
-($p = 0.014$), both of the sign the hypothesis predicts. The test that matters, however, uses
+correlated: $-0.69$ for swap dealers (permutation $p = 0.013$) and $+0.65$ for speculators
+($p = 0.023$), both of the sign the hypothesis predicts. The test that matters, however, uses
 positioning known \emph{before} the month begins. For speculators the correlation then falls to
-$+0.33$ ($p = 0.30$), while their positioning measured one month \emph{after} fits the return
+$+0.24$ ($p = 0.45$), while their positioning measured one month \emph{after} fits the return
 profile far better ($+0.67$). Speculators follow the season rather than anticipate it, as they
 follow prices week by week. For swap dealers the correlation with positioning known before the
-month remains $-0.64$ ($p = 0.02$), but it is as strong one month after ($-0.74$), and bootstrap
-confidence intervals include zero for every group.
+month is $-0.53$ ($p = 0.08$), weaker than one month after ($-0.73$), and bootstrap confidence
+intervals include zero for every group.
 
 \begin{table}[htbp]
 \centering
@@ -131,20 +131,21 @@ month later. Speculators are managed money plus other reportables. Henry Hub 200
 
 The decisive test is out of sample. In each year, the six calendar months in which speculators had
 been most short in earlier years, or swap dealers most long, are selected using earlier years only.
-Shorting Henry Hub in those months earned no more than in the other six ($t = -0.1$ for the
-speculator rule, $-0.2$ for the swap-dealer rule). Part of the reason is that the seasonal return
+Shorting Henry Hub in those months earned no more than in the other six ($t = -0.2$ for the
+speculator rule, $-0.5$ for the swap-dealer rule). Part of the reason is that the seasonal return
 profile is itself unstable: its correlation between 1990--2006 and 2007--2026 is only 0.12. TTF
-shows no seasonal alignment at all (all $p > 0.12$), although its sample covers only seven years.
+shows no seasonal alignment at all (all $p > 0.11$), although its sample covers only seven years.
 
 \section{A structural, not dynamic, premium}\label{sec:cot-structural}
 
 The positioning evidence separates two readings of hedging pressure. The structural reading
 holds in Henry Hub: on average speculators are net short and swap dealers net long, the arrangement
-expected if consumers pay for insurance and speculators collect it. The dynamic reading does not:
+expected if consumers pay for insurance and speculators collect it, and consistent with the sign
+of the average premium. The dynamic reading does not:
 changes in positioning, weekly or seasonal, do not predict returns once positions that react to
 prices are accounted for. This combination is what \citet{kang2020} predict. Short-horizon changes
 in positions reflect speculators providing or demanding liquidity, not the long-run risk transfer
-that sets the average premium. Consumer hedging programmes are calendar-driven and sticky, so the
+that sets the sign of the average premium. Consumer hedging programmes are calendar-driven and sticky, so the
 imbalance between hedgers and speculators is stable; what moves from week to week is speculative
 trading around it.
 

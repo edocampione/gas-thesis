@@ -1,7 +1,8 @@
 \chapter{Who Pays for Tail Insurance? Evidence from Options}\label{ch:options}
 
-The futures premium of \cref{ch:premium} is an indirect measure of insurance demand: it shows that
-forward prices exceed later spot prices, but not which risk is being insured. Option prices answer
+The futures premium of \cref{ch:premium} is an indirect and noisy measure of insurance demand: in
+Henry Hub it has the sign consumer hedging predicts but is too small relative to gas volatility to be
+significant, and it does not show which risk is being insured. Option prices answer
 that directly. A buyer worried about price spikes buys calls, a buyer worried about price collapses
 buys puts, and the relative price of the two wings shows which protection the market demands more
 urgently. If the premium in gas reflects consumers insuring against winter price spikes, upside
@@ -31,8 +32,9 @@ contracts carry a skew of about +16 points, December +9.4 and March +8.8, while 
 to October delivery are close to zero ($-0.9$ to $+1.4$). The winter premium is not a short-dated
 phenomenon: options on January to March contracts carry a skew of +12 to +16 points nine to eleven
 months before delivery, and +10 to +15 points a year ahead. The market prices winter upside
-insurance as soon as the contract is listed in the option surface. This is the option-market image
-of the futures result of \cref{ch:premium}: the risk that consumers insure is a winter price spike.
+insurance as soon as the contract is listed in the option surface. This is the clearest evidence in the thesis of the direction of insurance demand in Henry Hub, and it
+matches the winter concentration of the futures drift in \cref{ch:premium}: the risk that consumers
+insure is a winter price spike.
 
 The oil benchmark has the opposite sign. WTI skew averages $-3.2$ points, calls are dearer than puts
 on only 18\% of days, the skew is negative for every delivery month and reaches about $-7$ points a
@@ -157,8 +159,9 @@ ratio of 0.09 ($t = 0.3$), only 2.2\% of the premium collected, and its maximum 
 was a straddle on the February 2022 contract, which lost \$1.06 million when the price expired at
 \$6.26 against a strike of \$5.20. Selling 25-delta calls earned only in winter (+\$0.52 million on
 winter-delivery trades against $-\$0.21$ million in summer), consistent with the winter call skew
-being priced richly. Since the delta-hedged option seller earns almost nothing, the insurance
-transfer in Henry Hub must run mainly through forwards, as \cref{ch:premium} found.
+being priced richly. Together with the small and insignificant futures premium of \cref{ch:premium}, this means that
+insurance against Henry Hub price risk is cheap in both channels: neither the forward buyer nor the
+option buyer pays much for it on average.
 
 TTF pays the volatility seller. The short straddle earned a Sharpe ratio of 0.62, 14.1\% of the
 premium collected; the short 25-delta put earned 0.70, 24.0\% of premium. Selling 25-delta calls
@@ -222,9 +225,10 @@ upside protection in every delivery month since 2021. In each market insurance i
 urgent physical risk lies: consumers facing winter demand spikes in Henry Hub, producers facing
 price collapses in oil, and buyers facing supply shocks in any month in Europe.
 
-The two gas markets also differ in \emph{where} insurance is paid for. In Henry Hub the transfer runs
-through forwards: the futures premium is large, while the delta-hedged volatility seller earns almost
-nothing. In TTF it runs through options: the unconditional futures premium cannot be distinguished
+The two gas markets differ in \emph{how much} insurance costs and \emph{where} it is paid for. In
+Henry Hub it is cheap: the futures premium is small and not significant, winter calls are at most
+weakly overpriced, and the delta-hedged volatility seller earns almost nothing. In TTF it is dear and
+runs through options: the unconditional futures premium cannot be distinguished
 from price drift, while implied volatility has exceeded realised volatility in every period and the
 volatility seller earned a Sharpe ratio of about 0.6, even though the upside tail itself was not
 overpriced. Low storage makes upside protection dearer in both markets. \Cref{ch:lng} examines the

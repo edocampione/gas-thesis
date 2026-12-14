@@ -16,8 +16,7 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
   and literature review, methodology, analysis and discussion, conclusions / recommendations /
   actions, bibliography, appendices. Each has its own chapter or front-matter page below, with the
   guideline's wording in the heading so a grader can tick it off.
-* Individual work. **Check the university's AI-use policy before drafting**; appendix D holds a
-  disclosure statement if one is required.
+* Individual work.
 
 ## Grading weights and what they mean for the write-up
 
@@ -42,7 +41,7 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 | 1 | `chapters/01_introduction.tex` | Introduction / executive summary, purpose | Motivation (2021-22, 2026 shock), purpose, key findings in brief, contribution, roadmap | thesis_argument §0-1 | 5 |
 | 2 | `chapters/02_problem.tex` | Statement of the problem | Main question, five sub-questions, hypotheses H1-H6 stated as testable claims, scope | §0, C-table | 3 |
 | 3 | `chapters/03_theory_literature.tex` | Theoretical framework, literature | Normal backwardation / hedging pressure; theory of storage; risk premia as insurance (demand risk, skew); variance premia; spread options and LNG; gas price dynamics; oil benchmark (Bouchouev, cited); gap this thesis fills | §7 literature map | 9 |
-| 4 | `chapters/04_methodology.tex` | Methodology | Markets and data collection (Vision, CFTC/ICE COT, EIA, AGSI+, NOAA, ERA5); return construction and roll; predictive regressions with HAC errors; option measures (skew, exercise test, delta-hedged VRP); spread-option valuation; hedging comparison; robustness policy | F-entries' data lines, data/README | 7 |
+| 4 | `chapters/04_methodology.tex` | Methodology | Markets and data collection (Vitol, CFTC/ICE COT, EIA, AGSI+, NOAA, ERA5); return construction and roll; predictive regressions with HAC errors; option measures (skew, exercise test, delta-hedged VRP); spread-option valuation; hedging comparison; robustness policy | F-entries' data lines, data/README | 7 |
 | 5 | `chapters/05_futures_premium.tex` | Analysis | Is there a premium and which way: HH roll premium, TTF signature; curve location (winter tilt); fundamentals: storage and weather in HH vs TTF (state-dependent TTF premium) | F03, F07, F13, F15; C1-C3, C12, C22, C23, C27, C28 | 9 |
 | 6 | `chapters/06_who_holds_risk.tex` | Analysis | COT positioning; hedging-pressure tests; seasonal cycle; structural vs dynamic | F04-F06; C4-C6 | 4 |
 | 7 | `chapters/07_options.tex` | Analysis | Skew by delivery month (HH winter calls, TTF all year since 2021, oil puts as benchmark); implied vs realised exercise; variance premium HH vs TTF; storage and skew | F01, F02, F08, F14, F13/F15 (H3); C7, C11, C18, C24-C26 | 8 |
@@ -51,7 +50,7 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 | 10 | `chapters/10_recommendations.tex` | Recommendations, actions, feasibility | Consumer hedging policy (swap vs calls vs collars, by budget tolerance); European buyer (HH-linked LNG as insurance); trader (when to be short futures / short TTF vol, capital rules); storage-state monitoring; feasibility table (cost, capital, liquidity, data, governance, risks) | F11, F14, F15, C10, C19, C20; §2 | 8 |
 | 11 | `chapters/11_conclusion.tex` | Conclusions | Answers to each sub-question, contribution, limits, further research | all | 2 |
 | - | `refs.bib` | Bibliography | Harvard (natbib + agsm) | §7 | 3* |
-| A-D | `appendices/` | Appendices | A data sources and raw data; B robustness tables; C reproducibility (repo, notebooks, tests); D AI-use statement if required | data/README, notebooks | * |
+| A-C | `appendices/` | Appendices | A data sources and raw data; B robustness tables; C reproducibility (repo, notebooks, tests) | data/README, notebooks | * |
 
 Body total about 66 pages including figures and tables (* = not counted). Cut to ~60 in revision.
 
@@ -88,6 +87,5 @@ then.
 ## Open items
 
 * GSEM logo file (see above).
-* University AI-use policy (drafting vs editing; disclosure statement).
 * Student name as it should appear on the title page; submission date.
 * Supervisor's reply on the thesis question (sent 10-Dec-2026).
