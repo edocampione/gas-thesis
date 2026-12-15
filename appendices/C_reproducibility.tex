@@ -1,3 +1,74 @@
 \chapter{Reproducibility}\label{app:repro}
-% Repository layout, notebooks 01-13, tests, how tables and figures are regenerated.
-\todo{reproducibility note}
+
+All results in this thesis are produced by a single code base, written in Python 3.11 with pinned
+dependencies. It has three layers: a package that implements the methods of \cref{ch:method}, a set of
+notebooks that run each analysis, and export scripts that write the tables and figures of this
+document directly from the same functions. Numbers in the text are taken from those exports, so they
+cannot drift from the analysis.
+
+\section*{Package}
+
+The package groups the methods by topic. \Cref{tab:modules} lists the modules and what they
+implement.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Modules of the analysis package}\label{tab:modules}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Module & Implements \\
+\midrule
+\texttt{roll} & Rolled front-month series; daily return split into spot and roll; premium by period \\
+\texttt{storage\_spread} & Contract drifts to expiry; delivery-month profiles; winter-minus-summer and paper storage trade \\
+\texttt{fundamentals} & Storage deviations, degree-day z-scores, contract windows with storage known and news, Newey--West regressions, tercile sorts \\
+\texttt{europe} & AGSI+ storage loader; ERA5 European degree-day construction \\
+\texttt{cot}, \texttt{hedging\_pressure}, \texttt{seasonal} & Positioning measures; predictive regressions; seasonal profiles, permutation and bootstrap tests, out-of-sample rule \\
+\texttt{options}, \texttt{skew} & Black-76 pricing and delta inversion; skew panels; implied versus realised exercise \\
+\texttt{vrp} & Delta-hedged short-option backtest \\
+\texttt{lng}, \texttt{events} & LNG cargo spread option, Kirk valuation, capacity utilisation; event-study windows \\
+\texttt{hedging} & Consumer hedging strategies, hedging cost and protection measures \\
+\texttt{metrics} & Performance statistics (Sharpe ratio, drawdown) \\
+\texttt{thesis\_export} & Writing figures and booktabs tables for this document \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Notebooks and exports}
+
+Each analysis is a notebook, numbered in the order it was built. \Cref{tab:notebooks} maps them to
+the chapters. One export script per chapter (and one for \cref{app:robust}) regenerates that
+chapter's figures and tables from cached data, without any live data access.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Notebooks and the chapters they support}\label{tab:notebooks}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Notebook & Analysis & Chapter \\
+\midrule
+01, 06 & Futures roll premium; premium by regime; seasonal hedging pressure & \ref{ch:premium}, \ref{ch:risk} \\
+02, 05 & Positioning levels; predictive regressions on positioning & \ref{ch:risk} \\
+03, 04 & Variance risk premium, Henry Hub and WTI & \ref{ch:options} \\
+07 & Winter--summer spread and delivery-month drift & \ref{ch:premium} \\
+08 & LNG cargo option, export capacity, 2026 supply shock & \ref{ch:lng} \\
+09 & Option skew and implied versus realised exercise & \ref{ch:options} \\
+10 & Consumer hedging strategies & \ref{ch:recs} \\
+11 & Storage, weather and the Henry Hub premium & \ref{ch:premium} \\
+12 & TTF options from the full volatility surface & \ref{ch:options} \\
+13 & Storage, weather and the premium in Europe & \ref{ch:premium} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Tests and data}
+
+The core calculations are covered by 88 automated tests, which check, among other things, that
+returns, drifts and roll decompositions are computed as defined, that positioning data enter only
+after their publication date, that the out-of-sample seasonal rule uses earlier years only, and that
+a futures price equal to the expected spot gives a zero mean simple return but a negative mean log
+return. Raw data files are never edited in place; derived datasets are rebuilt from them by documented
+functions. The public data of \cref{app:data} can be downloaded again from their sources. The
+proprietary market data cannot be redistributed, so the futures and option results can be reproduced
+only with access to equivalent exchange settlement and implied volatility data.
