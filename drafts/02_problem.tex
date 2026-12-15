@@ -1,0 +1,120 @@
+\chapter{Statement of the Problem}\label{ch:problem}
+
+\section{Research question}
+
+A hedger who fixes the price of future gas purchases, or buys a call option against a price spike,
+is buying insurance, and someone on the other side of the trade is selling it. Whether that
+insurance carries a price, who pays it, and how large it is depend on which side of the physical
+market needs protection more urgently. Classical theory answers that producers do, so that
+speculators are paid for buying forward \citep{keynes1930,hicks1939}. In natural gas, where demand
+is driven by the weather and the costly tail is an upside price spike, the answer may be the
+reverse, and it may differ between the United States, which produces its own gas, and Europe,
+which imports most of it. This thesis asks:
+
+\begin{quote}
+\emph{Who pays for insurance in natural gas markets, and how can hedgers and traders use that?
+Evidence from Henry Hub, TTF and the US LNG link between them.}
+\end{quote}
+
+The question has two parts. The first is positive: to establish, with the same methods in both
+markets, the direction and the price of insurance in gas futures and options, and what explains
+them. The second is normative: to turn those findings into hedging and trading policy that a
+consumer, a European buyer and a trader could implement.
+
+\section{Sub-questions}
+
+The question is broken into five sub-questions, each answered in its own chapter.
+
+\begin{enumerate}
+\item \emph{Is there a risk premium in gas futures, which way does it run, and what do
+fundamentals explain?} If forward prices on average differ from the spot prices they converge to,
+the difference is the price of insurance through forwards. The sign shows who pays it, and storage
+and weather may explain its size or its payoff (\cref{ch:premium}).
+\item \emph{Who holds the risk?} If consumers pay for insurance, their hedging demand and the
+speculators who absorb it should be visible in positioning data, and changes in positioning may
+predict returns (\cref{ch:risk}).
+\item \emph{Who pays for tail insurance in options?} The relative price of upside and downside
+protection shows directly which tail the market insures, independently of trader categories.
+Whether option sellers are paid for bearing volatility risk shows where the price of insurance is
+highest (\cref{ch:options}).
+\item \emph{How are Henry Hub and TTF linked?} US LNG exports connect the two hubs. If export
+capacity limits how far European prices can rise above US prices, it may explain why the two
+markets price insurance differently (\cref{ch:lng}).
+\item \emph{How should hedgers and traders act on this?} Given the answers above, which
+instruments should a consumer use, what is a US LNG contract worth to a European buyer, and is the
+side that sells insurance paid enough to justify the risk (\cref{ch:recs})?
+\end{enumerate}
+
+\section{Hypotheses}
+
+Each sub-question is tested against explicit hypotheses, derived from the theory reviewed in
+\cref{ch:theory} and tested with the methods of \cref{ch:method}. Two pairs of competing
+predictions frame the direction of insurance demand.
+
+\paragraph{The sign of the futures premium.} Under normal backwardation
+\citep{keynes1930,hicks1939}, producers' short hedging demand puts forward prices below expected
+spot, and the long futures position earns. Under the alternative of \citet{bessembinder2002}, when
+demand risk and positive price skew dominate, consumers' long hedging demand puts forward prices
+above expected spot, and the short earns, most of all for winter delivery.
+
+\paragraph{The direction of option skew.} If producers are the urgent hedgers, downside protection
+(puts) should be dear, as in crude oil \citep{bouchouev2023}. If consumers are, upside protection
+(calls) should be dear, most of all for winter delivery.
+
+Six further hypotheses concern what explains the premium and what links the two markets. They are
+stated as the effects the theory predicts, so that a failure to find them is a negative result.
+
+\begin{description}
+\item[H1 (storage and the curve).] Storage known in advance shapes the forward curve: a storage
+surplus steepens contango \citep{working1949,brennan1958}.
+\item[H2 (storage and the premium).] Storage known in advance predicts the futures premium: the
+short earns more when storage is ample and less, or pays, when it is scarce \citep{gorton2013}.
+\item[H3 (storage and option insurance).] Upside option protection is dearer when storage is low,
+because thin inventories leave less buffer against a shock.
+\item[H4 (realised fundamentals and the payoff).] Storage news and weather during the holding
+period explain the payoff, with the profile of insurance: the short earns in mild winters and pays
+in cold ones. The premium net of these fundamentals is the part that is not explained by news.
+\item[H5 (hedging pressure).] Positioning predicts returns: larger commercial net positions, or
+seasonal peaks in hedging demand, are followed by a larger premium \citep{deroon2000}.
+\item[H6 (the export capacity cap).] US LNG exports cap the spread between TTF and Henry Hub while
+export terminals have spare capacity; large spreads occur only when capacity binds.
+\end{description}
+
+\Cref{tab:hypotheses} links each hypothesis to the test and chapter where it is examined.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hypotheses, tests and where they are examined}\label{tab:hypotheses}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Hypothesis & Test & Chapter \\
+\midrule
+Sign of the futures premium & Mean simple return of the rolled front month; drift by delivery month & \ref{ch:premium} \\
+Direction of option skew & 25-delta call minus put volatility by delivery month; implied vs realised exercise & \ref{ch:options} \\
+H1 Storage and the curve & Slope $\ln(F_3/F_2)$ on storage known, month-demeaned & \ref{ch:premium} \\
+H2 Storage and the premium & Winter drift on storage known; tercile sorts & \ref{ch:premium} \\
+H3 Storage and option insurance & Winter call skew on storage known & \ref{ch:options} \\
+H4 Realised fundamentals & Winter drift on storage news and weather & \ref{ch:premium} \\
+H5 Hedging pressure & Predictive regressions on positioning; seasonal profiles; out-of-sample rule & \ref{ch:risk} \\
+H6 Export capacity cap & Utilisation against forward cargo margin; margin by capacity state; 2026 event & \ref{ch:lng} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Scope and limits}
+
+The study covers the two benchmark gas markets, Henry Hub (NYMEX) and TTF (ICE Endex), with WTI
+crude oil used only as a cited benchmark. It uses monthly futures contracts from 1990 for Henry Hub
+and from 2013 for TTF, option implied volatilities from 2017, positioning data from 2006 (Henry Hub)
+and 2018 (TTF), and storage and weather data covering the same periods. Hedging is analysed for
+monthly price risk; daily spot spikes and physical delivery risk are outside the scope.
+
+Three limits shape what the study can claim. First, option data are end-of-day marks rather than
+traded quotes, and all option strategies are evaluated before transaction costs and bid/ask
+spreads. Second, the European samples are short: ten winters for the storage tests, each dominated
+by the 2021--22 crisis, so European results are checked with and without it. Third, no margin
+history is available, so the capital a position requires is measured with a fully collateralised
+position and its drawdowns rather than with a return on a margin account. The question of
+\emph{why} the two markets differ is answered with an interpretation, not a test, where the data
+cannot separate competing causes, and this is stated where it applies.

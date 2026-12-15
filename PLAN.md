@@ -3,6 +3,16 @@
 **Working title:** Who pays for insurance in natural gas markets? Risk premia, fundamentals and
 the LNG link between Henry Hub and TTF
 
+**Main finding (agreed with the supervisor, 15-Dec-2026):** insurance against gas price spikes is
+cheap in the US and dear in Europe, and US LNG export capacity decides which regime Europe is in.
+Most of the thesis justifies and defends it; every other finding is supporting evidence, an
+exception, or an application of the same method, and says who benefits.
+
+**Supervisor's four goals (every chapter):** attract the reader; show the question matters; show
+the answer is new and correct; show the method is valid (how insurance cost is measured, how
+reliable the data are). Assume a reader new to the field. Each chapter opens with the step of the
+main finding it supports and closes with who benefits.
+
 University of Geneva, GSEM - Master of Science in Commodity Trading. Supervisor: Prof. John Gault.
 Harvard author-year references. Argument and numbers: `docs/thesis_argument.md` (claims C-ids)
 and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
@@ -22,14 +32,14 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 
 | Criterion | Weight | Where it is earned |
 |---|---|---|
-| Methodology | 20% | Ch. 4 (one design per question, tests stated before results), robustness in every results chapter, App. B |
-| Use of theories | 20% | Ch. 3 sets four theories; every results chapter opens with the prediction it tests and ch. 9 closes the loop |
-| Recommendations for implementation | 20% | Ch. 10: concrete actions per user (consumer, European buyer, trader), with a monitoring dashboard |
-| Feasibility | 20% | Ch. 10: costs, capital and drawdowns, liquidity, data needed, who can do it, what can go wrong |
-| Consistency of argument | 10% | One question, one thread: "who pays for insurance, and when do fundamentals decide it" |
-| Presentation | 10% | Generated tables and figures, consistent notation, footnotes for detail, glossary |
+| Methodology | 20% | Ch. 4 (how the cost of insurance is measured, data reliability), robustness in every results chapter, App. B |
+| Use of theories | 20% | Ch. 3 primer and theory; each results chapter opens with the prediction it tests; ch. 8 closes the loop |
+| Recommendations for implementation | 20% | Ch. 9: concrete actions per user (European and US buyers, LNG holders, traders by size, policy), monitoring dashboard |
+| Feasibility | 20% | Ch. 9: costs, capital and drawdowns, physical assets, liquidity, data needed, who can do it, what can go wrong |
+| Consistency of argument | 10% | One main finding; every chapter tied to one of its steps |
+| Presentation | 10% | Generated tables and figures, plain-language definitions, consistent notation |
 
-40% sits in recommendations and feasibility: ch. 10 is a full chapter, not a closing paragraph.
+40% sits in recommendations and feasibility: ch. 9 is a full chapter, not a closing paragraph.
 
 ## Chapter plan and page budget
 
@@ -38,21 +48,24 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 | - | `frontmatter/titlepage.tex` | Title page | Logo, title, student, supervisor, master, date | - | 1* |
 | - | `frontmatter/abstract.tex` | - | 250-word abstract | all | 1* |
 | - | ToC, lists of figures / tables, abbreviations | Table of contents | generated | - | 3* |
-| 1 | `chapters/01_introduction.tex` | Introduction / executive summary, purpose | Motivation (2021-22, 2026 shock), purpose, key findings in brief, contribution, roadmap | thesis_argument §0-1 | 5 |
-| 2 | `chapters/02_problem.tex` | Statement of the problem | Main question, five sub-questions, hypotheses H1-H6 stated as testable claims, scope | §0, C-table | 3 |
-| 3 | `chapters/03_theory_literature.tex` | Theoretical framework, literature | Normal backwardation / hedging pressure; theory of storage; risk premia as insurance (demand risk, skew); variance premia; spread options and LNG; gas price dynamics; oil benchmark (Bouchouev, cited); gap this thesis fills | §7 literature map | 9 |
-| 4 | `chapters/04_methodology.tex` | Methodology | Markets and data collection (Vitol, CFTC/ICE COT, EIA, AGSI+, NOAA, ERA5); return construction and roll; predictive regressions with HAC errors; option measures (skew, exercise test, delta-hedged VRP); spread-option valuation; hedging comparison; robustness policy | F-entries' data lines, data/README | 7 |
-| 5 | `chapters/05_futures_premium.tex` | Analysis | Is there a premium and which way: HH roll premium, TTF signature; curve location (winter tilt); fundamentals: storage and weather in HH vs TTF (state-dependent TTF premium) | F03, F07, F13, F15; C1-C3, C12, C22, C23, C27, C28 | 9 |
-| 6 | `chapters/06_who_holds_risk.tex` | Analysis | COT positioning; hedging-pressure tests; seasonal cycle; structural vs dynamic | F04-F06; C4-C6 | 4 |
-| 7 | `chapters/07_options.tex` | Analysis | Skew by delivery month (HH winter calls, TTF all year since 2021, oil puts as benchmark); implied vs realised exercise; variance premium HH vs TTF; storage and skew | F01, F02, F08, F14, F13/F15 (H3); C7, C11, C18, C24-C26 | 8 |
-| 8 | `chapters/08_lng_link.tex` | Analysis | LNG contract as a spread option; regimes; export capacity as a cap; 2026 shock as out-of-sample test; no LNG footprint in HH COT | F09, F10, F12; C13-C17, C21 | 6 |
-| 9 | `chapters/09_discussion.tex` | Discussion of results | A theory of gas risk premia: who needs insurance, where it is paid (forwards vs options), when fundamentals decide it (US constant vs EU state-dependent); objections and limitations | §4 mechanisms, §5 objections, §6 | 5 |
-| 10 | `chapters/10_recommendations.tex` | Recommendations, actions, feasibility | Consumer hedging policy (swap vs calls vs collars, by budget tolerance); European buyer (HH-linked LNG as insurance); trader (when to be short futures / short TTF vol, capital rules); storage-state monitoring; feasibility table (cost, capital, liquidity, data, governance, risks) | F11, F14, F15, C10, C19, C20; §2 | 8 |
-| 11 | `chapters/11_conclusion.tex` | Conclusions | Answers to each sub-question, contribution, limits, further research | all | 2 |
+| 1 | `chapters/01_introduction.tex` | Introduction / executive summary, purpose | **Done.** Hook, main finding, who uses it, how insurance cost is measured, summary by step, main caveat, contribution, roadmap | thesis_argument §0-2 | 6 |
+| 2 | `chapters/02_problem.tex` | Statement of the problem | Stub. Question; main finding as hypothesis; one sub-hypothesis per step; tests and chapters; scope | §0, §4 | 3 |
+| 3 | `chapters/03_background_theory.tex` | Theoretical framework, literature | Stub. Primer for a non-specialist; theory (backwardation, storage, insurance, variance premia, spread options); gas premia and integration literature; the gap | §11 literature | 10 |
+| 4 | `chapters/04_methodology.tex` | Methodology | Stub. Measuring the cost of insurance; data and reliability; roll; regressions; option measures; LNG option; robustness policy | §3 | 7 |
+| 5 | `chapters/05_who_buys.tex` | Analysis (step 1) | Stub. Consumers are the buyers: skew (HH winter, WTI benchmark), positioning, flows do not drive it | C11, C4, C5, C6, C8 | 4 |
+| 6 | `chapters/06_cheap_vs_dear.tex` | Analysis (steps 2-3) | **Done.** Forward premium (incl. by US-export regime), US payoff, options (skew, 2021, exercise, VRP after costs), Europe's storage dependence, exceptions, who benefits | C1-C3, C7, C12, C22-C28 | 13 |
+| 7 | `chapters/07_capacity.tex` | Analysis (step 4) | Stub. LNG contract as option; two regimes; capacity cap; 2021 switch across measures; 2026 test; main caveat | C13-C17, C21, C25b | 8 |
+| 8 | `chapters/08_discussion.tex` | Discussion of results | Stub. Mechanism; theory revisited; exceptions and alternatives (Russia, climate); limitations | §6, §8 | 5 |
+| 9 | `chapters/09_recommendations.tex` | Recommendations, actions, feasibility | Stub. By user group incl. large vs small traders and policy; feasibility table; monitoring; implementation | C10, C19, C20, §7 | 8 |
+| 10 | `chapters/10_conclusion.tex` | Conclusions | Stub. Main finding, caveat, users, further research | all | 2 |
 | - | `refs.bib` | Bibliography | Harvard (natbib + agsm) | §7 | 3* |
 | A-C | `appendices/` | Appendices | A data sources and raw data; B robustness tables; C reproducibility (repo, notebooks, tests) | data/README, notebooks | * |
 
 Body total about 66 pages including figures and tables (* = not counted). Cut to ~60 in revision.
+
+**Earlier drafts** (written before the main finding was fixed) are kept in `drafts/` as source
+material; they are not compiled. Section numbers in `docs/thesis_argument.md` (§) refer to the
+Dec-2026 version.
 
 ## Workflow
 
@@ -62,11 +75,12 @@ Body total about 66 pages including figures and tables (* = not counted). Cut to
    analysis. Numbers quoted in prose are checked against `findings_log.md`.
 3. **Bibliography first.** Build `refs.bib` from the literature map; **every entry is verified
    against the source** (entries marked `VERIFY` are from memory) before it is cited.
-4. **Draft order:** ch. 4 (methodology) and ch. 5-8 (results) first, they are mostly settled; then
-   ch. 3 (theory), ch. 9-10 (discussion, recommendations), then ch. 1-2 and 11 last.
-5. **Review passes per chapter:** numbers vs findings log; "what not to claim" list; consistency
-   with the thread; formatting and page count.
-6. Supervisor checkpoints: outline, then a full draft of ch. 5 and ch. 10.
+4. **Draft order (from 15-Dec-2026):** ch. 1 and 6 done (sent to the supervisor first); then
+   ch. 7 (capacity) and ch. 5 (who buys), reusing `drafts/`; ch. 4 (methodology) and ch. 3
+   (primer, theory); ch. 9 (recommendations), ch. 8 (discussion); ch. 2 and 10 last.
+5. **Review passes per chapter:** numbers vs findings log; "what not to claim" list; the four
+   goals; opening (which step) and closing (who benefits); formatting and page count.
+6. Supervisor checkpoints: introduction and ch. 6 first (requested 14-Dec), then a full draft.
 
 ## Build
 
