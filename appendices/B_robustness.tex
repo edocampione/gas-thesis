@@ -1,6 +1,105 @@
 \chapter{Additional Results and Robustness}\label{app:robust}
-% Sub-period, crisis-exclusion and alternative-baseline tables generated from the notebooks.
-\todo{robustness tables}
+
+This appendix reports the robustness checks referred to in the results chapters: the futures
+premium by sub-period and without the 2021--22 crisis, the Henry Hub fundamentals tests against
+alternative weather normals and in two halves of the sample, the TTF storage result under
+alternative baselines, horizons and crisis exclusions, and the LNG cargo option under alternative
+cost assumptions.
+
+\section{The futures premium by sub-period}\label{app:robust-premium}
+
+\Cref{tab:premiumsub} splits the premium of \cref{tab:premium} into sub-periods and removes the
+2021--22 crisis. In Henry Hub the short earned little in 1990--2006 ($-0.9\%$ a year to the long)
+and more since 2007 ($-16.2\%$); without 2021--22 the long return is $-12.5\%$ a year ($t = -1.47$).
+None of the estimates is significant. In TTF the sub-periods differ sharply: before the crisis, in
+2013--2020, the short earned 23.7\% a year ($t = -1.78$), close to significance, while from 2021 the
+long earned 47.0\% a year on the price rise. The unconditional TTF result of \cref{sec:premium-ttf}
+is therefore an average of two regimes, which is consistent with the state-dependent premium of
+\cref{sec:premium-europe}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Front-month futures premium by sub-period}\label{tab:premiumsub}
+\input{tables/appB_premium_subperiods}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Annualised simple returns of the long rolled front-month position, as in
+\cref{tab:premium}. \emph{Excl. 2021--22}: all trading days of 2021 and 2022 removed.
+\emph{Days}: number of daily returns.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Henry Hub fundamentals: weather normals and sub-periods}\label{app:robust-hh}
+
+\Cref{tab:hhclimate} extends the climate-trend check of \cref{sec:fundamentals-hh} to the six-month
+horizon. At both horizons the winter premium net of weather is indistinguishable from zero against
+every normal, and net of storage news it is negative but not significant. \Cref{tab:hhsub} splits the
+sample in two. Storage news explains the payoff in both halves, with similar slopes. The premium net
+of news and weather is close to zero in 1990--2008 and $-4.4\%$ ($t = -2.0$) in 2009--2026, so it did
+not fade in the second half of the sample, as gradual learning about the warming trend would imply;
+but the full-sample estimate is not significant.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Henry Hub winter premium net of weather and of storage news}\label{tab:hhclimate}
+\input{tables/appB_hh_climate}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Constant of the regression of the simple drift of Henry Hub winter contracts
+(November--March delivery, 1990--2026, 180 contracts) over their last 42 or 126 trading days on
+heating degree days (z-score against the trailing normal) or on storage news. Newey--West
+$t$-statistics in parentheses.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Henry Hub two-month winter drift by sub-period}\label{tab:hhsub}
+\input{tables/appB_hh_subperiods}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Regression of the two-month simple drift of winter contracts on storage news and
+heating degree days (z-score against the 10-year normal). Coefficients with Newey--West
+$t$-statistics in parentheses.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{The TTF storage result}\label{app:robust-ttf}
+
+\Cref{tab:ttfrobust} reports the regression of the TTF winter drift on storage known in advance under
+every combination of storage baseline, horizon and crisis exclusion. At two months with the
+five-year baseline the slope is between $-0.65$ and $-0.83$ in all three samples and significant
+except when both crisis winters are removed ($t = -1.9$). With the three-year baseline, which starts
+in 2014 and adds ten contracts, the slope is smaller ($-0.42$ to $-0.55$) and significant only in the
+full sample. At six months the slope depends on the crisis under both baselines. The two-month result
+is the one claimed in \cref{ch:premium}; the six-month result is not.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{TTF winter drift on storage known: baselines, horizons and crisis exclusions}\label{tab:ttfrobust}
+\input{tables/appB_ttf_storage_robustness}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Slope of the regression of the simple drift of TTF winter contracts on EU storage
+known at the start of the window (deviation from the same month's average over the previous five or
+three years), with Newey--West $t$-statistics in parentheses. All TTF winter contracts expired by
+December 2026 for which the baseline is available. \emph{Excl. crisis windows}: windows starting
+between October 2021 and December 2022 removed. \emph{Excl. both crisis winters}: windows starting
+between October 2021 and March 2023 removed.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
 
 \section{LNG cargo option: cost assumptions}\label{app:robust-lng}
 

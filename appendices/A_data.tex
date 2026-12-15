@@ -1,3 +1,73 @@
-\chapter{Data Sources and Raw Data}\label{app:data}
-% Table of every dataset: source, series id, frequency, coverage, use (from data/README.md).
-\todo{data table}
+\chapter{Data Sources}\label{app:data}
+
+This appendix documents every dataset used in the thesis: its source and identifier, frequency,
+coverage and the chapters in which it is used. Market data (futures settlements and implied
+volatilities) were obtained from Vitol and are proprietary, so they are described but not
+reproduced. All other data are public and can be downloaded from the sources listed.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Datasets, sources and coverage}\label{tab:datasources}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}X>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.1cm}l@{}}
+\toprule
+Dataset & Source and identifier & Frequency & Coverage & Chapters \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Market data (proprietary)}} \\
+Henry Hub futures, per contract & NYMEX settlements, via Vitol & daily & Apr 1990--Dec 2026 & \ref{ch:premium}, \ref{ch:recs} \\
+TTF futures, per contract & ICE Endex settlements (EUR/MWh), via Vitol & daily & Jan 2013--Dec 2026 & \ref{ch:premium}, \ref{ch:lng} \\
+WTI futures, per contract (benchmark) & NYMEX settlements, via Vitol & daily & 1983--Dec 2026 & \ref{ch:premium} \\
+Henry Hub and WTI implied volatility & End-of-day marks: ATM, 25-delta put and call, per contract & daily & Feb 2017 (HH), Dec 2016 (WTI)--Dec 2026 & \ref{ch:options}, \ref{ch:recs} \\
+TTF implied volatility surface & End-of-day marks: 11 delta pillars (1 to 99 delta), first 24 contracts & daily & Mar 2017--Dec 2026 & \ref{ch:options}, \ref{ch:lng} \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Positioning (public)}} \\
+Henry Hub Commitments of Traders & CFTC disaggregated report, futures and options combined, NYMEX Henry Hub (code 023651) & weekly & Jun 2006--Dec 2026 & \ref{ch:risk} \\
+TTF Commitments of Traders & ICE Endex Dutch TTF Commitments of Traders report & weekly & Feb 2018--Dec 2026 & \ref{ch:risk} \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Fundamentals (public)}} \\
+US working gas in storage, monthly & EIA, series N5020US2 (end of month, MMcf) & monthly & 1973--Sep 2026 & \ref{ch:premium}, \ref{ch:options} \\
+US working gas in storage, weekly & EIA, series NW2\_EPG0\_SWO\_R48\_BCF (Lower 48, Bcf) & weekly & 2010--Nov 2026 & \ref{ch:recs} \\
+EU gas storage & GIE AGSI+, EU aggregate (fill \% of working gas volume) \citep{gie_agsi} & daily & 2011--Dec 2026 & \ref{ch:premium}, \ref{ch:options} \\
+US heating degree days & NOAA nClimDiv, contiguous US, population-weighted & monthly & 1895--Nov 2026 & \ref{ch:premium} \\
+European heating degree days & Own construction from ERA5 daily mean temperature \citep{hersbach2020} & monthly & 1980--Nov 2026 & \ref{ch:premium} \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{LNG and exchange rates (public)}} \\
+US LNG exports & EIA, series N9133US2 (MMcf per month) & monthly & 1997--Sep 2026 & \ref{ch:lng} \\
+US liquefaction capacity by train & EIA, \emph{U.S. Liquefaction Capacity} (baseload and peak nameplate, in-service dates) & snapshot & trains in service 2016--2025 & \ref{ch:lng} \\
+EUR/USD reference rate & European Central Bank & daily & 2010--Dec 2026 & \ref{ch:lng} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Construction notes}
+
+\paragraph{Futures.} The rolled front-month series switches to the next contract five trading days
+before the last quote of the expiring contract (\cref{sec:roll}). TTF quotes dated inside the
+delivery month, present for March 2013 to March 2015 (472 observations), are removed, since they
+do not correspond to a tradable forward.
+
+\paragraph{Implied volatility.} Volatilities are quoted at delta pillars under a put-delta
+convention, so the 0.25 pillar is the 25-delta put and the 0.75 pillar the 25-delta call. Marks on
+the expiry day are dropped. Henry Hub and WTI series from mid-2026 were extended with the full
+surface of the same provider, and coincide with the original series where they overlap.
+
+\paragraph{Positioning.} Henry Hub speculators are managed money plus other reportables; commercials
+are producer/merchants plus swap dealers. Net positions are expressed as a share of total open
+interest for Henry Hub and of the group's gross position for TTF. Positions are as of Tuesday and
+are used from the first trading day after the Friday publication.
+
+\paragraph{Storage.} US storage is end-of-month working gas; EU storage is the month-end fill rate,
+because AGSI+ reporting coverage grew until about 2015 (working gas volume of 618~TWh in 2011 against
+about 1,100~TWh since). Deviations are measured against the average of the same calendar month in
+the previous five years (three years in the robustness check).
+
+\paragraph{European degree days.} Heating degree days follow the Eurostat definition ($18 - T_m$
+when the daily mean temperature $T_m$ is at or below \SI{15}{\celsius}) and are computed at nine
+sites in the seven largest EU gas-consuming countries (three in Germany; Italy, France, Spain, the
+Netherlands, Poland and Belgium), weighted by national gas consumption. The series has a monthly
+correlation of 0.995 with the official Eurostat EU27 heating degree days and of 0.93 for winter
+anomalies over 1980--2025.
+
+\paragraph{LNG capacity.} Utilisation is monthly exports divided by the baseload nameplate capacity of
+trains in service, dated by first LNG. From 2024 utilisation exceeds 100\% because some new plants
+export above their baseload rating; measured against peak nameplate it is 80--99\%.

@@ -2,151 +2,200 @@
 
 \section{Motivation}
 
-Natural gas is the commodity in which consumers carry the most urgent price risk. Demand for heating
-and power generation is driven by the weather and barely responds to price in the short run, so a
-cold winter forces utilities, distribution companies and industrial buyers to purchase gas at
-whatever price the market sets. Producers face no symmetric forced sale: their worst case is a
-season of low prices, not a single week in which supply must be found at any cost. The tail that
-matters in gas is therefore an \emph{upside} tail, and it belongs to the buyer.
+In the winter of 2021--22 European households, utilities and industrial companies discovered what
+it costs to be exposed to the price of natural gas. Russian pipeline deliveries were cut, European
+storage entered the winter depleted, and the price at the Dutch Title Transfer Facility (TTF), the
+benchmark for gas traded in Europe, rose to many times its pre-crisis level. Governments spent large
+sums shielding consumers from the bills,\todo{cite IEA / Bruegel on the fiscal cost of the
+2021--22 crisis} and several energy suppliers failed. In March 2026 a second shock arrived, this time
+from outside Europe altogether: the loss of liquefied natural gas (LNG) supply from the Middle
+East\todo{cite IEA / OIES on the 2026 disruption: cause, size, duration} pushed the TTF price up by
+close to 40\% in a single day and to roughly 2.7 times its pre-shock level by December.
 
-The last five years have shown how large that tail can be. In February 2021 Winter Storm Uri drove
-US regional spot gas prices to many times their normal level within days.\todo{cite Uri spot price data (EIA)} In 2021--22 the European market
-went through the most severe gas crisis in its history: Russian pipeline flows were cut, storage
-entered the winter depleted, and the Dutch Title Transfer Facility (TTF) price rose to multiples of
-its pre-crisis level. In March 2026 a second shock arrived from outside Europe altogether, when the
-loss of Middle Eastern liquefied natural gas (LNG) supply\todo{cite IEA / OIES on the 2026
-disruption: cause, size, duration} pushed the front-month TTF price up by close to 40\% in a single
-day and to roughly 2.7 times its pre-shock level by December, while the US Henry Hub benchmark, on the other side of
-the same LNG trade, barely moved.
+Over the same period the price of gas in the United States behaved very differently. Henry Hub, the
+US benchmark, rose briefly after the 2026 shock and was back where it started within a week, even
+though the United States is now the largest supplier of LNG to Europe and the two markets are linked
+by a physical trade.
 
-These episodes raise a question that matters to every participant in the market: who pays for
-protection against such events, how much, and through which instruments? A consumer who hedges
-winter gas with a forward contract or a call option is buying insurance. If forward prices
-systematically exceed the spot prices they later converge to, the hedger pays a premium for that
-insurance and the speculator on the other side is paid to provide it. Classical theory
-\citep{keynes1930,hicks1939} predicts the opposite direction: producers hedge, forward prices sit
-\emph{below} expected spot, and speculators earn by going long. Whether gas follows the classical
-case, which side of the market pays, and whether the answer differs between the United States and
-Europe are empirical questions that have direct consequences for how hedging programmes and trading
-strategies should be designed.
+These episodes raise a simple question with large consequences. Anyone who must buy gas in the
+future, such as a utility that has promised to heat its customers through the winter, can protect
+itself against a price spike by fixing the price in advance or by buying the right to buy at a fixed
+price. In either case it is buying \emph{insurance}. Insurance has a price, and someone collects it.
+How much does insurance against gas price spikes cost, who pays for it, and why does it appear to be
+so much more expensive in Europe than in the United States?
 
-A second motivation is practical. Liquidity in Henry Hub and TTF options has expanded considerably,
-which raises the question of whether options give hedgers and traders a better way to manage winter
-price risk than the swaps and futures they have traditionally relied on. Answering it requires
-knowing where the insurance premium is actually paid: in the forward curve, in the options market,
-or in both.
+\section{The question and the answer in brief}
 
-\section{Purpose of the study}
-
-The purpose of this thesis is to establish who pays for insurance in natural gas markets, and to
-draw from that answer concrete recommendations for hedgers and traders. The central question is:
+The thesis asks:
 
 \begin{quote}
 \emph{Who pays for insurance in natural gas markets, and how can hedgers and traders use that?
 Evidence from Henry Hub, TTF and the US LNG link between them.}
 \end{quote}
 
-The study compares the two benchmark gas markets, Henry Hub in the United States and TTF in Europe,
-on common windows and with the same methods. It asks whether a risk premium exists in gas futures
-and in which direction it runs; what fundamentals (storage and weather) explain about it; which
-market participants hold the risk; where tail insurance is priced in the options market; and how
-the physical LNG link between the two hubs shapes the difference between them. The final step turns
-these findings into hedging and trading policy: how a consumer should hedge winter gas, what a
-European buyer gains from a US LNG contract, and when the side that provides insurance is paid
-enough to justify the risk. The precise sub-questions and hypotheses are set out in
-\cref{ch:problem}.
+Its answer, which the rest of the thesis sets out to justify and defend, is:
+
+\begin{quote}
+\textbf{Gas consumers pay for insurance against price spikes. That insurance is cheap in the United
+States and dear in Europe, and whether US LNG export capacity has room to spare decides which of
+the two regimes Europe is in.}
+\end{quote}
+
+The logic runs in four steps. First, in gas it is the \emph{buyers} who need insurance most
+urgently: demand for heating and power jumps in a cold winter and supply cannot respond within days,
+so prices spike upwards, and it is consumers who must pay them. Second, in the United States
+domestic production responds to higher prices within months, so spikes are short-lived and
+insurance against them is cheap. Third, Europe imports most of its gas and gets through the winter
+on storage; when storage runs low there is no cushion, spikes can be extreme, and insurance is dear.
+Fourth, US LNG exports connect the two: as long as US export terminals have spare capacity, extra
+cargoes can always be shipped when European prices rise, and US gas caps the European price. Europe
+then effectively borrows America's flexible supply and its insurance is cheap. When the terminals
+are full, the cap disappears and Europe is on its own.
+
+\section{Why it matters and who can use it}
+
+The cost of insurance against gas price spikes is not an academic detail. It is part of the energy
+bill of every European household and factory, it determines what a utility should pay to hedge its
+winter purchases, and it determines what a long-term contract to buy US LNG is worth. Europe now
+depends on US LNG for a large share of its supply,\todo{cite share of US LNG in EU imports (IEA /
+GIE)} so the transatlantic link is precisely the channel through which European insurance is
+priced.
+
+\Cref{tab:intro_users} summarises who can use the main finding and how.
+
+\begin{table}[htbp]
+\centering
+\caption{Who can use the main finding}\label{tab:intro_users}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+User & What the finding tells them \\
+\midrule
+European utilities and industrial buyers & What their hedges cost, and when insurance is dearest (low storage, full US terminals) \\
+US utilities and industrial buyers & Their insurance is cheap: fixing the price in advance costs little on average \\
+Holders of LNG contracts & A US offtake contract is worth little when export capacity is slack and a great deal when it binds \\
+Trading firms and option sellers & Where the insurance premium is actually paid (European options since 2021) and what it takes to collect it \\
+Policy makers & More US export capacity or more European storage directly lowers the price Europe pays for insurance \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{How the cost of insurance is measured}
+
+The thesis assumes no prior knowledge of gas markets, and \cref{ch:theory} introduces the
+instruments in detail. In brief, insurance against gas prices is bought in two ways. A \emph{futures
+contract} (or its over-the-counter equivalent, a \emph{swap}) fixes today the price of gas to be
+delivered in a future month. A \emph{call option} gives its holder the right, but not the
+obligation, to buy at a fixed price, so it pays out only if prices rise above that level. The
+thesis measures the cost of each:
+
+\begin{itemize}
+  \item \textbf{The forward premium.} If futures prices are, on average, higher than the prices
+  that are eventually realised at delivery, the buyer who fixes the price pays a premium and the
+  seller collects it. The thesis measures this as the average return to the seller of the
+  front-month futures contract.
+  \item \textbf{The variance premium.} If options are, on average, priced above what they pay out,
+  the option seller earns a premium. The thesis measures it as the profit of selling options and
+  neutralising their price exposure every day, which isolates what the buyer pays for protection
+  against large moves.
+  \item \textbf{The skew.} How much more expensive options that protect against price \emph{rises}
+  are than options that protect against falls, delivery month by delivery month. The skew shows
+  who is buying insurance, and against what.
+  \item \textbf{The LNG cargo option.} A US LNG contract is valued as the option to ship a cargo
+  when the European price exceeds the US cost, and compared with the fee the buyer pays for it.
+\end{itemize}
+
+The two markets are measured over the same periods and with identical methods. The data are daily
+exchange settlement prices for Henry Hub (1990--2026) and TTF (2013--2026), daily option volatility
+surfaces for both from 2017, official storage, weather, positioning and LNG export data, and are
+described with their limitations in \cref{ch:method} and \cref{app:data}.
 
 \section{Executive summary of findings}
 
-\paragraph{The futures premium: cheap in Henry Hub, state-dependent in Europe (\cref{ch:premium}).}
-In Henry Hub a short position in the front-month future has earned about 9\% a year on average since
-1990, mostly on winter contracts: forward prices have on average exceeded the spot prices they
-converged to, the opposite of the classical case. Gas is so volatile, however, that this mean is not
-statistically significant ($t = -1.1$), and once weather is measured against older climate normals
-it cannot be separated from a run of winters milder than the market expected. What is clear is the
-shape of the payoff: realised storage news and weather explain a large part of it, and the short
-collects in mild and normal winters and pays out in cold ones, the profile of an insurance contract.
-Storage shapes the curve but does not predict the Henry Hub premium. TTF shows no unconditional
-premium, because its price drift swamps the roll, but storage known in advance predicts it: over the
-same winters, when European storage was comfortable the short collected about 17\% over the last two
-months of a winter contract, and when storage was short the long was paid. This state-dependent
-premium survives the exclusion of the 2021--22 crisis and is the most robust futures result of the
-thesis. European weather explains about a fifth of TTF winter payoffs, against almost none of Henry
-Hub's.
+\paragraph{Consumers are the buyers of insurance in gas (\cref{ch:risk}).} Option prices give the
+clearest evidence. Henry Hub options price protection against price \emph{rises} for winter
+delivery up to a year ahead (the skew for January delivery is about 16 volatility points), and almost
+none for summer. Oil, the benchmark commodity, shows the opposite: protection against price falls,
+demanded by producers, all year \citep{bouchouev2023}. The positioning data agree: in Henry Hub
+speculators are on average net short, the side that provides insurance, while swap dealers, who
+intermediate the hedges of utilities and other consumers, are net long. Changes in positioning do not
+predict returns, because speculators follow prices rather than lead them; the arrangement is a
+stable feature of the market rather than a flow that can be timed.
 
-\paragraph{The risk is held structurally, not dynamically (\cref{ch:risk}).} In the Henry Hub
-Commitments of Traders data speculators are on average net short and swap dealers, who intermediate
-over-the-counter hedges for utilities and other consumers, are net long. This structure is
-consistent with consumers demanding insurance. Week-to-week and seasonal changes in positioning do not
-predict returns once positions that react to prices are accounted for: speculators follow the price
-rather than lead it. The arrangement is a stable feature of the market, not a flow that can be timed.
+\paragraph{Insurance is cheap in the United States (\cref{ch:premium,ch:options}).} The seller of a
+Henry Hub futures contract has earned about 9\% a year on average since 1990, mostly on winter
+contracts, which is the sign consumer hedging predicts; but gas prices are so volatile that this
+average cannot be distinguished from zero ($t = -1.1$). Its payoff, however, has the shape of an
+insurance contract: the seller collects in mild and normal winters and pays out in cold ones. The
+option seller earns almost nothing (a Sharpe ratio of 0.09 before costs, about zero after), and the
+storage level does not predict the premium. Flexible domestic supply keeps the tail thin, so the
+price of insurance is low.
 
-\paragraph{Options show who demands insurance, and where it is dear (\cref{ch:options}).} Henry Hub
-options price winter upside insurance up to a year before delivery (the call skew for January
-delivery is about 16 volatility points), while summer delivery carries almost none; oil options price
-downside insurance all year. This is the clearest evidence that in gas the demand for insurance
-comes from consumers. In Henry Hub that insurance is cheap: the delta-hedged seller of volatility
-earns almost nothing (Sharpe ratio about 0.1), and winter calls were at most weakly overpriced. TTF
-is the mirror image. Since 2021 upside insurance has been
-priced in every delivery month, implied volatility has exceeded realised volatility in every regime,
-and the delta-hedged seller of TTF volatility earned a Sharpe ratio of about 0.6 before costs, while
-the upside tail itself kept materialising. In both markets option insurance becomes dearer when
-storage is low.
+\paragraph{Insurance is dear in Europe (\cref{ch:premium,ch:options}).} Since 2021, TTF options
+have priced protection against price rises in every delivery month, summer included, and the seller
+of TTF volatility has been well paid: a Sharpe ratio of about 0.55 after an assumed bid--ask cost,
+against roughly zero in Henry Hub under the same rules. The TTF futures premium depends on the state
+of storage known in advance: when European storage was comfortably full, the seller collected about
+17\% over the last two months of a winter contract; when it was low, the buyer was paid. This result
+survives the exclusion of the 2021--22 crisis and is the most robust futures result in the thesis.
 
-\paragraph{The LNG link explains the difference (\cref{ch:lng}).} A US LNG offtake contract is, in
-economic terms, an option on the spread between TTF and 115\% of Henry Hub after shipping and
-regasification costs. Valued this way, the option paid less than its fixed fee in 2016--2020, when
-US export terminals had spare capacity and US gas capped European prices, and far more from 2021,
-when the terminals were full and Europe kept the tail. Large transatlantic margins occur only when
-export capacity binds. The 2026 supply shock provides an out-of-sample test: with US terminals
-already running at capacity, a supply loss originating outside both markets raised TTF, blew out the
-cargo margin, repriced TTF upside skew, and left Henry Hub insulated after its first week.
+\paragraph{US export capacity decides the regime (\cref{ch:lng}).} Valued as an option, a US LNG
+contract paid less than its fee in 2016--2020, when US terminals had spare capacity, and far more
+from 2021, when they were full: between \$1.0 and \$2.4 per million British thermal units (MMBtu) below its fee
+before, and \$13--15 above it in 2021--23. Large transatlantic price gaps occur only when export
+capacity binds. While capacity was spare, Europe looked like the United States: the TTF futures
+return in 2016--2020 was almost identical to Henry Hub's, its option skew was confined to winter, and
+selling TTF volatility lost money after costs. The switch came in 2021. The 2026 shock provided an
+out-of-sample test: with US terminals already full, a supply loss from outside both markets pushed the
+forward cargo margin to \$15--20 per MMBtu, about three times the largest margin ever observed with
+spare capacity, repriced TTF options, and left Henry Hub untouched after its first week.
 
-\paragraph{Implications for hedgers and traders (\cref{ch:recs}).} For a consumer the forward
-premium is the price of insurance: a winter swap placed two to six months ahead has cost about 3--5\%
-of the price on average since 1991, a modest and statistically uncertain cost, repaid with large
-payouts in price spikes. Options do not avoid this premium, because a call embeds it through its
-delta. Out-of-the-money calls and collars let a consumer buy \emph{less} insurance at a lower
-expected cost, not the same protection more cheaply, and at-the-money calls are dominated by swaps.
-The recommendation is therefore to choose the instrument by budget tolerance: swaps where budget
-certainty is required, near-dated out-of-the-money calls or collars where overruns can be absorbed.
-For the speculator the Henry Hub premium is too small relative to gas volatility to compound: a fully
-collateralised short lost money over 1990--2026 despite its positive average return, with a maximum
-drawdown of 98\%, and only at about a third of that exposure did it grow. Capital, not the signal,
-is the binding constraint, and the more promising trades are in Europe: selling TTF volatility, and
-using the storage state to decide when to be short TTF. For a European buyer an HH-linked LNG contract
-is insurance against capacity-constrained TTF spikes, and its value depends on the state of US
-export capacity and European storage.
+\paragraph{The main caveat.} Europe moved from cheap to dear insurance essentially once, in 2021,
+the same year US terminals filled, Russian pipeline supply began to fall and European storage
+reached record lows. The data cannot attribute the switch to export capacity alone. The 2026 shock,
+which came with no Russian story and with US terminals already full, the timing of the LNG option's
+value, and the survival of the storage result outside the crisis all point to capacity as the
+mechanism; \cref{ch:discussion} sets out this caveat and the other exceptions in full.
+
+\paragraph{Implications for hedgers and traders (\cref{ch:recs}).} For a consumer, the forward
+premium is the price of insurance: a winter swap placed two to six months ahead has cost about
+3--5\% of the price on average since 1991, paid in most years and repaid with large payouts in price
+spikes. Options do not avoid this premium; out-of-the-money calls and collars let a consumer buy
+\emph{less} insurance at a lower expected cost, not the same protection more cheaply. The instrument
+should therefore be chosen by how much budget overrun the buyer can tolerate. For a European buyer,
+insurance is dearest exactly when storage is low and US terminals are full, so the timing of hedges
+and the value of HH-linked LNG contracts depend on both. For those who sell insurance, capital is
+the binding constraint: a fully collateralised short Henry Hub position lost money over 1990--2026
+despite its positive average return, with a maximum drawdown of 98\%. Collecting the premium favours
+large firms with deep financing, which can hold positions through the losing winters, and firms
+holding storage or LNG capacity, which capture the option value directly. The findings are most
+useful to smaller buyers, such as municipal utilities and mid-sized industrial consumers, who need
+to know what their hedges cost.
 
 \section{Contribution}
 
-The thesis makes four contributions. First, it compares the Henry Hub and TTF risk premia on common
-windows and with identical methods, and shows that the same fundamentals produce a small premium,
-unrelated to storage, in the United States and a state-dependent one in Europe. Second, it shows that
-insurance against gas price spikes is cheap in Henry Hub and dear in TTF, where it is paid mainly
-through options. Third, it
-explains the divergence between them through the physical LNG link, treating US export capacity as
-a cap on European prices that holds only while terminals have spare capacity, and tests this
-mechanism on the 2026 supply shock. Fourth, it translates these findings into an implementable
-hedging policy for consumers, European buyers and traders, with an assessment of cost, capital,
-liquidity and data requirements.
-
-The direction of insurance demand in gas is consistent with the argument that, where demand risk and
-positive price skew dominate, hedging demand pushes forward prices above expected spot
-\citep{bessembinder2002}. Crude oil, where producers have historically been the more urgent hedgers,
-serves only as a benchmark and is discussed with reference to \citet{bouchouev2023}; it is not
-re-analysed here.
+The thesis makes three contributions. First, it is the first study to compare the Henry Hub and TTF
+insurance premia, in futures and in options, over the same periods and with identical methods.
+Existing studies of gas premia examine one market at a time and disagree on the sign
+\citep{modjtahedi2005,haff2008,martinez2018}. Second, it shows that the same demand risk is cheap or
+dear to insure depending on how flexible supply is, extending to gas the insurance view of forward
+premia developed for electricity \citep{bessembinder2002}. Third, it shows that transatlantic gas
+market integration is not a gradual trend, as the earlier literature suggests
+\citep{siliverstovs2005,neumann2009}, but switches on and off with US export capacity, and that the
+price of European insurance switches with it. Each finding is then translated into an implementable
+policy for consumers, European buyers, LNG contract holders and traders, with an assessment of cost,
+capital and data requirements.
 
 \section{Structure of the thesis}
 
-\Cref{ch:problem} states the research problem, the sub-questions and the hypotheses tested.
-\Cref{ch:theory} sets out the theoretical framework (normal backwardation and hedging pressure, the
-theory of storage, risk premia as insurance, variance premia and spread options) and reviews the
-literature. \Cref{ch:method} describes the data and the empirical methods. \Cref{ch:premium,ch:risk,ch:options,ch:lng}
-present the results: the futures premium and its fundamentals, who holds the risk, the pricing of
-tail insurance in options, and the LNG link between the two hubs. \Cref{ch:discussion} brings these
-results together into an account of gas risk premia and addresses the main objections and
-limitations. \Cref{ch:recs} sets out recommendations and proposed actions for consumers, European
-buyers and traders, together with an assessment of their feasibility. \Cref{ch:conclusion}
-concludes. The appendices document the data sources, additional robustness results and the
-reproducibility of the analysis.
+\Cref{ch:problem} states the research problem and the hypotheses. \Cref{ch:theory} introduces the
+instruments for readers new to gas markets and reviews the theory and literature: normal
+backwardation and hedging pressure, the theory of storage, risk premia as insurance, and the
+integration of gas markets. \Cref{ch:method} explains how the cost of insurance is measured and
+assesses the reliability of each data source. \Cref{ch:risk} establishes who buys insurance in gas.
+\Cref{ch:premium,ch:options} show that insurance is cheap in the United States and dear in Europe,
+in futures and in options. \Cref{ch:lng} shows that US export capacity decides which regime Europe is
+in, and tests this on the 2026 shock. \Cref{ch:discussion} discusses the mechanism, the exceptions
+and the alternative explanations. \Cref{ch:recs} sets out recommendations for consumers, European
+buyers, LNG contract holders and traders of different sizes, with an assessment of their
+feasibility, and \cref{ch:conclusion} concludes. The appendices document the data, additional
+robustness results and the reproducibility of the analysis.
