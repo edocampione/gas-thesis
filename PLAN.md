@@ -59,7 +59,7 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 | 9 | `chapters/09_recommendations.tex` | Recommendations, actions, feasibility | Stub. By user group incl. large vs small traders and policy; feasibility table; monitoring; implementation | C10, C19, C20, §7 | 8 |
 | 10 | `chapters/10_conclusion.tex` | Conclusions | Stub. Main finding, caveat, users, further research | all | 2 |
 | - | `refs.bib` | Bibliography | Harvard (natbib + agsm) | §7 | 3* |
-| A-C | `appendices/` | Appendices | A data sources and raw data; B robustness tables; C reproducibility (repo, notebooks, tests) | data/README, notebooks | * |
+| A-C | `drafts/appendices/` | Appendices | Left out of the initial submission (23-Dec-2026). A data sources and raw data; B robustness tables; C reproducibility. Restore steps in `main.tex` | data/README, notebooks | * |
 
 Body total about 66 pages including figures and tables (* = not counted). Cut to ~60 in revision.
 
