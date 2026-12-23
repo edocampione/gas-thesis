@@ -101,4 +101,4 @@ The official GSEM logo is `thesis/figures/gsem_logo.png` (added 23-Dec-2026). Th
 
 ## Open items
 
-* Student name as it should appear on the title page; submission date.
+* None on the title page (name "Edoardo R.J Campione", submission January 2027, set 23-Dec-2026).
