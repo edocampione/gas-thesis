@@ -20,7 +20,9 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 ## Format rules (university guidelines)
 
 * 50-70 pages **excluding appendices** (penalty below 50). Target 58-62 so cuts are possible.
-* Times (TeX Gyre Termes / newtx), 12 pt, 1.5 line spacing, numbered pages - set in `preamble.tex`.
+* Standard typeface (Latin Modern, i.e. LaTeX's Computer Modern; chosen 23-Dec-2026 over Times),
+  12 pt, 1.5 line spacing, numbered pages - set in `preamble.tex`. Title page laid out as a
+  classic thesis cover: title, seal, author and institution, degree, supervisor, date.
 * Required parts: title page (student, supervisor, master's title, Faculty logo), table of contents,
   introduction / executive summary with purpose, statement of the problem, theoretical framework
   and literature review, methodology, analysis and discussion, conclusions / recommendations /
