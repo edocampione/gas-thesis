@@ -94,12 +94,9 @@ Alternative: MiKTeX (per-user install) with `latexmk -pdf main.tex`. Build files
 
 ## Logo
 
-Save the official GSEM logo as **`thesis/figures/gsem_logo.pdf`** (vector, preferred) or
-`thesis/figures/gsem_logo.png`. The title page picks up either and shows a placeholder box until
-then.
+The official GSEM logo is `thesis/figures/gsem_logo.png` (added 23-Dec-2026). The title page uses
+`figures/gsem_logo.pdf` instead if a vector version is ever added.
 
 ## Open items
 
-* GSEM logo file (see above).
 * Student name as it should appear on the title page; submission date.
-* Supervisor's reply on the thesis question (sent 10-Dec-2026).
