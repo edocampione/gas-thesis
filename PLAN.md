@@ -56,6 +56,10 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
    full, the reverse. Henry Hub shows neither, because US supply responds.
 5. Caveats in one paragraph (TTF 2013-15, climate trend, assumed bid/ask); who benefits; summary.
 
+What every chapter uses, mentions briefly or drops is in `docs/thesis_argument.md` section 5
+(curation, 24-Dec-2026). Two additions still to make to ch. 6: HH net of storage news and weather
+since 2009 (-4.4%, t -2.0) and TTF ex-crisis net of both (-7.2%, t -2.6).
+
 Cut from ch. 6 (kept in `drafts/` or for the appendix): the climate-check table, the
 exercise-probability table, the VRP-by-period table, the stale-marks paragraph (to ch. 4), the WTI
 VRP footnote.
@@ -97,9 +101,9 @@ VRP footnote.
 | 2 | `chapters/02_problem.tex` | Statement of the problem | Stub. Question; main finding as hypothesis; one sub-hypothesis per step; tests and chapters; scope | §0, §4 | 3 |
 | 3 | `chapters/03_background_theory.tex` | Theoretical framework, literature | Stub. Primer for a non-specialist; theory (backwardation, storage, insurance, variance premia, spread options); gas premia and integration literature; the gap | §11 literature | 10 |
 | 4 | `chapters/04_methodology.tex` | Methodology | Stub. Measuring the cost of insurance; data and reliability; roll; regressions; option measures; LNG option; robustness policy | §3 | 7 |
-| 5 | `chapters/05_who_buys.tex` | Analysis (step 1) | Stub. Consumers are the buyers: skew (HH winter, WTI benchmark), positioning, flows do not drive it | C11, C4, C5, C6, C8 | 4 |
+| 5 | `chapters/05_who_buys.tex` | Analysis (step 1) | Stub. Consumers are the buyers: skew (HH winter, WTI benchmark), positioning, flows do not drive it | C11, C4, C8, C9, C18 (C5-C6 one sentence) | 4 |
 | 6 | `chapters/06_cheap_vs_dear.tex` | Analysis (steps 2-3) | **Done (rewritten 24-Dec).** Story spine above: certainty paid in both, each market's season, spike protection cheap vs dear, Europe's storage timing, caveats, who benefits | C1-C3, C7, C12, C12b, C22-C28, C27b | 12 |
-| 7 | `chapters/07_capacity.tex` | Analysis (step 4) | Stub. LNG contract as option; two regimes; capacity cap; 2021 switch across measures; 2026 test; main caveat | C13-C17, C21, C25b | 8 |
+| 7 | `chapters/07_capacity.tex` | Analysis (step 4) | Stub. LNG contract as option; two regimes; capacity cap; 2021 switch across measures; 2026 test; main caveat | C13-C16, C21, C25b | 8 |
 | 8 | `chapters/08_discussion.tex` | Discussion of results | Stub. Mechanism; theory revisited; exceptions and alternatives (Russia, climate); limitations | §6, §8 | 5 |
 | 9 | `chapters/09_recommendations.tex` | Recommendations, actions, feasibility | Stub. By user group incl. large vs small traders and policy; feasibility table; monitoring; implementation | C10, C19, C20, §7 | 8 |
 | 10 | `chapters/10_conclusion.tex` | Conclusions | Stub. Main finding, caveat, users, further research | all | 2 |
