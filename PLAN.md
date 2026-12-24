@@ -103,7 +103,7 @@ VRP footnote.
 | 4 | `chapters/04_methodology.tex` | Methodology | Stub. Measuring the cost of insurance; data and reliability; roll; regressions; option measures; LNG option; robustness policy | §3 | 7 |
 | 5 | `chapters/05_who_buys.tex` | Analysis (step 1) | Stub. Consumers are the buyers: skew (HH winter, WTI benchmark), positioning, flows do not drive it | C11, C4, C8, C9, C18 (C5-C6 one sentence) | 4 |
 | 6 | `chapters/06_cheap_vs_dear.tex` | Analysis (steps 2-3) | **Done (rewritten 24-Dec).** Story spine above: certainty paid in both, each market's season, spike protection cheap vs dear, Europe's storage timing, caveats, who benefits | C1-C3, C7, C12, C12b, C22-C28, C27b | 12 |
-| 7 | `chapters/07_capacity.tex` | Analysis (step 4) | Stub. LNG contract as option; two regimes; capacity cap; 2021 switch across measures; 2026 test; main caveat | C13-C16, C21, C25b | 8 |
+| 7 | `chapters/07_capacity.tex` | Analysis (step 4) | **Done (24-Dec).** Ceiling made of steel; cargo as call (2020 validation, physical link); two regimes; capacity cap (hockey stick, Freeport); 2021 switch across measures (tab:switch: tail, not certainty); 2026 test set in advance; robustness; who benefits. Russia caveat left to ch. 8 | C13-C16, C21, C25b | 8 |
 | 8 | `chapters/08_discussion.tex` | Discussion of results | Stub. Mechanism; theory revisited; exceptions and alternatives (Russia, climate); limitations | §6, §8 | 5 |
 | 9 | `chapters/09_recommendations.tex` | Recommendations, actions, feasibility | Stub. By user group incl. large vs small traders and policy; feasibility table; monitoring; implementation | C10, C19, C20, §7 | 8 |
 | 10 | `chapters/10_conclusion.tex` | Conclusions | Stub. Main finding, caveat, users, further research | all | 2 |
@@ -124,8 +124,8 @@ Dec-2026 version.
    analysis. Numbers quoted in prose are checked against `findings_log.md`.
 3. **Bibliography first.** Build `refs.bib` from the literature map; **every entry is verified
    against the source** (entries marked `VERIFY` are from memory) before it is cited.
-4. **Draft order (from 15-Dec-2026):** ch. 1 and 6 done (sent to the supervisor first); then
-   ch. 7 (capacity) and ch. 5 (who buys), reusing `drafts/`; ch. 4 (methodology) and ch. 3
+4. **Draft order (from 15-Dec-2026):** ch. 1, 6 and 7 done (1 and 6 sent to the supervisor
+   first); then ch. 5 (who buys), reusing `drafts/`; ch. 4 (methodology) and ch. 3
    (primer, theory); ch. 9 (recommendations), ch. 8 (discussion); ch. 2 and 10 last.
 5. **Review passes per chapter:** numbers vs findings log; "what not to claim" list; the four
    goals; opening (which step) and closing (who benefits); formatting and page count.

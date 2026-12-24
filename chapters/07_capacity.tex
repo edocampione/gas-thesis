@@ -1,17 +1,344 @@
 \chapter{Export Capacity Decides the Regime}\label{ch:lng}
-% STUB (new outline, Dec-2026). Budget: 8 pages. Step 4 of the headline. Old draft:
-% drafts/08_lng_link.tex (largely reusable; reframe around the regime switch).
-% Plan:
-% - Opening: the mechanism in plain words (the cap, and its failure).
-% - The US LNG contract as an option on TTF - 1.15 HH - costs; validation on the 2020 cancellations
-%   (C13).
-% - Two regimes: option value below its fee 2016-2020, far above from 2021 (C14).
-% - Capacity as a cap: utilisation vs margin; large margins only at capacity (C16); physical, not
-%   daily arbitrage (C15).
-% - The 2021 switch across measures: futures (TTF = HH in 2016-20), skew, variance premium after
-%   costs (C25b; links to ch. 6).
-% - The 2026 shock as an out-of-sample test (C21).
-% - The main caveat: one switch, coinciding with Russian supply cuts.
-% - Close: who benefits (LNG holders, European buyers, policy).
 
-\todo{Chapter to be rewritten: US export capacity decides Europe's regime (see plan in source)}
+For a gas buyer in Düsseldorf, some of the best insurance against a winter price spike has sat for
+the past decade on the coast of Louisiana. When European prices rise far enough above American ones,
+a tanker that would have loaded US gas for Asia, or not loaded at all, sails for Rotterdam instead.
+Each extra cargo adds supply to Europe and pulls TTF back towards what US gas costs once it has been
+liquefied, shipped and turned back into gas. The United States, in other words, sells Europe a
+ceiling on its gas price. Its strength depends on one thing: whether the liquefaction plants have
+room to send more. A ceiling made of steel holds only while there is space underneath it. Once every
+plant is running flat out, a higher European price cannot draw a single extra cargo, and nothing on
+the American side stops TTF from going wherever European scarcity takes it.
+
+This chapter argues that this simple mechanism explains the pattern of \cref{ch:premium}. While US
+terminals had spare capacity, between 2016 and 2020, Europe borrowed America's insurance market: its
+futures premium, its option skew and the returns to selling its volatility all looked like Henry
+Hub's. From 2021, when the terminals filled, the ceiling stopped binding and Europe's insurance
+became dear. The chapter first shows that a US export contract is an option on the transatlantic
+price gap and that buyers exercise it as an option (\cref{sec:lng-option}). It then values that option
+year by year and finds two sharply different regimes (\cref{sec:lng-regimes}), shows that the regime
+is set by export capacity (\cref{sec:lng-cap}), and follows the 2021 switch through every measure of
+the price of insurance (\cref{sec:lng-switch}). The 2026 supply shock provides the test: a
+prediction stated in advance, and a clear outcome (\cref{sec:lng-2026}).
+
+\section{A cargo is a call option}\label{sec:lng-option}
+
+Most US liquefied natural gas (LNG) is sold under long-term contracts with an unusual structure. The
+buyer pays a fixed liquefaction fee, about \$2.50 per million British thermal units (MMBtu), every
+month, whether or not it takes the gas. If it does take the cargo, it pays 115\% of the Henry Hub
+price for the feed gas, ships the cargo and sells it wherever it likes. If it does not, it gives
+about two months' notice and walks away, having lost only the fee.\todo{cite the SPA terms (115\%
+HH plus fixed fee, cancellation notice) from Cheniere / Sabine Pass filings} The fee is sunk the
+moment the contract is signed, so from then on each monthly cargo is a call option: the right, but
+not the obligation, to buy gas at 1.15 times Henry Hub and sell it at TTF, less the cost of getting
+it there. With shipping at \$0.80 and regasification at \$0.40 per MMBtu, the buyer lifts the cargo
+whenever the forward margin
+\[
+  m = \text{TTF} - 1.15\times\text{Henry Hub} - 0.80 - 0.40
+\]
+is positive two months before delivery, and cancels it otherwise.
+
+The cleanest test of whether buyers really treat their contracts this way is the one episode in
+which they were known to walk away. In the spring of 2020 the pandemic collapsed European demand, TTF
+fell below \$2 per MMBtu, and the transatlantic margin turned deeply negative. \Cref{fig:cargomargin}
+plots the forward margin at each lifting decision from 2016 onwards, together with the margin
+actually realised at delivery. The option rule cancels every cargo from April to October 2020, which
+is exactly the summer in which buyers cancelled US cargoes by the dozen.\todo{cite IEA / OIES on the
+2020 cargo cancellations} The contract behaved as the option it is.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch8_cargo_margin}
+\caption{The transatlantic cargo margin: TTF minus 1.15 times Henry Hub, minus shipping and
+regasification, in USD/MMBtu. Solid line: the forward margin at the lifting decision, two months
+before delivery. Dashed line: the margin realised at delivery. Open circles mark cargoes the option
+rule cancels. The dotted line is the \$2.50 liquefaction fee. Deliveries March 2016 to February
+2027.}\label{fig:cargomargin}
+\end{figure}
+
+Two features of the option say something about how the two markets are connected. First, it is
+worth almost exactly its intrinsic value. Valued with Kirk's spread-option approximation
+\citep{kirk1995}, its time value averages only \$0.30 per MMBtu: the decision to lift is driven by
+where the gap between the two hubs already stands, not by the chance that it will move. Second, the
+two prices barely move together from day to day. The correlation of daily Henry Hub and TTF returns
+averages 0.12 and is below 0.3 in nine months out of ten. Nobody is arbitraging the two hubs tick
+by tick. The link between them is physical and slow: a fleet of tankers, a set of liquefaction
+plants, and a lifting decision taken two months ahead.
+
+\section{Two regimes}\label{sec:lng-regimes}
+
+What has the option been worth? \Cref{tab:contractvalue} values it by delivery year as the margin
+locked in at the forward, with cancelled cargoes counted as zero, and sets that payoff against the
+fee. The table splits cleanly in two.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Value of a US LNG offtake contract by delivery year}\label{tab:contractvalue}
+\input{tables/ch8_contract_value}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} USD/MMBtu. \emph{Lifted}: share of monthly cargoes with a positive forward margin
+at the decision date. \emph{Spread}: mean forward TTF minus 1.15 Henry Hub at the decision date.
+\emph{Payoff}: mean forward margin locked in after shipping (\$0.80) and regasification (\$0.40),
+averaged over all monthly cargoes with cancelled cargoes counted as zero. \emph{Payoff net of fee}:
+payoff minus the \$2.50 liquefaction fee. 2016 covers March to December deliveries. TTF converted at
+the ECB EUR/USD reference rate.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+From 2016 to 2020 the option paid less than it cost in every year except 2018. A buyer who had
+signed up for US gas collected between \$0.24 and \$2.73 per MMBtu a year against a fee of \$2.50,
+and in 2020 cancelled two cargoes out of three. Then the picture turns over. The payoff was \$5.63
+in 2021, \$30.53 in 2022 and \$13.57 in 2023, and it has stayed far above the fee since: \$7.12 in
+2024, \$7.59 in 2025 and \$10.60 in 2026.
+
+The interpretation is the heart of the chapter. In the first regime, the right to send US gas to
+Europe was worth less than its price because Europe rarely needed it badly. Whenever TTF rose, there
+was American gas ready to come, so the gap between the hubs stayed small and the option stayed near
+the money. That is what a working ceiling looks like from the option holder's side: an insurance
+policy that seldom pays, because the insurer keeps the risk from materialising. In the second regime
+the same right became one of the most valuable assets in the gas market. The scarce thing was no
+longer gas, which the United States still had in abundance, but the capacity to turn it into
+cargoes. Whoever held that capacity, rather than Europe's consumers, captured the gap.
+
+For a European buyer, then, a US contract was a way to swap TTF exposure for Henry Hub exposure plus
+a call on the spread. In the first regime that call was worth less than its fee and the swap was
+not worth making. In the second it was the most valuable insurance a European buyer could have
+held. What changed?
+
+\section{A ceiling made of steel}\label{sec:lng-cap}
+
+The answer is the shape of the supply curve. While US plants have room to spare, the supply of
+American gas to Europe is close to flat: a slightly wider margin draws more cargoes, the extra
+cargoes push TTF down, and the margin cannot stay wide for long. Once the plants are full, the curve
+turns vertical. A wider margin draws nothing, and the price in Europe is set entirely by European
+demand and whatever else Europe can find. Economists will recognise the textbook case of a
+capacity-constrained supplier: competitive pricing below capacity, scarcity rent above it. If this
+is how the transatlantic link works, two things should be visible in the data. Utilisation of US
+plants should rise with the margin while the margin is negative and stop rising once it turns
+positive. And large margins should occur only when the plants are full.
+
+\Cref{fig:utilisation} shows both. It plots monthly US LNG exports as a share of installed
+liquefaction capacity against the forward margin. The shape is a hockey stick. When cargoes are out
+of the money, utilisation climbs steeply with the margin, about 35 percentage points for every
+dollar; it averages 72\% in months with a negative margin. Once the margin is above a dollar, plants
+run at about 100\% of their rating however wide the margin gets, and the fitted line is nearly flat.
+The slight upward drift in the top-right corner is not more gas responding to price; it reflects
+newer plants that export somewhat above their nameplate rating.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch8_utilisation}
+\caption{US LNG exports as a share of installed baseload liquefaction capacity against the forward
+cargo margin, monthly, 2017--2026. Months of the Freeport outage (June 2022 to February 2023) are
+shown as open circles and excluded from the fit: utilisation $= 0.98 + 0.354\min(m,0) +
+0.006\max(m,0)$.}\label{fig:utilisation}
+\end{figure}
+
+\Cref{tab:capacitystate} turns the figure around and asks how wide the margin can get in each state.
+With spare capacity the typical margin was \$0.74 and the widest ever observed was \$5.75. At
+capacity the margin averaged \$6.80, a tenth of months saw more than \$12.61, and the record was
+\$32.60. In more than a hundred months of data, the transatlantic gap has never blown out while
+American plants had room to send more.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Forward cargo margin by the state of US export capacity}\label{tab:capacitystate}
+\input{tables/ch8_capacity_state}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Forward cargo margin in USD/MMBtu, monthly 2017--2026, Freeport outage months
+excluded. Utilisation is exports divided by installed baseload nameplate capacity (EIA), dated by
+first LNG.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Two episodes show the mechanism at work from opposite ends. In June to August 2020, with the margin
+negative, utilisation fell to 37--44\%: the ceiling was so far above the price that most of it went
+unused. In June 2022 an explosion shut the Freeport terminal, removing a large slice of US export
+capacity at the worst possible moment.\todo{cite the Freeport outage (June 2022 to February 2023)}
+Utilisation fell to 86--90\% while margins were at their all-time highs, the open circles strung
+along the bottom right of \cref{fig:utilisation}. Gas was abundant in Texas and desperately wanted in
+Europe; what was missing was the steel in between. Capacity, not demand, was binding.
+
+\section{The switch of 2021, seen from every side}\label{sec:lng-switch}
+
+If export capacity sets Europe's regime, the switch should appear not only in the value of LNG
+contracts but in every price of insurance measured in \cref{ch:premium}, and at the same time.
+\Cref{tab:switch} gathers the evidence. Each row is a different market, measured with a different
+method, and each changes in 2021.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{The 2021 switch across measures of the price of insurance}\label{tab:switch}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{2.7cm}>{\raggedleft\arraybackslash}p{2.9cm}@{}}
+\toprule
+ & Spare US capacity (to 2020) & Terminals full (from 2021) \\
+\midrule
+US LNG option, payoff net of fee (USD/MMBtu) & $-1.4$ & $+14.1$ / $+4.9$ / $+8.1$ \\
+Largest forward cargo margin (USD/MMBtu) & 5.75 & 32.60 \\
+Seller of TTF futures kept, per year (Henry Hub) & 16.4\% (18.0\%) & swamped by the rally \\
+TTF skew, winter / summer (vol points) & $+3.1$ / $-3.4$ & $+20$ / $+21$ \\
+Short TTF volatility, Sharpe ratio after costs & $-0.46$ & $0.83$ / $0.96$ \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} LNG option: \cref{tab:contractvalue,tab:costsensitivity}, 2016--2020 against
+2021--2023 / 2024--2025 / 2026, at a \$2.50 fee and \$0.80 shipping. Cargo margin:
+\cref{tab:capacitystate}, spare capacity against at capacity. Futures: \cref{tab:premiumregimes},
+2016--2020. Skew: \cref{tab:regimes}, 2017--2020 against 2021--2023. Short volatility: delta-hedged
+at-the-money straddle at a one-point bid--ask spread (\cref{tab:vrpcosts}), 2017--2020 against
+2021--2023 / 2024--2026.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Read down the first column and Europe looks like the United States. A buyer of TTF futures paid the
+same toll as a buyer of Henry Hub futures, 16.4\% a year against 18.0\%. TTF options charged for
+upside protection in winter and for downside protection in summer, the seasonal pattern Henry Hub
+still shows today. Selling TTF volatility lost money once trading costs were paid, as it does in
+Henry Hub. Read down the second column and Europe becomes a different market: upside protection
+priced in every month of the year, and a seller of volatility earning a Sharpe ratio close to one.
+
+The mechanism also explains why the switch changed the price of spike protection so much more than
+the price of certainty, the distinction at the centre of \cref{ch:premium}. The futures toll is paid
+by consumers who want a fixed price, and they want it whichever regime they are in; that is why the
+roll charged the long position in both periods. What the ceiling governs is the \emph{right tail} of
+the European price. With spare US capacity, a jump in TTF is quickly met by extra cargoes, so large
+spikes are short-lived and a call far above the money has little to pay for. With the plants full,
+nothing caps the spike, the right tail fattens, and writers of calls rightly demand more to carry
+it. Export capacity, in other words, does not decide whether Europe pays for insurance. It decides
+whether Europe pays for the tail.
+
+\section{The 2026 shock: a test set in advance}\label{sec:lng-2026}
+
+A single switch in a single year can always be blamed on something else that happened at the same
+time. What makes the capacity account worth taking seriously is that it predicts what should happen
+under conditions that had not yet occurred when the account was built. Suppose a supply shock hits
+Europe from outside both markets while US plants are already full. The account then makes four
+specific predictions. TTF should jump, and stay up for as long as the shock lasts. Henry Hub should
+barely move, because no extra gas can leave the United States to chase European prices. The
+forward cargo margin should blow out far beyond anything seen with spare capacity. And European
+options, but not American ones, should reprice the tail.
+
+On 2 March 2026 that shock arrived: the loss of Middle East LNG supply.\todo{cite IEA Gas Market
+Report / OIES on the size, cause and duration of the 2026 disruption} Its cause lay far from both
+the United States and Europe's pipelines, which makes it a cleaner test than 2021--22
+(\cref{ch:discussion}). And US plants were already full: exports had run at 93--99\% of capacity
+since November 2025 and did not rise afterwards.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch8_event_2026}
+\caption{Cumulative front-month log price move from the close before 2 March 2026, roll jumps
+removed. TTF in EUR/MWh, Henry Hub in USD/MMBtu. January to early December
+2026.}\label{fig:event2026}
+\end{figure}
+
+\Cref{fig:event2026,tab:event2026} show the outcome, and all four predictions held. TTF jumped by
+more than a third on the day and kept climbing; by early December the price of European gas had
+nearly tripled, from about EUR~32 to EUR~87 per MWh. Henry Hub rose 11\% in the first week, then drifted
+back to within 1\% of where it started and stayed there through the summer; its rise in the autumn
+is the ordinary approach of an American winter. The forward cargo margin went from \$3--6 for
+cargoes decided before the shock to \$10--12 for May to September deliveries, \$15--20 for October
+to December and \$22--26 for January and February 2027: several times the largest margin ever
+recorded while US plants had room to spare. On the August 2026 contract, TTF at-the-money volatility
+rose from 52\% to 97\% and the call skew from 21 to 48 points, while Henry Hub volatility edged up
+from 47\% to 54\% and its skew from 2 to 8.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{The 2026 supply shock in Henry Hub and TTF}\label{tab:event2026}
+\input{tables/ch8_event_2026}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Price moves are cumulative front-month log returns from the close before
+2 March 2026 (roll jumps removed), TTF in EUR. Option measures are means over the 20 trading days
+before and after the shock for the August 2026 contract.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The winners were those who held the option. April 2026 cargoes, whose lifting decision had been
+taken in early February at a forward margin of \$6.10, realised \$13.70 at delivery, and the
+September to November cargoes beat their forward margins by a further \$3.60 to \$9.20. Over the
+year a US contract paid \$10.60 per MMBtu against its \$2.50 fee. The European consumer who had
+bought no insurance paid the bill; the holder of American export capacity collected it. With the
+terminals full, a foreign supply shock stayed in Europe, and Henry Hub was insulated from it.
+
+\section{Robustness}\label{sec:lng-robust}
+
+The contract values rest on assumed costs, but the two regimes do not depend on them.
+\Cref{tab:costsensitivity} varies the fee between \$2.25 and \$3.00 and the shipping cost between
+\$0.60 and \$1.50. The payoff net of the fee lies between $-\$1.0$ and $-\$2.4$ per MMBtu in
+2016--2020 and between $+\$12.9$ and $+\$14.5$ in 2021--2023 under every combination. Shipping rates
+spiked in 2021--22, so a flat cost overstates the margins of those years, but not by enough to
+change their sign. The model also ignores the right to send cargoes to Asia, so its values are a
+lower bound on what a contract was worth.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{US LNG contract payoff net of fee under alternative cost assumptions}\label{tab:costsensitivity}
+\input{tables/ch8_cost_sensitivity}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \emph{Notes:} Mean payoff net of fee per monthly cargo, USD/MMBtu, averaged over the delivery
+years in each column. Regasification \$0.40 throughout. The central case is a \$2.50 fee and
+\$0.80 shipping.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The hockey stick of \cref{fig:utilisation} is an equilibrium, not a causal estimate: plants run
+when it pays them to. Its testable content is the one stated above, that wide margins occur only at
+capacity, and in no month with spare capacity has the margin exceeded \$5.75.
+
+\section{Who benefits}\label{sec:lng-benefits}
+
+The first beneficiaries are the holders of US export capacity: the portfolio players and utilities
+that signed offtake contracts. The chapter tells them what their asset is. It is not a supply
+contract with a margin attached but a call on the transatlantic gap, nearly worthless while
+American plants have slack and enormously valuable when they do not. It pays precisely when
+Europe's insurance is dear, which makes it a natural hedge for anyone who is short European gas.
+This is a large trader's instrument: a twenty-year contract for millions of tonnes a year is beyond
+the reach of a municipal utility, which can buy the same protection only in the TTF option market,
+at the dear price of \cref{ch:premium}.
+
+The second are European buyers deciding when and how to insure. The value of US capacity is
+cyclical, and like the storage rule of \cref{ch:premium} the cycle points to a timing rule. The
+right to American gas is cheapest when nobody needs it, in a regime of spare capacity, and that is
+when a long-term buyer should lock it in. The third are policymakers. Europe's exposure to price
+spikes depends less on how much US gas it imports on average than on whether US plants have room
+to send more at the margin. The wave of liquefaction capacity now under construction in the United
+States, if it arrives ahead of demand, would put Europe back in the first regime and make its
+insurance cheap again.\todo{cite EIA / IEA on US liquefaction capacity under construction} Its
+absence, or a world that absorbs it, would keep Europe paying for the tail.
+
+\section{Summary}\label{sec:lng-summary}
+
+A US LNG contract is a call option on the gap between TTF and Henry Hub, and buyers exercise it as
+one: they walked away from their cargoes in the summer of 2020 exactly as the option rule says they
+should. Its value depends on US export capacity. With spare capacity, between 2016 and 2020, the
+option was worth less than its fee, the transatlantic gap never exceeded \$5.75, and US gas put a
+ceiling on European prices. Europe then paid the same toll for certainty as the United States, its
+options charged for upside only in winter, and selling its volatility did not pay. From 2021 the
+terminals were full, the ceiling stopped binding, and Europe kept its upside tail: the option paid
+\$3--28 per MMBtu a year above its fee, upside protection was priced in every month, and sellers of
+European volatility were well paid. The 2026 supply shock, which arrived with US plants already
+full, confirmed the account out of sample: TTF nearly tripled, the cargo margin reached several
+times its spare-capacity maximum, and Henry Hub, after its first week, was left untouched. This completes the headline of
+the thesis. Insurance against gas price spikes is cheap in the United States and dear in Europe, and
+US export capacity decides which regime Europe is in.
