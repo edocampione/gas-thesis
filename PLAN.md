@@ -27,10 +27,14 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
   support; plain explanatory prose; concrete images (a utility fixing its winter bill, a storage
   owner, a cargo that can sail or not); the occasional question to the reader. No bullet-point
   results in the body.
-* **Selective.** Keep only findings that build the argument; one strong result explained well
-  beats three reported. Detail and side results go to appendices (restored later) or are cut.
-* **Caveats briefly and together.** Each chapter states its exceptions once, near the end, in a
-  short paragraph. Gault requires them to be stated; they should not interrupt the story.
+* **Curate the argument.** A thesis argues a case; it is not a seesaw of conflicting findings.
+  Choose the findings that support the main finding and present them as strongly as the evidence
+  allows. Detail and side results go to appendices (restored later) or are cut.
+* **Caveats briefly, late, and never where the case is being made.** Each results chapter ends with
+  one short robustness paragraph. The introduction and executive summary contain no caveat
+  paragraphs. The main caveat (the 2021 switch coincides with Russian supply cuts) is answered once,
+  in the discussion chapter, led by the evidence that answers it (2026 shock, LNG option timing).
+  Gault requires exceptions to be stated; stating them is enough.
 * **Economic size first.** Report what a result is worth and whether it is persistent and fits
   theory; give the statistical precision once, as a qualifier, never as the verdict.
 

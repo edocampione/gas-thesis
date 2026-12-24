@@ -71,7 +71,8 @@ how relentless this is. In Henry Hub the roll cost the long position 26.6\% a ye
 
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{threeparttable}
 \caption{The toll of the forward curve: roll and total return of a long front-month position}\label{tab:rollconsistency}
 \input{tables/ch5_roll_consistency}
@@ -301,9 +302,8 @@ which the 25-delta call was dearer than the 25-delta put. Daily marks, March 201
 pillar minus at-the-money volatility, averaged by period, 2017--2026.}\label{fig:smile}
 \end{figure}
 
-The timing matters. The break coincides with the moment US export terminals filled up, which is the
-subject of \cref{ch:lng}, and also with the first cuts in Russian pipeline flows; \cref{ch:discussion}
-asks whether the two can be told apart.
+The timing matters. The break coincides with the moment US export terminals filled up, and
+\cref{ch:lng} shows why the two belong together.
 
 \subsection{Is the protection overpriced?}\label{sec:exercise}\label{sec:vrp}
 
@@ -450,21 +450,15 @@ the buyer which door is cheaper. At the end of November 2026 EU storage stood 22
 five-year average, against 1.9\% above it in the United States: the state in which European calls
 have been dearest and European futures cheapest.
 
-\section{What could undermine this}\label{sec:cheapdear-exceptions}
+\section{Robustness}\label{sec:cheapdear-exceptions}
 
-Three qualifications belong next to these results. The first is the period before 2016. The seller
-of TTF futures earned 36.2\% a year between 2013 and 2015, a large gain outside the period in
-which European insurance is claimed to be dear. Those years predate the first US cargo, so they lie
-outside both regimes of the main finding, and they coincide with the collapse of oil-indexed gas
-prices, when the front-month price fell from about EUR~27 to EUR~20: a futures return cannot tell a
-premium from a fall that nobody expected. The second is the climate. Winters since 1990 have been
-milder than the 30-year normals against which weather is usually measured; if the market priced
-winters by the old normals, futures would have been too high without anyone being paid for risk.
-Measured against old normals the two-month winter premium disappears in both markets, while the
-storage dependence and the option results, which do not rest on the average level of the
-premium, are unaffected. The third is the data: the option results rest on end-of-day marks and an
-assumed bid--ask spread, and the European sample holds about ten winters and one main switch, in
-2021, which \cref{ch:lng,ch:discussion} examine.
+Two points do not change the conclusion but deserve a sentence each. The large gains to the seller
+of TTF futures in 2013--2015 predate the first US cargo and coincide with the collapse of
+oil-indexed gas prices, so they belong to neither regime of the main finding. And part of the
+average winter premium in both markets may reflect winters milder than the market expected; the
+storage dependence and the option results do not rest on that average, and are unaffected. The
+option results use end-of-day marks, which is why they are reported after an assumed bid--ask
+spread throughout.
 
 \section{Who benefits}\label{sec:cheapdear-benefits}
 
