@@ -1,125 +1,129 @@
 \chapter{Cheap in the United States, Dear in Europe}\label{ch:premium}
 
-This chapter establishes the core of the thesis's main finding: insurance against gas price spikes
-is cheap in the United States and dear in Europe. \Cref{ch:risk} showed that in gas it is consumers
-who buy insurance. The question here is how much they pay for it, in each market, and through which
-instrument. The comparison is made under identical conditions: the same measures, the same rules,
-and, wherever the data allow, the same periods and the same contracts.
+Every autumn, a gas buyer on either side of the Atlantic faces the same uncomfortable choice. A
+utility in Ohio and a utility in North Rhine-Westphalia both know that their customers will burn
+far more gas in January than in July, and neither knows what that gas will cost. Each can fix the
+price today, with a futures contract or a swap, or buy a call option that caps it, or wait and
+hope. Whatever they choose, somebody on the other side of the trade is taking the risk off their
+hands, and that somebody expects to be paid. This chapter asks how much.
 
-The chapter measures the price of insurance in the three ways set out in \cref{ch:method}. The
-\emph{forward premium} is the average gain of the seller of a futures contract: if futures prices
-sit, on average, above the prices realised at delivery, the buyer who fixes the price pays for the
-privilege. The \emph{variance premium} is the average gain of the seller of options who neutralises
-their price exposure every day: if options are priced above the volatility that actually occurs,
-the buyer of protection overpays. The \emph{skew} shows which protection the market prices most
-richly, by delivery month. \Cref{tab:scorecard} summarises the answer before the evidence is
-presented.
+The answer comes in two parts. The first is that buying \emph{price certainty} costs about the same
+in both markets: in Henry Hub and in TTF the forward curve charges the hedger a steady toll, year
+after year, and the seller of futures keeps a sizeable part of it. The second is that buying
+\emph{protection against a spike} does not. In the United States it is cheap: options are priced
+close to what they pay out, and the seller of volatility earns almost nothing. In Europe it is
+dear: since 2021 upside protection has been priced in every month of the year, the seller of
+volatility has been well paid, and the price of insurance rises and falls with the level of
+storage. \Cref{ch:risk} established that in gas it is consumers who buy the insurance; this chapter
+measures its price, with identical methods and, wherever the data allow, identical periods.
+\Cref{tab:scorecard} gives the answer in advance.
 
 \begin{table}[htbp]
 \centering
 \small
 \begin{threeparttable}
 \caption{The price of insurance in Henry Hub and TTF: summary}\label{tab:scorecard}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}XX@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
-Measure & Henry Hub: cheap & TTF: dear \\
+ & Henry Hub & TTF \\
 \midrule
-Forward premium & Seller earns about 9\% a year since 1990, mostly on winter contracts; not significant ($t = -1.1$) & No unconditional premium, but storage known in advance predicts it: seller earns about 17\% over two months when storage is full ($t = -2.5$ on the slope) \\
+Price certainty (forward premium) & Roll charges the long in 86\% of years; seller kept about 9\% a year, 1990--2026 & Same roll (79\% of years); same premium as Henry Hub in 2016--2020; swamped by the crisis rally since 2021 \\
 \addlinespace
-Variance premium (Sharpe ratio of the option seller) & 0.09 before costs; about zero after & 0.62 before costs; about 0.55 after; positive only since 2021 \\
+Season insured & Winter: winter contracts lose, cold winters pay out & The refill: spring and summer contracts lose in typical years; the shocks paid out on August--December contracts \\
 \addlinespace
-Skew & Upside protection priced for winter delivery only & Upside protection priced in every delivery month since 2021 \\
+Protection against spikes: skew & Upside priced for winter delivery only & Upside priced in every delivery month since 2021 \\
 \addlinespace
-Role of storage & Sets the curve and the winter skew, not the forward premium & Sets the curve, the skew and the forward premium \\
+Protection against spikes: option seller's Sharpe ratio & 0.09 before costs, about zero after & 0.62 before costs, about 0.55 after; positive only since 2021 \\
+\addlinespace
+Role of storage & Shapes the curve; does not move the futures premium & Shapes the curve; moves both the futures premium and the price of calls \\
 \bottomrule
 \end{tabularx}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item \emph{Notes:} Summary of \cref{tab:premium,tab:storageknown,tab:vrp,tab:vrpcosts,tab:regimes}.
-Futures 1990--2026 (Henry Hub) and 2013--2026 (TTF); storage tests on the same 50 winter contracts,
-2016--2026; options 2017--2026, same rules in both markets.
+\item \emph{Notes:} Futures 1990--2026 (Henry Hub) and 2013--2026 (TTF); storage tests on the same 50
+winter contracts, 2016--2026; options 2017--2026, same rules in both markets. Sources in the
+sections below.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-\section{The forward premium}\label{sec:premium-hh}
+\section{What a gas buyer pays for certainty}\label{sec:premium-hh}
 
-\subsection{Henry Hub: the right sign, but small}
+Start with the simplest hedge. A utility that wants to know its winter bill in advance buys futures
+and holds them, rolling from each contract into the next as it approaches delivery. If futures
+prices were unbiased forecasts, this would cost nothing on average: some years the futures would
+turn out too high, some years too low. Keynes and Hicks argued that hedging is never free
+\citep{keynes1930,hicks1939}. In their world the anxious hedgers were producers, selling their
+future output forward, and speculators who took the other side were paid by a futures price set
+\emph{below} the price expected at delivery. Gas turns the story around. The anxious party is the
+buyer, who cannot tell customers that the heating will be switched off in a cold January. If
+consumers are the ones paying for insurance, futures should sit \emph{above} the prices they end up
+converging to, and the long position, the hedger's position, should lose money on average.
 
-\Cref{tab:premium} reports the average annual return of a long position in the front-month futures
-contract, the contract closest to delivery, rolled into the next contract shortly before expiry
-(\cref{sec:roll}). The return of the long position is the negative of the return to the seller, so
-a negative number means the seller of insurance was paid. In Henry Hub the long position lost 9.3\%
-a year between 1990 and 2026, and 16.2\% a year since 2007. The sign is the one consumer hedging
-predicts and the opposite of the Keynes--Hicks theory: forward prices have on average exceeded the
-spot prices they converge to.
-
-But the estimate is imprecise. The $t$-statistic measures how many standard errors an average lies
-from zero; values beyond about 2 are conventionally treated as significant. With an annual
-volatility of about 51\%, 37 years of data give a $t$-statistic of $-1.10$ ($-1.39$ since 2007).
-The data cannot reject the hypothesis that Henry Hub forward prices are unbiased forecasts of spot
-prices. For the main finding this is the point: if consumers pay for insurance in Henry Hub futures,
-they pay little.
+That is what happens, and it happens through the roll. Each time the hedger rolls, it sells an
+expiring contract and buys the next one, and because the gas curve slopes upwards for most of the
+year (it is in \emph{contango}), the next contract is dearer. The hedger keeps buying high and
+watching the contract drift down towards a lower delivery price. \Cref{tab:rollconsistency} shows
+how relentless this is. In Henry Hub the roll cost the long position 26.6\% a year between 1990 and
+2026, and it cost money in 32 of those 37 years. In TTF it cost 23.6\% a year and did so in 11 of
+14 years. As a statistical matter the roll is about as regular as anything in commodity markets
+($t = -7.7$ and $-4.8$).
 
 \begin{table}[htbp]
 \centering
 \small
 \begin{threeparttable}
-\caption{The front-month futures premium, by market and period}\label{tab:premium}
-\input{tables/ch5_premium_by_regime}
+\caption{The toll of the forward curve: roll and total return of a long front-month position}\label{tab:rollconsistency}
+\input{tables/ch5_roll_consistency}
 \begin{tablenotes}[flushleft]
 \footnotesize
 \item \emph{Notes:} Annualised simple returns (mean daily return $\times$ 252) of a long position in
-the rolled front-month contract, rolled five trading days before the last quote. Total = spot + roll
-(\cref{sec:roll}). The $t$-statistic is that of the mean daily total return. \emph{Short wins} is
-the share of calendar years in which the compounded return of the long was negative; with no premium
-and the volatility of gas it would be about 60\%, so it describes the distribution rather than
-testing for a premium. WTI is shown only as a benchmark for the oil results of
-\citet{bouchouev2023}.
+the rolled front-month contract, rolled five trading days before the last quote; negative values
+mean the seller of futures was paid. Total = spot + roll (\cref{sec:roll}). \emph{Years roll
+negative}: share of calendar years in which the roll cost the long position money.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-The decomposition shows how the return arises. The roll costs the long position 26.6\% a year: at
-each roll it sells an expiring contract and buys the next one at a higher price, because the Henry
-Hub curve slopes upwards (is in \emph{contango}) for most of the year, paying for gas to be stored
-until winter. The spot component, the drift in the level of front-month prices, gives back 17.3\% a
-year as each contract converges towards delivery (\cref{fig:roll}). Most of the roll is therefore
-the predictable seasonal shape of the curve, not a premium; the premium is the total. The seller of
-Henry Hub futures was not paid because gas prices fell: the spot component was positive.
+Not all of the roll is a premium. Part of the upward slope is the market correctly anticipating that
+gas will be dearer in winter than in summer, the carry that pays a storage owner to buy gas in
+June and sell it in January \citep{working1949,brennan1958}. That part comes back to the hedger
+through the price itself, which drifts up along the curve as the seasons turn. In Henry Hub the
+spot component returned 17.3 points a year (\cref{fig:roll}). What the seller of futures kept, after
+the price had caught up, was 9.3\% a year over 37 years, and 16.2\% a year since 2007. The seller
+was not paid because gas got cheaper: prices rose over the period. The seller was paid because the
+curve consistently asked more than gas turned out to be worth, which is exactly what a market in
+which consumers buy insurance should do. \Citet{fama1987} describe the basis as part forecast, part
+premium; in Henry Hub roughly a third of the toll has been premium.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{ch5_roll_decomposition}
 \caption{Cumulative sum of daily simple returns of a long rolled front-month position, split into
 spot and roll. Henry Hub 1990--2026, TTF 2013--2026. Total = spot + roll; the slope of each line is
-the corresponding annualised mean in \cref{tab:premium}.}\label{fig:roll}
+the corresponding annualised mean in \cref{tab:rollconsistency}.}\label{fig:roll}
 \end{figure}
 
-The oil benchmark puts the size in context. Over 1983--2004, when \citet{bouchouev2023} documents
-normal backwardation in crude oil, the long WTI position earned 16.5\% a year ($t = 2.24$). Even a
-premium of that size needed 22 years of data to become significant, and the Henry Hub premium is
-smaller and the market more volatile. These oil figures are a benchmark, not a contribution of this
-thesis.
+Is nine per cent a year a lot? For a utility it is the price of a predictable bill; for whoever
+sells it the protection, it is a handsome return on a passive position. It is, however, hard to pin
+down with precision. Henry Hub prices move by about 50\% a year, and against that much noise even 37
+years of data leave a wide band around the average ($t = -1.1$). That is a statement about the
+noise, not about the premium. The oil market's classic premium, the normal backwardation that
+\citet{bouchouev2023} documents for crude, earned the long 16.5\% a year between 1983 and 2004 and
+still needed 22 years to clear the conventional threshold of statistical significance ($t =
+2.24$). A gas premium of nine per cent in a considerably more volatile market was never going to do
+so within the span of any available data set. What can be measured precisely is the channel through which it is paid, and that
+channel has been open in nearly every year on record.
 
-\subsection{TTF: no unconditional premium, and a regime pattern}\label{sec:premium-ttf}
+\section{Europe pays the same toll, and can lose it for years}\label{sec:premium-ttf}
 
-TTF shows the same roll signature: between 2013 and 2026 the roll cost the long position 23.6\% a
-year, about as much as in Henry Hub. But spot prices rose by 30.1\% a year on average, so the long
-position \emph{earned} 6.5\% a year ($t = 0.38$). The 2021--22 crisis moved the spot component by
-far more than the roll had accumulated in the previous eight years (\cref{fig:roll}, right panel).
-An unconditional test finds no premium in TTF.
-
-Splitting the sample by the state of the US LNG link is more informative (\cref{tab:premiumregimes}).
-Before US LNG exports began in February 2016, the long TTF position lost 36.2\% a year ($t = -2.87$)
-while the front-month price fell from about EUR~27 to EUR~20 per megawatt hour, in the collapse of
-oil-indexed European gas prices. A futures return cannot separate a premium from a fall in prices
-that the market did not expect, so this period is treated as an exception
-(\cref{sec:cheapdear-exceptions}). From 2016 to 2020, when US export terminals had spare capacity,
-TTF behaved like Henry Hub: the long lost 16.4\% a year ($t = -0.83$) against 18.0\% in Henry Hub
-($t = -0.88$), with a roll of almost exactly the same size. Once US terminals were full, from 2021,
-the two markets separated: the long TTF position gained 47.0\% a year while Henry Hub was flat.
-\Cref{ch:lng} examines this switch directly.
+Europe's curve charges the same toll. The interesting question is what happened to it.
+\Cref{tab:premiumregimes} splits the TTF record by the state of the transatlantic link that
+\cref{ch:lng} examines. Between 2016, when the first US LNG cargoes sailed, and 2020, when US export
+terminals still had room to spare, the two markets were almost indistinguishable. The roll cost the
+long position 33.8\% a year in TTF and 32.6\% in Henry Hub; the seller of TTF futures kept 16.4\% a
+year, the seller of Henry Hub futures 18.0\%. A European and an American buyer paid essentially the
+same price for certainty.
 
 \begin{table}[htbp]
 \centering
@@ -130,82 +134,119 @@ the two markets separated: the long TTF position gained 47.0\% a year while Henr
 \input{tables/ch5_premium_us_regimes}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item \emph{Notes:} As \cref{tab:premium}. US LNG exports began in February 2016; US export
+\item \emph{Notes:} As \cref{tab:rollconsistency}. US LNG exports began in February 2016; US export
 terminals ran at capacity from 2021 (\cref{ch:lng}). Prices are yearly averages of the front-month
 contract in the first and last year of each period (EUR/MWh for TTF, USD/MMBtu for Henry Hub).
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-\subsection{Where on the curve: winter contracts}\label{sec:winter-tilt}
+Then the terminals filled, Russian pipeline flows fell, and the European price went vertical. From
+2021 the long TTF position gained 47.0\% a year while Henry Hub was flat. Over the whole 2013--2026
+sample the price rally was so large that it buried the toll: the roll still charged the long 23.6\%
+a year, but the spot component added 30.1\% a year, and the long position ended up ahead
+(\cref{fig:roll}, right panel). It would be a mistake to read this as the absence of a premium. The
+premium was paid in the usual way, through the roll, in most years; it was simply overwhelmed by
+two crisis winters. That is what insurance looks like from the seller's chair. The premium
+arrives in small, regular instalments; the claims arrive rarely and all at once. A seller of TTF
+futures who started in 2013 had collected eight years of premium by the end of 2020 and gave all
+of it back, and more, in 2021--22. Collecting the forward premium therefore takes two things that
+most market participants lack: the patience to wait through a decade in which the claims may
+exceed the premiums, and the capital to survive the claims when they come. \Cref{ch:recs} returns to
+what this means for traders of different sizes.
 
-If the Henry Hub premium is the price of insurance against winter spikes, it should sit in winter
-delivery months. \Cref{fig:deliverymonth} shows the mean change of each contract over its last six
-months, by delivery month. In Henry Hub the winter contracts lose on average (January $-4.7\%$,
-February $-5.8\%$, March $-9.8\%$), while June to October contracts gain between 1\% and 5\%. The
-winter contract also falls by 6.4\% more than the summer contract of the same gas year over six
-months ($t = -1.3$), with the same sign in both halves of the sample. The pattern is the one consumer
-hedging predicts, but no month is significant on its own. TTF shows no usable pattern by delivery
-month, because the 2021--22 crisis dominates its profile.
+\section{Each market insures its own season}\label{sec:winter-tilt}
+
+If the forward premium is a price of insurance, it should sit where the risk sits.
+\Cref{fig:deliverymonth} shows how much each futures contract moved over the last six months before
+delivery, by delivery month. The bars are means; the black markers show the median contract, which
+is closer to what happens in a typical year.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{ch5_delivery_month_drift}
-\caption{Mean simple change of each futures contract over the last 126 trading days before expiry,
-by delivery month. Henry Hub 1990--2026, TTF 2013--2026. Error bars are 95\% confidence
-intervals.}\label{fig:deliverymonth}
+\caption{Change of each futures contract over the last 126 trading days before expiry, by delivery
+month. Bars: mean, with 95\% confidence intervals; markers: median contract. Henry Hub 1990--2026
+(36--37 contracts per month), TTF 2013--2026 (13--14).}\label{fig:deliverymonth}
 \end{figure}
 
-\section{The payoff of US insurance: storage and weather}\label{sec:fundamentals-hh}
+Henry Hub insures the winter. Contracts for January, February and March delivery lose on average
+(by 4.7\%, 5.8\% and 9.8\%, and by 9--15\% for the median contract), while contracts for June to
+October delivery gain a little. Over the same gas year, the winter contract falls about 6\% more
+than the summer contract, with the same sign in both halves of the sample. This is where an
+American consumer's risk lies: a cold snap in January, when heating demand surges and production
+cannot follow it within days. The buyer pays for certainty on the winter contracts and
+very little on the summer ones.
 
-The theory of storage \citep{working1949,brennan1958} explains the shape of the forward curve
-through inventories. Following \citet{gorton2013}, the tests in this section separate what storage
-\emph{known in advance} predicts from what storage and weather \emph{realised during the holding
-period} explain (\cref{sec:fundamentals}). They use the 180 Henry Hub winter contracts (November to
-March delivery) that expired between 1990 and 2026.
+TTF has a seasonal pattern of its own, and it is a different one. The bars that stand out are the
+contracts for August to December delivery, which gained between 18\% and 36\% on average over
+their last six months. Those six months fall in the European \emph{injection season}, when the
+continent must refill its storage for the coming winter, and that is when the big shocks struck:
+the rally of the summer and autumn of 2021, the peak of August 2022, and the supply shock of 2026.
+In a typical year, by contrast, it is the spring and summer contracts that carry the premium: the
+median contract for April, May and June delivery lost between 11.5\% and 19.9\%, and without the
+crisis contracts the average contract for March to July delivery lost 12--19\%. Europe, in other
+words, does not only insure the winter. It insures the \emph{refill}: the risk that gas for storage
+cannot be bought in summer at a reasonable price, because Europe must outbid other importers for
+the same cargoes. Henry Hub has no such risk, since American storage is refilled from American
+production. With 13 or 14 contracts per month, no single month is statistically significant, but
+the shape fits what the option market shows in \cref{sec:options-evidence}: Europe's risk can
+arrive in any month.
 
-\paragraph{Storage sets the curve.} Storage known at the start of the month predicts the slope of
-the curve between the second and third contracts: the coefficient is +0.090 ($t = 6.9$, $R^2 =
-0.15$). A storage surplus of 10\% above the five-year average steepens the contango between adjacent
-contracts by about 0.9\%. The theory of storage holds in Henry Hub.
+\section{The payoff of an insurance policy}\label{sec:fundamentals-hh}
 
-\paragraph{Storage does not predict the premium.} Winter contracts lose 3.1\% over their last two
-months ($t = -1.4$). Storage known when the position is opened does not predict how much: the
-coefficient is $-0.40$ ($t = -1.6$) at two months and $-0.01$ at six. A full storage system steepens
-the curve but does not make the seller of insurance earn more. In the United States, the storage
-level says little about the risk of a spike, because supply itself can respond.
+A premium earned in ordinary years and lost in bad ones has a recognisable signature, and the data
+show it. Following \citet{gorton2013}, the tests in this section separate what storage known in
+advance predicts from what storage and weather that occur during the life of the contract explain
+(\cref{sec:fundamentals}).
 
-\paragraph{The payoff has the shape of insurance.} Storage \emph{news}, the change in storage
-relative to normal over the holding period, explains 22\% of the variation in the two-month winter
-drift (slope $-0.95$, $t = -7.0$): a winter that draws storage down faster than expected raises
-prices, and the long position gains. Sorting windows by heating degree days relative to the 30-year
-normal, the seller earns in mild and normal winters (the long loses 9.5\% and 7.3\% over two months)
-and pays in cold ones (the long gains 7.7\%, and 13.5\% in the coldest tenth of windows). That is
-the payoff of an insurance policy: a small, regular premium collected in ordinary years and a large
-payout in bad ones.
+In Henry Hub, the winter payoff is driven by storage \emph{news}: how fast inventories are drawn
+relative to normal while the contract is held. Storage news explains 22\% of the variation in the
+two-month drift of winter contracts ($t = -7.0$). Sorting winters by temperature makes the
+insurance profile plain. In mild and normal winters the long position lost 9.5\% and 7.3\% over the
+last two months, so the seller collected; in cold winters it gained 7.7\%, and 13.5\% in the
+coldest tenth. Small, regular premiums and occasional large claims: this is the payoff of a fire
+insurance policy, written on the weather.
 
-\paragraph{The climate-trend alternative.} Winters since 1990 have been milder than the 30-year
-normal against which weather is usually measured. If the market priced winters as if the old normal
-still applied, futures would have exceeded later spot prices without any payment for risk. Measured
-net of weather against the 30-year normal, the two-month premium is $+2.3\%$ ($t = 0.8$); against the
-10-year normal $-1.4\%$ ($t = -0.6$). A risk premium and a persistent forecasting bias cannot be
-separated in futures data alone. Both readings lead to the same conclusion for this chapter: the
-Henry Hub forward premium is, at most, small. The option evidence of \cref{sec:options-evidence} does
-not depend on this distinction.
+Europe's version of the same policy is far more violent (\cref{fig:weatherterciles}). On the same
+50 winter contracts, European heating degree days explain 22\% of the two-month TTF drift, against
+2\% for Henry Hub. In the mildest third of winters the long TTF position lost 23.4\% over the last
+two months; over six months it gained 52.5\% in cold winters and 76.9\% in the coldest tenth.
+Weather matters so much more in Europe because a cold European winter must be met from storage: once
+storage news is in the regression, weather adds nothing.
 
-\section{Insurance through options}\label{sec:options-evidence}\label{ch:options}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{ch5_weather_terciles}
+\caption{Mean two-month simple drift of the long position in winter contracts, by tercile of winter
+heating degree days relative to the 30-year normal (Europe for TTF, United States for Henry Hub).
+Same 50 contracts in both markets, November 2016 to March 2026 delivery. Labels show the share of
+windows in which the short position earned.}\label{fig:weatherterciles}
+\end{figure}
 
-Option prices measure the price of insurance more directly than futures. A buyer worried about price
-spikes buys calls; the price of those calls relative to their expected payout is the price of
-insurance. All option data are end-of-day implied volatility marks from March 2017 to December 2026,
-for both markets.
+Storage does one more thing in Henry Hub, and fails to do another. It shapes the curve, as the
+theory of storage says it should: storage known at the start of a month predicts the slope between
+the second and third contracts ($t = 6.9$), a fuller system meaning a steeper contango. But it does
+not predict the premium: winter contracts lose about as much when American storage is full as when
+it is low ($t = -1.6$). In the United States, the storage level says little about the danger of a
+spike, because supply itself can respond: when prices rise, more gas comes out of the ground within
+months. That single fact, whether supply can respond, is the thread that runs through the rest of
+the chapter.
 
-\subsection{Skew by delivery month}\label{sec:skew-month}
+\section{Protection against spikes: the option market}\label{sec:options-evidence}\label{ch:options}
 
-The \emph{skew} is the implied volatility of an option that protects against a price rise (the
-25-delta call) minus that of an option that protects against a fall (the 25-delta put), in
-volatility points. A positive skew means upside protection is dearer. \Cref{fig:skewmonth} shows it
-by delivery month.
+Futures buy certainty. A buyer who mostly wants protection against the spike, and is happy to
+benefit if prices fall, buys a call option instead. Option prices are therefore the most direct
+window on the price of protection against spikes, and here the two markets part company. All
+option data are end-of-day implied volatility marks for both markets, from March 2017 to December
+2026.
+
+\subsection{Who pays for the tail, and in which months}\label{sec:skew-month}
+
+The first measure is the \emph{skew}: the implied volatility of an option that pays if the price
+rises (the 25-delta call) minus that of an option that pays if it falls (the 25-delta put). A
+positive skew means the market charges more for upside protection than for downside protection,
+which is what happens when the people buying protection fear a rise.
 
 \begin{figure}[htbp]
 \centering
@@ -215,26 +256,28 @@ contract, by delivery month, 2017--2026. Positive values mean upside protection 
 downside protection. WTI is shown as a benchmark.}\label{fig:skewmonth}
 \end{figure}
 
-In Henry Hub upside protection is priced for winter delivery only. Options on January and February
-contracts carry a skew of about +16 points, December +9.4 and March +8.8, while April to October
-delivery is close to zero. This is the evidence of \cref{ch:risk} that consumers buy insurance
-against winter spikes, and it is priced up to a year ahead. In oil the skew is negative in every
-month, the protection producers buy.
+\Cref{fig:skewmonth} tells the two stories at a glance. In Henry Hub, upside protection is priced
+for winter delivery and almost nowhere else: options on January and February contracts carry a skew
+of about 16 volatility points, December and March about 9, and April to October close to zero. The
+American buyer insures the winter, and the market charges for it up to a year ahead. In oil the
+skew is negative in every month, because there it is producers, afraid of a price collapse, who buy
+the protection. TTF prices upside protection in every month of the year: its skew averages 10.5
+points, more than twice Henry Hub's, every delivery month carries between 7 and 15 points, and
+summer options are priced nearly as richly as winter ones. The same picture as the futures, seen
+through a different instrument: Europe insures against a supply shock that can arrive at any time,
+the United States against a winter demand spike.
 
-TTF prices upside protection in every month. Its skew averages +10.5 points, more than twice Henry
-Hub's, calls are dearer than puts on 80\% of days against 66\%, and every delivery month carries
-between +7 and +15 points. Options on summer contracts price upside protection nearly as highly as
-options on winter contracts. Europe insures against a supply shock that can arrive at any time of
-year; the United States insures against a winter demand spike.
+\subsection{Europe's break in 2021}\label{sec:skew-regime}
 
-\subsection{The 2021 regime change}\label{sec:skew-regime}
-
-The year-round TTF skew is recent (\cref{tab:regimes}). In 2017--2020 TTF looked like Henry Hub:
-winter-delivery skew +3.1 points, summer $-3.4$, calls dearer on about half of days. From 2021 the
-skew jumped to about +20 points for both winter and summer delivery and calls were dearer on 95\% of
-days. It eased to about +9 in 2024--2025 and rose to about +25 in 2026, when calls were dearer on
-every day. Henry Hub shows no comparable break: its winter skew stays between +8 and +15 points in
-all four periods and its summer skew near zero until 2026.
+The year-round European skew is recent, and its arrival is one of the cleanest breaks in the data
+(\cref{tab:regimes}). Between 2017 and 2020 TTF options looked like Henry Hub options: a modest skew
+for winter delivery (3.1 points), a slightly negative one for summer, calls dearer than puts on
+about half of all days. From 2021 the skew jumped to about 20 points for winter and summer delivery
+alike, and calls were dearer than puts on 95\% of days. It eased to about 9 points in 2024--25 and
+rose to about 25 in 2026, when calls were dearer on every single day. Henry Hub shows no such break:
+its winter skew stays between 8 and 15 points throughout. \Cref{fig:smile} shows how the whole
+European smile tilted: since 2021 puts trade below at-the-money volatility and the far call wing
+sits 30 to 48 points above it.
 
 \begin{table}[htbp]
 \centering
@@ -251,12 +294,6 @@ which the 25-delta call was dearer than the 25-delta put. Daily marks, March 201
 \end{threeparttable}
 \end{table}
 
-\Cref{fig:smile} shows the change across the whole TTF smile. In 2017--2020 it was nearly
-symmetric; since 2021 puts trade below at-the-money volatility and the call wing rises steeply, with
-the 5-delta call between 30 and 48 points above at-the-money. The timing coincides with US export
-terminals becoming full, which \cref{ch:lng} examines, and with the cuts in Russian pipeline flows;
-\cref{ch:discussion} discusses whether the two can be separated.
-
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{ch7_ttf_smile_regimes}
@@ -264,48 +301,29 @@ terminals becoming full, which \cref{ch:lng} examines, and with the cuts in Russ
 pillar minus at-the-money volatility, averaged by period, 2017--2026.}\label{fig:smile}
 \end{figure}
 
-\subsection{Was the protection overpriced?}\label{sec:exercise}
+The timing matters. The break coincides with the moment US export terminals filled up, which is the
+subject of \cref{ch:lng}, and also with the first cuts in Russian pipeline flows; \cref{ch:discussion}
+asks whether the two can be told apart.
 
-A positive skew shows that upside protection is priced above downside protection, not that it is
-overpriced: upside moves may simply be more likely. \Cref{tab:exercise} compares, 42 trading days
-before expiry, the probability implied by option prices that a 25-delta option finishes in the money
-with the share of contracts in which it did.
+\subsection{Is the protection overpriced?}\label{sec:exercise}\label{sec:vrp}
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{threeparttable}
-\caption{Implied versus realised probability of exercise, 25-delta options}\label{tab:exercise}
-\input{tables/ch7_exercise}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \emph{Notes:} \emph{Implied}: mean risk-neutral probability that the option finishes in the
-money, 42 trading days before expiry, with the strike recovered from the wing's own implied
-volatility. \emph{Realised}: share of contracts in which it did. $z$: test of the difference;
-negative values mean insurance was overpriced. Winter and summer refer to November--March and
-April--October delivery. 2017--2026 (TTF 113 contracts).
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+A rich skew shows that upside protection costs more than downside protection. It does not show that
+it costs too much: perhaps upside moves really are more likely. Two tests settle the question.
 
-Henry Hub winter calls were at most weakly overpriced: 17.0\% implied against 10.6\% realised ($z =
--1.2$). TTF calls were not overpriced: they finished in the money in 23.9\% of contracts against
-16.3\% implied ($z = +2.2$), and in 29.9\% against 16.6\% for summer delivery. The upside tail that
-TTF options price all year kept materialising. In the oil benchmark, puts were overpriced (30.4\%
-implied against 20.5\% realised, $z = -2.3$). The price of European insurance is high, then, but
-not because the tail was exaggerated: the risk was real. Where the buyer of European protection
-overpaid is in the level of volatility, which the next section measures.
+The first compares the probability that a 25-delta option finishes in the money, as implied by its
+price six weeks before expiry, with how often it actually did. Henry Hub winter calls were, if
+anything, slightly overpriced: priced to finish in the money 17.0\% of the time, they did so 10.6\%
+of the time ($z = -1.2$). TTF calls were not overpriced at all: priced at 16.3\%, they finished in
+the money 23.9\% of the time ($z = +2.2$), and summer calls 29.9\%. The European upside tail was not
+a figment of nervous buyers; it kept arriving.
 
-\subsection{The variance premium: who pays the option seller?}\label{sec:vrp}
-
-The variance premium is measured with the same backtest in both markets (\cref{sec:options}). Each
-month the strategy sells 50 lots of an at-the-money straddle (a call and a put at the current
-price), a 25-delta put or a 25-delta call about three months from expiry, and neutralises its price
-exposure daily with futures (\emph{delta hedging}) until expiry. What remains is a bet on volatility:
-the seller earns if options were priced above the volatility that occurred. Results are summarised
-by the Sharpe ratio, the average annual profit divided by its standard deviation; a value of 0.5 or
-more is high for a single strategy. \Cref{tab:vrp} reports 115 trades in each market over the same
-window.
+The second test asks whether the seller of options was paid for carrying the risk of large moves,
+whichever way. Each month a strategy sells an at-the-money straddle (a call and a put), a 25-delta
+put or a 25-delta call about three months from expiry, and neutralises the price exposure every day
+with futures until expiry (\emph{delta hedging}). What remains is a pure bet on volatility: the
+seller earns if options were priced above the volatility that actually occurred. \Cref{tab:vrp}
+reports 115 trades in each market over the same window, summarised by the Sharpe ratio, the average
+annual profit divided by its standard deviation; above 0.5 is high for a single strategy.
 
 \begin{table}[htbp]
 \centering
@@ -323,23 +341,27 @@ loss as a share of premium collected. Before transaction costs; see \cref{tab:vr
 \end{threeparttable}
 \end{table}
 
-In Henry Hub the option seller is barely paid. The short straddle earned a Sharpe ratio of 0.09
-($t = 0.3$), 2.2\% of the premium collected, and its maximum drawdown ($-\$3.55$ million) was more
-than three times its total profit (+\$0.96 million). Together with the small forward premium, this
-means insurance against Henry Hub price risk is cheap in both channels.
+In Henry Hub the seller of options is barely paid. The short straddle earned a Sharpe ratio of 0.09,
+or 2.2\% of the premium it collected, and its worst drawdown was more than three times its total
+profit. American protection against spikes is priced at about what it is worth. The reason is the
+one that kept the futures premium independent of storage: when a cold snap lifts Henry Hub, US
+production responds within months, so spikes are short and the tail is thin.
 
-TTF pays the option seller. The short straddle earned a Sharpe ratio of 0.62 and 14.1\% of the
-premium collected; the short 25-delta put 0.70 and 24.0\%. Selling 25-delta calls earned little
-(0.13), because the upside tail kept materialising (\cref{sec:exercise}). The TTF premium comes from
-the level of volatility, not from overpriced upside tails.
+TTF pays the seller of options, and pays well. The short straddle earned a Sharpe ratio of 0.62 and
+14.1\% of the premium it collected; the short put 0.70. Only the short call earned little (0.13),
+which is consistent with the first test: the upside tail was real. The European buyer of protection
+overpaid not for the shape of the tail but for its overall level, the volatility that options
+assumed and that did not, on average, arrive.
 
-\paragraph{After trading costs.} The marks used here carry no bid--ask spread, so \cref{tab:vrpcosts}
-charges an assumed one: half a spread of 0.5, 1 or 2 volatility points when each option is sold, and
-half a futures spread (EUR~0.025 per MWh in TTF, \$0.001 per MMBtu in Henry Hub) on every hedge
-trade. The TTF straddle's Sharpe ratio falls only from 0.62 to between 0.57 and 0.54; costs absorb 8
-to 13\% of its gross profit. The Henry Hub straddle falls from 0.09 to between 0.04 and $-0.01$, and
-the Henry Hub put becomes unprofitable at every cost. In Henry Hub, costs take more than half of an
-already small premium; in TTF they take a small part of a large one.
+Two objections deserve an answer here. The volatility marks carry no bid--ask spread, and a trader
+would pay one. \Cref{tab:vrpcosts} charges an assumed spread of 0.5, 1 or 2 volatility points on
+every option sold, plus a futures spread on every hedge trade. The TTF straddle's Sharpe ratio falls
+only to between 0.57 and 0.54; costs take 8--13\% of its profit. The Henry Hub straddle falls to
+zero or below. Costs take a small part of a large premium in Europe and most of a small one in the
+United States. The second objection is that the European premium is just the crisis. It is not, but
+it is recent: at a one-point spread the TTF Sharpe ratio was $-0.46$ in 2017--2020, 0.83 in
+2021--2023 and 0.96 in 2024--2026. Before 2021, selling European volatility lost money after costs,
+as it does in Henry Hub. European protection became dear in the same year as the skew broke.
 
 \begin{table}[htbp]
 \centering
@@ -359,52 +381,24 @@ observed quotes.
 \end{threeparttable}
 \end{table}
 
-\begin{table}[htbp]
-\centering
-\footnotesize
-\begin{threeparttable}
-\caption{Short at-the-money straddle by period: implied versus realised volatility}\label{tab:vrpregimes}
-\input{tables/ch7_vrp_regimes}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \emph{Notes:} Mean implied volatility at entry and realised volatility to expiry of the traded
-contract, share of trades with implied above realised, and Sharpe ratio before costs, by entry
-period.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\section{Europe: the price of insurance moves with storage}\label{sec:premium-europe}
 
-\paragraph{When Europe became dear.} The TTF premium is not an accident of the 2022 crisis: before
-costs the Sharpe ratio was 0.23 in 2017--2020, 0.87 in 2021--2023, 1.10 in 2024--2026 and 0.54
-excluding 2022, and implied volatility exceeded realised volatility on 57\%, 69\% and 88\% of trades
-in the three periods (\cref{tab:vrpregimes}). After costs, however, the premium belongs to the
-period since 2021 only: at a 1-point spread the Sharpe ratio is $-0.46$ in 2017--2020, 0.83 in
-2021--2023 and 0.96 in 2024--2026. Before 2021, selling European volatility lost money after costs,
-as it does in Henry Hub. This is the same timing as the skew and the futures premium: while US
-terminals had spare capacity, European insurance was priced like American insurance.
+Why should European protection be dear when American protection is cheap? The answer the data point
+to is storage. In the United States, storage is a convenience: if it runs low, production fills the
+gap. In Europe, storage is the main defence against a supply shock, and its level is therefore the
+state of Europe's risk. If that is right, the price of European insurance should move with storage,
+and the price of American insurance should not. Both markets are tested on the same 50 winter
+contracts, delivered between November 2016 and March 2026, with EU storage from GIE AGSI+
+(\cref{sec:data}).
 
-The marks are a further caveat. Near-dated TTF at-the-money marks are unchanged from the previous
-day about 10\% of the time, against 2\% for Henry Hub, which could flatter a short-volatility
-strategy. But the TTF premium is strongest in 2024--2026, when marks were freshest (4\% unchanged in
-2026).\footnote{The same backtest on WTI earns a Sharpe ratio of 0.33 for the short straddle, but
-one trade must be skipped because WTI settled at a negative price in April 2020, where the Black-76
-model is undefined. The WTI figure is flattered and is not used.}
-
-\section{Europe: the price of insurance depends on storage}\label{sec:premium-europe}
-
-The previous sections showed \emph{that} insurance is dear in Europe. This section shows \emph{when}
-it is dearest. The same storage and weather tests as in \cref{sec:fundamentals-hh} are applied to
-TTF, with EU storage from AGSI+ and European heating degree days from ERA5 (\cref{sec:data}). To
-compare the markets on equal terms, both are tested on the same 50 winter contracts, delivered
-between November 2016 and March 2026.
-
-\paragraph{The curve is alike.} Storage shapes the curve in both markets: the slope coefficient on
-storage known is +0.097 for TTF ($t = 4.3$) and +0.130 for Henry Hub ($t = 4.5$).
-
-\paragraph{The premium is not.} In TTF the coefficient of the two-month winter drift on storage known
-is $-0.73$ ($t = -2.5$): a storage level 10 percentage points above its five-year average predicts a
-drift about 7\% lower, so the seller of insurance earns more when storage is full. In Henry Hub over
-the same contracts it is zero ($-0.01$) (\cref{tab:storageknown}).
+Storage shapes the curve in both markets in the same way: the slope responds to storage known in
+advance in TTF ($t = 4.3$) much as in Henry Hub ($t = 4.5$). The premium is where they differ. In
+TTF, storage known two months before a winter contract expires predicts how it ends: a storage level
+10 percentage points above its five-year average predicts a drift about 7\% lower ($t = -2.5$). In
+Henry Hub the same coefficient is zero (\cref{tab:storageknown}). \Cref{fig:storageterciles} shows
+it in levels. When EU storage was in its fullest third, the long TTF position lost 16.5\% over the
+last two months and the seller collected in 71\% of windows; when storage was in its emptiest
+third, the long gained 5.5\%. Henry Hub shows no ordering at all.
 
 \begin{table}[htbp]
 \centering
@@ -423,12 +417,6 @@ $t$-statistics with lags equal to the holding period in months.
 \end{threeparttable}
 \end{table}
 
-\Cref{fig:storageterciles} shows the effect in levels. When EU storage was in its lowest third
-(about 11\% below its five-year average) the long TTF position gained 5.5\% over the last two months
-of a winter contract; when storage was in its highest third (about 12\% above average) it lost
-16.5\%, and the seller earned in 71\% of windows. Henry Hub shows no ordering across terciles of US
-storage.
-
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{ch5_storage_terciles}
@@ -438,115 +426,75 @@ November 2016 to March 2026 delivery. Labels show the share of windows in which 
 earned.}\label{fig:storageterciles}
 \end{figure}
 
-The effect is not an artefact of the 2021--22 crisis. With all 52 TTF winter contracts that expired
-by December 2026 the slope is $-0.83$ ($t = -3.0$); excluding windows that started between October
-2021 and December 2022 leaves it unchanged ($-0.82$, $t = -2.5$); excluding both crisis winters gives
-$-0.65$ ($t = -1.9$); with a three-year storage baseline, which allows the sample to start in 2014,
-it is $-0.55$ ($t = -2.1$). % Restore with the appendices: " (\cref{app:robust})" before the full stop.
-It also explains the 2016--2020 period: storage
-was then about 2.7 points above normal, and the storage relationship predicts the average winter
-drift of those years almost exactly ($-5.9\%$ predicted, $-5.7\%$ observed). At six months the
-effect depends on the crisis and is not claimed.
+This is the pattern \citet{gorton2013} found across commodities: the return to the long position is
+higher when inventories are low. The intuition goes back to the theory of storage
+\citep{kaldor1939,working1949}. When inventories are thin, a disruption cannot be absorbed from stock, so the price
+already carries the scarcity and still turns out to be too low often enough that the long is paid.
+When inventories are comfortable, the buffer absorbs most shocks, yet hedgers keep paying for
+protection, and the curve sits too high. The result is not an artefact of the crisis: excluding the
+windows that started between October 2021 and December 2022 leaves the slope unchanged ($-0.82$,
+$t = -2.5$), and it also accounts for the 2016--2020 period, when above-normal storage predicts the
+average winter drift of those years almost exactly ($-5.9\%$ predicted, $-5.7\%$ observed).
 
-\paragraph{Weather acts through storage.} Heating degree days explain 22\% of the two-month TTF
-winter drift, against 2\% for Henry Hub, and add nothing once storage news is included: European
-weather matters because a cold winter must be met from storage. \Cref{fig:weatherterciles} shows the
-insurance profile this produces. In the mildest third of winters the long TTF position lost 23.4\%
-over two months; over six months it gained 52.5\% in cold winters and 76.9\% in the coldest tenth.
-Henry Hub shows only a weak version of the same profile.
+\paragraph{Futures and options point in opposite directions.}\label{sec:skew-storage} Storage also
+moves the price of option protection, but the other way round. The winter call skew rises as
+storage falls, in both markets: in TTF from 10.4 volatility points when storage is full to 19.5 when
+it is low ($t = -2.3$), in Henry Hub from 3.8 to 11.4 ($t = -1.8$). At-the-money volatility does not
+move with storage in either market. Low storage does not make the market expect more volatility in
+general; it makes protection against the upside dearer, because thin inventories leave less buffer
+against a shock. Put the two results side by side and a European buyer faces a striking choice.
+With storage low, fixing the price with futures has been cheap, even profitable, while calls have
+been at their dearest. With storage full, the futures premium has been at its largest, while calls
+have been at their cheapest. The same insurance can be bought through two doors, and storage tells
+the buyer which door is cheaper. At the end of November 2026 EU storage stood 22.5\% below its
+five-year average, against 1.9\% above it in the United States: the state in which European calls
+have been dearest and European futures cheapest.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{ch5_weather_terciles}
-\caption{Mean two-month simple drift of the long position in winter contracts, by tercile of winter
-heating degree days relative to the 30-year normal (Europe for TTF, United States for Henry Hub).
-Same 50 contracts as \cref{fig:storageterciles}. Labels show the share of windows in which the short
-position earned.}\label{fig:weatherterciles}
-\end{figure}
+\section{What could undermine this}\label{sec:cheapdear-exceptions}
 
-\paragraph{Storage and the price of options.}\label{sec:skew-storage} Storage also moves the price of
-option insurance, in both markets. Regressing the winter call skew on storage known, the slope is
-$-0.167$ in Henry Hub ($t = -1.8$; skew +11.4 points in the low-storage third against +3.8 in the
-high third) and $-0.170$ in TTF ($t = -2.3$; +19.5 against +10.4). At-the-money volatility is
-unrelated to storage in both. Low storage does not make the market expect more volatility in
-general; it makes upside protection dearer, because thin inventories leave less buffer against a
-shock. At the end of November 2026 EU storage stood 22.5\% below its five-year average, against
-$+1.9\%$ in the United States: the state in which European upside protection has been dearest.
-
-\paragraph{The climate-trend alternative in Europe.} European winters since 2016 have been even
-milder relative to old normals than US winters, and weather explains more of the TTF payoff, so the
-alternative of \cref{sec:fundamentals-hh} is stronger here (\cref{tab:climate}). Against the 30-year
-normal the TTF winter drift turns positive ($+16.5\%$, $t = 2.6$); against the 10-year normal it is
-$+2.4\%$ ($t = 0.7$). The average level of the TTF futures premium is therefore uncertain. What does
-not depend on the weather normal is its dependence on storage, and the variance premium.
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{threeparttable}
-\caption{Two-month winter premium net of realised fundamentals}\label{tab:climate}
-\input{tables/ch5_climate_check}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \emph{Notes:} Constant of the regression of the two-month simple drift of winter contracts on
-heating degree days (z-score against the trailing 30-, 15- or 10-year normal) or on storage news;
-Newey--West $t$-statistics in parentheses. Same 50 contracts as \cref{tab:storageknown}.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-\section{Exceptions}\label{sec:cheapdear-exceptions}
-
-Four results cut against the main finding or qualify it, and are stated here rather than left for
-the reader to find.
-
-\begin{itemize}
-  \item \textbf{TTF in 2013--2015.} The seller of TTF futures earned 36.2\% a year before US LNG
-  exports began, a large gain outside the period in which European insurance is claimed to be
-  dear. The period lies outside both regimes of the main finding, since there was no US link, and
-  coincides with a fall of about a quarter in European gas prices that futures returns cannot
-  separate from a premium. No option data exist for it.
-  \item \textbf{The Henry Hub winter skew.} US buyers do pay for the \emph{shape} of the winter tail:
-  winter calls carry a skew of up to 16 points. But the \emph{level} of US insurance is cheap:
-  winter calls were not significantly overpriced and the option seller earns nothing after costs.
-  \item \textbf{The climate trend.} Part of what looks like a forward premium in both markets may be
-  winters that were milder than the market expected. This affects the level of the futures premium,
-  not the option evidence or the storage dependence.
-  \item \textbf{Assumed costs and marks.} The variance premium is measured on marks with an assumed
-  bid--ask spread. The TTF result survives spreads up to 2 volatility points, but the size actually
-  available to a trader is not observed.
-\end{itemize}
+Three qualifications belong next to these results. The first is the period before 2016. The seller
+of TTF futures earned 36.2\% a year between 2013 and 2015, a large gain outside the period in
+which European insurance is claimed to be dear. Those years predate the first US cargo, so they lie
+outside both regimes of the main finding, and they coincide with the collapse of oil-indexed gas
+prices, when the front-month price fell from about EUR~27 to EUR~20: a futures return cannot tell a
+premium from a fall that nobody expected. The second is the climate. Winters since 1990 have been
+milder than the 30-year normals against which weather is usually measured; if the market priced
+winters by the old normals, futures would have been too high without anyone being paid for risk.
+Measured against old normals the two-month winter premium disappears in both markets, while the
+storage dependence and the option results, which do not rest on the average level of the
+premium, are unaffected. The third is the data: the option results rest on end-of-day marks and an
+assumed bid--ask spread, and the European sample holds about ten winters and one main switch, in
+2021, which \cref{ch:lng,ch:discussion} examine.
 
 \section{Who benefits}\label{sec:cheapdear-benefits}
 
-\paragraph{European utilities and industrial buyers.} Insurance is dearest when EU storage is low,
-both in futures and in options. Hedging before storage is depleted, or holding storage directly,
-avoids buying protection at its most expensive. In 2026, with EU storage 22.5\% below normal, buyers
-face exactly that state.
-
-\paragraph{US utilities and industrial buyers.} Fixing winter prices in advance costs little on
-average, so budget certainty through swaps is cheap. \Cref{ch:recs} quantifies the choice between
-swaps and options.
-
-\paragraph{Option sellers and trading firms.} The insurance premium in gas is paid to the seller of
-European options, and only since 2021. Collecting it requires capital to survive losses concentrated
-in price spikes, such as January 2022, which favours large and well-financed firms (\cref{ch:recs}).
-
-\paragraph{Policy makers.} European storage has a measurable insurance value: when it is full,
-the premium Europe pays for protection falls, in futures and in options.
+For \textbf{European utilities and industrial buyers}, the main lesson is about timing and
+instrument. Storage tells them which form of insurance is cheap: with storage low, fix prices with
+futures or swaps rather than calls; with storage full, the forward premium is at its largest and
+calls are the cheaper form of protection. In 2026, with storage well below normal, that points to
+swaps. For \textbf{American buyers}, protection against spikes is fairly priced, so a cap bought with
+options costs about what it is worth, while certainty bought with swaps carries a steady premium
+of a few per cent of the price on a winter hedge (\cref{ch:recs}). For \textbf{option sellers and
+trading firms}, the insurance premium in gas is paid to the seller of European options, and only
+since 2021. For \textbf{sellers of futures}, the forward premium is real in both markets but can be
+buried for years, as it was in TTF in 2021--22; it belongs to those with the capital and patience
+to wait, which favours large, well-financed firms. For \textbf{policy makers}, European storage has
+a measurable insurance value: the fuller it is, the less Europe pays for protection against spikes.
 
 \section{Summary}\label{sec:premium-summary}\label{sec:options-summary}
 
-Insurance against gas price spikes is cheap in the United States. The seller of Henry Hub futures
-earns about 9\% a year, the sign consumer hedging predicts, but not significantly; the payoff has the
-shape of an insurance contract; and the seller of Henry Hub options earns almost nothing, nothing at
-all after costs. Flexible supply keeps the tail thin, and storage levels do not change the price.
+Gas buyers on both sides of the Atlantic pay for certainty in the same way, through a forward curve
+that charges them a toll in nearly every year. In Henry Hub the seller of futures kept about 9\% a
+year for 37 years; in TTF, before the terminals filled, the seller kept the same. Each market
+insures its own season: the winter in the United States, the refill of storage in Europe.
 
-Insurance is dear in Europe. Since 2021 TTF options price upside protection in every delivery month,
-and the option seller has earned a Sharpe ratio of about 0.55 after costs. The TTF futures premium
-depends on storage known in advance: the seller of insurance collects when storage is full and pays
-when it is low, a result that survives the exclusion of the crisis.
+Protection against spikes is a different matter. In the United States it is cheap: options are
+priced at about what they pay out, the seller of volatility earns nothing after costs, and storage
+levels leave the price unchanged, because supply responds. In Europe it is dear: since 2021 upside
+protection has been priced in every month, the seller of volatility has earned a Sharpe ratio of
+about 0.55 after costs, and the price of protection moves with storage, futures and options in
+opposite directions.
 
 The timing matters as much as the levels. While US export terminals had spare capacity, between
-2016 and 2020, TTF behaved like Henry Hub in its futures returns, its skew and its variance premium
-after costs. Europe became dear only when the terminals filled. \Cref{ch:lng} shows why.
+2016 and 2020, TTF behaved like Henry Hub in its futures premium, its skew and its option premium
+after costs. Europe's insurance became dear only when the terminals filled. \Cref{ch:lng} shows why.

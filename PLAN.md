@@ -17,6 +17,45 @@ University of Geneva, GSEM - Master of Science in Commodity Trading. Supervisor:
 Harvard author-year references. Argument and numbers: `docs/thesis_argument.md` (claims C-ids)
 and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 
+## How the thesis is written (from 24-Dec-2026)
+
+* **A story, not a list of results.** Every result is followed by *why* it happens (who hedges,
+  what storage does, why the curve slopes, what theory predicts) and *what it means* (for the main
+  finding and for someone hedging or trading gas). A paragraph that only reports numbers is
+  unfinished.
+* **Tone: Bouchouev's *Virtual Barrels*.** Intuition and physical mechanism first, numbers as
+  support; plain explanatory prose; concrete images (a utility fixing its winter bill, a storage
+  owner, a cargo that can sail or not); the occasional question to the reader. No bullet-point
+  results in the body.
+* **Selective.** Keep only findings that build the argument; one strong result explained well
+  beats three reported. Detail and side results go to appendices (restored later) or are cut.
+* **Caveats briefly and together.** Each chapter states its exceptions once, near the end, in a
+  short paragraph. Gault requires them to be stated; they should not interrupt the story.
+* **Economic size first.** Report what a result is worth and whether it is persistent and fits
+  theory; give the statistical precision once, as a qualifier, never as the verdict.
+
+## Chapter 6 story spine (cheap vs dear)
+
+1. *Price certainty is paid for in both markets.* The curve charges the hedger through the roll
+   every year (HH 86% of years, TTF 79%); the HH seller kept about 9% a year for 37 years; TTF in
+   2016-2020 paid the same; since 2021 the crisis rally swamped the TTF total, which shows why only
+   patient, well-financed sellers collect it. Theory: Keynes-Hicks reversed (consumers hedge), the
+   theory of storage for the part of the roll that is carry.
+2. *Each market insures its own season.* HH insures the winter (winter contracts lose; cold winters
+   pay out). TTF insures the refill (spring-summer contracts lose in typical years; the shocks paid
+   out on contracts delivered August-December). Figure 6.2 with medians.
+3. *Protection against spikes is where they part.* Options: HH skew in winter only, TTF all year
+   since 2021; the HH option seller earns nothing, the TTF seller about 0.55 after costs; the
+   European tail is real (calls finish in the money more often than priced).
+4. *Europe's price of insurance moves with storage.* Futures and options point opposite ways
+   (Gorton-Hayashi-Rouwenhorst): with storage low, swaps are cheap and calls dear; with storage
+   full, the reverse. Henry Hub shows neither, because US supply responds.
+5. Caveats in one paragraph (TTF 2013-15, climate trend, assumed bid/ask); who benefits; summary.
+
+Cut from ch. 6 (kept in `drafts/` or for the appendix): the climate-check table, the
+exercise-probability table, the VRP-by-period table, the stale-marks paragraph (to ch. 4), the WTI
+VRP footnote.
+
 ## Format rules (university guidelines)
 
 * 50-70 pages **excluding appendices** (penalty below 50). Target 58-62 so cuts are possible.
@@ -55,7 +94,7 @@ and `docs/findings_log.md` (findings F-ids). This file is the writing plan only.
 | 3 | `chapters/03_background_theory.tex` | Theoretical framework, literature | Stub. Primer for a non-specialist; theory (backwardation, storage, insurance, variance premia, spread options); gas premia and integration literature; the gap | §11 literature | 10 |
 | 4 | `chapters/04_methodology.tex` | Methodology | Stub. Measuring the cost of insurance; data and reliability; roll; regressions; option measures; LNG option; robustness policy | §3 | 7 |
 | 5 | `chapters/05_who_buys.tex` | Analysis (step 1) | Stub. Consumers are the buyers: skew (HH winter, WTI benchmark), positioning, flows do not drive it | C11, C4, C5, C6, C8 | 4 |
-| 6 | `chapters/06_cheap_vs_dear.tex` | Analysis (steps 2-3) | **Done.** Forward premium (incl. by US-export regime), US payoff, options (skew, 2021, exercise, VRP after costs), Europe's storage dependence, exceptions, who benefits | C1-C3, C7, C12, C22-C28 | 13 |
+| 6 | `chapters/06_cheap_vs_dear.tex` | Analysis (steps 2-3) | **Done (rewritten 24-Dec).** Story spine above: certainty paid in both, each market's season, spike protection cheap vs dear, Europe's storage timing, caveats, who benefits | C1-C3, C7, C12, C12b, C22-C28, C27b | 12 |
 | 7 | `chapters/07_capacity.tex` | Analysis (step 4) | Stub. LNG contract as option; two regimes; capacity cap; 2021 switch across measures; 2026 test; main caveat | C13-C17, C21, C25b | 8 |
 | 8 | `chapters/08_discussion.tex` | Discussion of results | Stub. Mechanism; theory revisited; exceptions and alternatives (Russia, climate); limitations | §6, §8 | 5 |
 | 9 | `chapters/09_recommendations.tex` | Recommendations, actions, feasibility | Stub. By user group incl. large vs small traders and policy; feasibility table; monitoring; implementation | C10, C19, C20, §7 | 8 |
