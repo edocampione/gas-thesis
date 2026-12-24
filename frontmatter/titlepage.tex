@@ -1,25 +1,26 @@
 \begin{titlepage}
   \centering
-  \IfFileExists{figures/gsem_logo.pdf}{\includegraphics[width=0.45\textwidth]{gsem_logo.pdf}}{%
-    \IfFileExists{figures/gsem_logo.png}{\includegraphics[width=0.25\textwidth]{gsem_logo.png}}{%
-      \fbox{\parbox[c][2.5cm][c]{0.45\textwidth}{\centering Faculty logo\\
-        \small save as \texttt{figures/gsem\_logo.pdf}}}}}
+  \vspace*{1cm}
+  {\LARGE\bfseries \thesistitle\par}
+  \vspace{0.6cm}
+  {\Large \thesissubtitle\par}
 
-  \vspace{1.5cm}
-  {\large \thesisuniversity\par}
-  {\large \thesisfaculty\par}
   \vspace{2cm}
-  {\setstretch{1.2}\LARGE\bfseries \thesistitle\par}
-  \vspace{0.5cm}
-  {\setstretch{1.2}\Large \thesissubtitle\par}
+  \IfFileExists{figures/gsem_logo.pdf}{\includegraphics[width=0.3\textwidth]{gsem_logo.pdf}}{%
+    \IfFileExists{figures/gsem_logo.png}{\includegraphics[width=0.3\textwidth]{gsem_logo.png}}{%
+      \fbox{\parbox[c][2.5cm][c]{0.3\textwidth}{\centering Faculty logo}}}}
   \vspace{2cm}
-  {\large Master's thesis submitted for the\\ \thesismaster\par}
+
+  {\large \thesisauthor\par}
+  \vspace{0.3cm}
+  \thesisfaculty\par
+  \thesisuniversity\par
+
   \vfill
-  \begin{tabular}{@{}ll@{}}
-    \textbf{Student:} & \thesisauthor \\
-    \textbf{Supervisor:} & \thesissupervisor \\
-  \end{tabular}
-  \vspace{1.5cm}
-
-  {\large \thesisdate\par}
+  A thesis submitted for the degree of\par
+  {\itshape \thesismaster\par}
+  \vspace{0.3cm}
+  Supervisor: \thesissupervisor\par
+  \thesisdate\par
+  \vspace*{0.5cm}
 \end{titlepage}

@@ -1,14 +1,13 @@
-% Formatting required by the GSEM guidelines: Times, 12 pt, 1.5 spacing, numbered pages.
+% Formatting required by the GSEM guidelines: a standard typeface (here Latin Modern, the
+% LaTeX default Computer Modern), 12 pt, 1.5 spacing, numbered pages.
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
-  \usepackage{newtxtext,newtxmath}   % Times
+  \usepackage{lmodern}               % Latin Modern
 \else
-  \usepackage{fontspec}
-  \setmainfont{TeX Gyre Termes}      % Times (XeTeX / Tectonic / LuaTeX)
+  \usepackage{fontspec}              % Latin Modern is the fontspec default (XeTeX / LuaTeX)
   \usepackage{unicode-math}
-  \setmathfont{TeX Gyre Termes Math}
 \fi
 
 \usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
